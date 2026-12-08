@@ -608,7 +608,9 @@ select.inp option{color:#0B1B36}
 .btn-sm.lg .lg-b{border-radius:10px}
 .hero .btn-ghost.lg{-webkit-backdrop-filter:none;backdrop-filter:none}
 /* the floating bar and the phone tab bar bend what passes beneath them */
-.lg-refract .nav,.lg-refract .tabbar{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03)),rgba(10,23,48,.5);-webkit-backdrop-filter:var(--lg-f,blur(22px)) blur(4px) saturate(1.5);backdrop-filter:var(--lg-f,blur(22px)) blur(4px) saturate(1.5)}
+.lg-refract .nav,.lg-refract .tabbar{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03)),rgba(10,23,48,.6);-webkit-backdrop-filter:var(--lg-f,blur(22px)) blur(7px) saturate(1.5);backdrop-filter:var(--lg-f,blur(22px)) blur(7px) saturate(1.5);transition:background-color .45s}
+/* over a white or mint card the glass thickens, so the labels never wash out */
+.lg-refract .nav.lg-dense,.lg-refract .tabbar.lg-dense{background-color:rgba(10,23,48,.92)}
 /* ===== Type: Acumin Pro across the site (Adobe Fonts web project pbo6fgv). Lexend stands in where Adobe cannot load. ===== */
 :root{--f-display:"acumin-pro-1","acumin-pro","Lexend","Avenir Next","Segoe UI",system-ui,sans-serif;--f-body:"acumin-pro-1","acumin-pro","Lexend","Avenir Next","Segoe UI",system-ui,sans-serif}
 html.adobe-on{font-synthesis-weight:none}
@@ -618,6 +620,36 @@ html.adobe-on .num{letter-spacing:-.04em}
 html.adobe-on .quote blockquote p,html.adobe-on .big p,html.adobe-on .hss-base b{letter-spacing:-.022em}
 html.adobe-on body{font-size:1.09rem}
 html.adobe-on .btn.lg{letter-spacing:0}
+
+/* ===== Funnel: gate, proof beside the ask, booking ===== */
+.btn.lg[disabled]{opacity:.42;filter:saturate(.35);cursor:default;pointer-events:none}
+.q-proof{display:flex;align-items:center;gap:16px;margin:20px 0 2px;padding:15px 18px;border:1px solid var(--line-2);border-radius:20px;corner-shape:squircle}
+.q-proof b{flex:none;font:300 2.7rem/1 var(--f-display);letter-spacing:-.045em;color:var(--accent)}
+.q-proof span{font-size:.98rem;line-height:1.35}
+.q-proof small{display:block;margin-top:4px;font-size:.78rem;line-height:1.35;color:var(--muted)}
+.q-also{margin-top:2px}
+.q-sent{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.bk-lead{margin:-8px 0 18px}
+.bk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.bk-c{display:grid;gap:3px;justify-items:center;align-content:center;min-height:60px;padding:8px 6px;border:1px solid var(--line-2);border-radius:18px;corner-shape:squircle;background:var(--inp);color:inherit;font:inherit;font-size:.98rem;line-height:1.15;cursor:pointer;transition:border-color .3s,background-color .3s,color .3s,transform .4s var(--ease)}
+.bk-c b{font-weight:400;font-size:.78rem;color:var(--muted);transition:color .3s}
+.bk-c:hover{border-color:var(--accent);transform:translateY(-2px)}
+.bk-c:active{transform:scale(.97)}
+.bk-c:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bk-c.sel{background:var(--paper-ink);border-color:var(--paper-ink);color:var(--paper)}
+.bk-c.sel b{color:inherit;opacity:.72}
+.bk-t{margin-bottom:20px}
+.bk-t .bk-c{min-height:52px}
+.bk-sum{display:grid;margin:0 0 20px;border-top:1px solid var(--line)}
+.bk-sum div{display:grid;grid-template-columns:5.2rem 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.bk-sum dt{font-size:.8125rem;line-height:1.7;color:var(--muted)}
+.bk-sum dd{margin:0}
+@media(prefers-reduced-motion:reduce){.bk-c{transition:none}.bk-c:hover{transform:none}}
+/* ===== The smallest phones (320px): nothing may push a card wider than the screen ===== */
+.wp>*,.mcl>*{min-width:0}
+.form{grid-template-columns:minmax(0,1fr)}
+.pillf input{max-width:100%}
+@media(max-width:379px){.mcl .chip{white-space:normal;padding:6px 13px;border-radius:16px}}
 </style>
 </head>
 <body>
@@ -808,13 +840,13 @@ html.adobe-on .btn.lg{letter-spacing:0}
         </div>
         <div class="way" id="way-1" role="tabpanel" aria-labelledby="way-t1" hidden>
           <div><h3>Bring it to a department or a whole system.</h3><p class="lead">Vital Works brings the Academy to teams and organizations. It starts with a conversation about your people.</p>
-            <div class="acts"><button class="btn" type="button" data-inq-open="team">Request a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="link" href="#teams">How it works for teams</a></div></div>
-          <ol class="tl"><li>Send a two-minute request.</li><li>Talk it through with the Vital Works team.</li><li>Get a plan sized to your people.</li></ol>
+            <div class="acts"><button class="btn" type="button" data-inq-open="team">Book a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="link" href="#teams">How it works for teams</a></div></div>
+          <ol class="tl"><li>Send a two-minute request.</li><li>Pick a time to talk, right after you send it.</li><li>Get a plan sized to your people.</li></ol>
         </div>
         <div class="way" id="way-2" role="tabpanel" aria-labelledby="way-t2" hidden>
           <div><h3>Sponsor access for essential workers.</h3><p class="lead">Sponsors and partners fund the Academy for healthcare workers, first responders, police, teachers, veterans and military.</p>
             <div class="acts"><button class="btn" type="button" data-inq-open="sponsor">Start a sponsor inquiry <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="link" href="#sponsors">About sponsorship</a></div></div>
-          <ol class="tl"><li>Choose who you want to support.</li><li>Talk through what a sponsorship can fund.</li><li>Vital Works delivers the program.</li></ol>
+          <ol class="tl"><li>Choose who you want to support.</li><li>Pick a time to talk through what it can fund.</li><li>Vital Works delivers the program.</li></ol>
         </div>
       </div>
     </div>
@@ -949,7 +981,7 @@ html.adobe-on .btn.lg{letter-spacing:0}
     <div class="card card-mint on-mint cta sd">
       <h2>Ready to master stress and restore your capacity?</h2>
       <p class="lead">Enrollment is open. Your biometric device is included.</p>
-      <div class="acts"><a class="btn btn-dark" href="https://drtamiberry.mykajabi.com/offers/LpyAbYv9/checkout" target="_blank" rel="noopener" data-mag>Enroll in the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="link" type="button" data-inq-open="team">Enrolling a group? Request a consultation</button></div>
+      <div class="acts"><a class="btn btn-dark" href="https://drtamiberry.mykajabi.com/offers/LpyAbYv9/checkout" target="_blank" rel="noopener" data-mag>Enroll in the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="link" type="button" data-inq-open="team">Enrolling a group? Book a consultation</button></div>
     </div>
     <p class="next"><a class="btn btn-ghost" href="#teams">Next: For teams <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 
@@ -964,7 +996,7 @@ html.adobe-on .btn.lg{letter-spacing:0}
       <p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>For teams</p>
       <h1 data-words>One unit. <em>Many nervous systems.</em></h1>
       <p class="lead">Vital Works brings Stress Mastery Academy to teams, departments and whole organizations whose people work under sustained pressure. It was built for healthcare first.</p>
-      <div class="acts"><button class="btn" type="button" data-inq-open="team" data-mag>Request a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-ghost" href="#library">Read the evidence</a></div>
+      <div class="acts"><button class="btn" type="button" data-inq-open="team" data-mag>Book a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-ghost" href="#library">Read the evidence</a></div>
     </header>
 
     <figure class="card unit" data-rv>
@@ -1000,7 +1032,7 @@ html.adobe-on .btn.lg{letter-spacing:0}
       </div>
       <ol class="flowsteps">
         <li class="card fstep glow" data-rv><div><h3 class="h3">Tell us about your people</h3><p>A two-minute request: who you are, how many people and where they work.</p></div></li>
-        <li class="card fstep glow" data-rv><div><h3 class="h3">Talk it through</h3><p>The Vital Works team replies to set up a conversation.</p></div></li>
+        <li class="card fstep glow" data-rv><div><h3 class="h3">Pick a time to talk</h3><p>Right after you send it, choose a 20-minute call with the Vital Works team.</p></div></li>
         <li class="card fstep glow" data-rv><div><h3 class="h3">Get a plan that fits</h3><p>Enrollment sized to your team, department or system.</p></div></li>
       </ol>
       <div class="grid" style="margin-top:clamp(12px,1.4vw,18px)">
@@ -1012,8 +1044,8 @@ html.adobe-on .btn.lg{letter-spacing:0}
 
     <div class="card card-mint on-mint cta sd">
       <h2>Start with a conversation.</h2>
-      <p class="lead">Tell the team about your people and what you’re seeing. Two minutes.</p>
-      <div class="acts"><button class="btn btn-dark" type="button" data-inq-open="team" data-mag>Request a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="link plain" href="tel:+16124171105">(612) 417-1105</a></div>
+      <p class="lead">Tell the team about your people and what you’re seeing, then pick a time to talk. Two minutes.</p>
+      <div class="acts"><button class="btn btn-dark" type="button" data-inq-open="team" data-mag>Book a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="link plain" href="tel:+16124171105">(612) 417-1105</a></div>
     </div>
     <p class="next"><a class="btn btn-ghost" href="#sponsors">Next: Sponsors and partners <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 
@@ -1175,7 +1207,7 @@ html.adobe-on .btn.lg{letter-spacing:0}
       <p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>Contact</p>
       <h1 data-words>Get in <em>touch.</em></h1>
       <p class="lead">For a team or a sponsorship, the short request is the fastest way in. For anything else, write here.</p>
-      <div class="acts"><button class="btn" type="button" data-inq-open="team" data-mag>Request a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn btn-ghost" type="button" data-inq-open="sponsor">Start a sponsor inquiry</button></div>
+      <div class="acts"><button class="btn" type="button" data-inq-open="team" data-mag>Book a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn btn-ghost" type="button" data-inq-open="sponsor">Start a sponsor inquiry</button></div>
     </header>
 
     <div class="grid" style="padding-bottom:clamp(36px,5vw,64px)">
@@ -1518,7 +1550,7 @@ const scrim = $('#scrim'), sheet = $('#sheet'), more = $('#more'), shBody = $('#
 let openEl = null, lastFocus = null;
 sheet.inert = true; more.inert = true;
 function setInert(on) { [mainEl, foot, nav, tabbar].forEach(el => { el.inert = on; }); }
-function focusFirst() { if (demo || !openEl) return; const f = $('.opt, input, textarea, .q-res .btn, .more-links a', openEl); if (f) f.focus({ preventScroll: true }); }
+function focusFirst() { if (demo || !openEl) return; const f = $('.opt, input, textarea, .bk-c, .q-res .btn, .more-links a', openEl); if (f) f.focus({ preventScroll: true }); }
 function openSheet(el) {
   if (openEl && openEl !== el) { openEl.classList.remove('open'); openEl.setAttribute('aria-hidden', 'true'); openEl.inert = true; }
   else if (!openEl) lastFocus = d.activeElement;
@@ -1561,27 +1593,46 @@ const KEYS = ['team', 'sponsor', 'enroll', 'read'];
 const RES = {
   enroll: { t: 'Stress Mastery Academy', alt: 'The Academy', href: '#academy', cta: 'See the Academy',
     d: 'You are ready to start. Eight weeks, self-paced, with a biometric device that shows your progress.',
-    next: ['Enroll online. Your biometric device is included.', 'Work through eight weeks of lessons at your own pace.', 'Join Dr. Berry live every two weeks.'] },
-  team: { t: 'A conversation about your team', alt: 'The Academy for teams', href: '#teams', inq: 'team', cta: 'Request a consultation',
+    next: ['Enroll online. Your biometric device is included.', 'Work through eight weeks of lessons at your own pace.', 'Join Dr. Berry live every two weeks.'],
+    proof: ['100%', 'report less stress within the first two weeks'] },
+  team: { t: 'A conversation about your team', alt: 'The Academy for teams', href: '#teams', inq: 'team', cta: 'Book a consultation',
     d: 'You are carrying this for more than one person. Vital Works brings the Academy to teams, departments and whole organizations.',
-    next: ['Send a short request. It takes about two minutes.', 'The Vital Works team replies to set up a conversation.', 'You get a plan sized to your people.'] },
+    next: ['Answer a few questions. It takes about two minutes.', 'Pick a time to talk, right after you send it.', 'You get a plan sized to your people.'],
+    proof: ['98%', 'report no high-grade burnout symptoms at 90 days'] },
   sponsor: { t: 'Sponsor access', alt: 'Sponsoring access', href: '#sponsors', inq: 'sponsor', cta: 'Start a sponsor inquiry',
     d: 'You want to put this in the hands of people who serve. Sponsors fund the Academy for healthcare workers, first responders, police, teachers, veterans and military.',
-    next: ['Tell the team who you want to support.', 'They reply to talk through what a sponsorship can fund.', 'Vital Works delivers the program to the group you chose.'] },
+    next: ['Tell the team who you want to support.', 'Pick a time to talk through what a sponsorship can fund.', 'Vital Works delivers the program to the group you chose.'],
+    proof: ['2.8×', 'decision accuracy in high-stress situations'] },
   read: { t: 'Start with the evidence', alt: 'The library', href: '#library', cta: 'Open the library',
     d: 'There is no need to commit yet. The white paper makes the case, and the library holds the research behind it.',
     next: ['Get the white paper by email.', 'Read the clinical evidence.', 'Come back to these questions when you want more.'] }
 };
+const WHEN = { q: 'When would you want to start?', o: ['As soon as we can', 'In the next three months', 'Later this year', 'I’m exploring for now'] };
 const INQ = {
-  team: { name: 'Consultation request', send: 'Send my request',
+  team: { name: 'Consultation request', send: 'Send and pick a time', cal: 'Vital Works consultation',
     q: [ { q: 'How many people are you thinking about?', o: ['Just me', '2 to 25', '26 to 250', 'More than 250'] },
-         { q: 'Where do they work?', o: ['A hospital or health system', 'A clinic or practice', 'Public safety or education', 'Somewhere else'] } ],
-    done: 'On the live site this goes straight to the Vital Works team, who reply to set up a conversation.' },
-  sponsor: { name: 'Sponsor inquiry', send: 'Send my inquiry',
+         { q: 'Where do they work?', o: ['A hospital or health system', 'A clinic or practice', 'Public safety or education', 'Somewhere else'] },
+         WHEN,
+         { q: 'What is your part in the decision?', o: ['I make it', 'I share it with others', 'I’m bringing options to someone else'] } ],
+    read: 'The team has your request and reads it before you talk. You leave the call with a plan sized to your people.' },
+  sponsor: { name: 'Sponsor inquiry', send: 'Send and pick a time', cal: 'Vital Works sponsor conversation',
     q: [ { q: 'Who do you want to support?', o: ['Healthcare professionals', 'First responders or police', 'Teachers', 'Veterans and military'] },
-         { q: 'What kind of support do you have in mind?', o: ['Funding seats for a group', 'An ongoing partnership', 'I’m not sure yet'] } ],
-    done: 'On the live site this goes straight to the Vital Works team, who reply to talk through what a sponsorship can fund.' }
+         { q: 'What kind of support do you have in mind?', o: ['Funding seats for a group', 'An ongoing partnership', 'I’m not sure yet'] },
+         WHEN ],
+    read: 'The team has your inquiry and reads it before you talk. You leave the call knowing what a sponsorship can fund.' }
 };
+const A_OUT = 99;
+const BK_TIMES = ['10:00 AM', '1:00 PM', '4:00 PM'], BK_HOURS = [10, 13, 16];
+const bkDays = (() => {   // the next six weekdays, starting two days out
+  const out = [], dt = new Date(); dt.setHours(12, 0, 0, 0); dt.setDate(dt.getDate() + 2);
+  while (out.length < 6) {
+    if (dt.getDay() % 6) out.push({ wd: dt.toLocaleDateString('en-US', { weekday: 'short' }), md: dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      long: dt.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }), ymd: dt.getFullYear() + String(dt.getMonth() + 1).padStart(2, '0') + String(dt.getDate()).padStart(2, '0') });
+    dt.setDate(dt.getDate() + 1);
+  }
+  return out;
+})();
+let lead = null;
 let flow = 'quiz', kind = 'team', qi = 0, answers = [], ai = 0, app = {}, picking = false;
 
 const newsForm = (id, what, title, text, btn) => '<form class="form" data-news="' + what + '" novalidate><h3>' + title + '</h3><p>' + text + '</p>' +
@@ -1606,6 +1657,26 @@ function score() {
   const order = KEYS.slice().sort((a, b) => s[b] - s[a]);
   return { key: order[0], second: order[1], sector: answers[1] };
 }
+function renderGate() {
+  setProg(4); qBack.hidden = false;
+  shBody.innerHTML = '<div class="q-step"><p class="q-count">Your starting point is ready</p><h2 class="q-h" id="quiz-h">Where should we send it?</h2>' +
+    '<form data-gate-form novalidate>' +
+    '<div class="fld"><label for="g-name">First name</label><input class="inp" id="g-name" name="name" autocomplete="given-name" aria-describedby="g-name-err"><span class="fld-err" id="g-name-err"></span></div>' +
+    '<div class="fld"><label for="g-email">Email address</label><input class="inp" id="g-email" name="email" type="email" autocomplete="email" aria-describedby="g-email-err"><span class="fld-err" id="g-email-err"></span></div>' +
+    '<button class="btn" type="submit">Show my starting point ' + ARR + '</button>' +
+    '<p class="form-note" style="margin-top:12px">You see it now and get it by email, with the white paper. Unsubscribe any time.</p></form></div>';
+}
+function gateSubmit(f) {
+  const name = f.elements.name.value.trim(), email = f.elements.email.value.trim();
+  const okN = name.length > 0, okE = EMAIL.test(email);
+  f.elements.name.setAttribute('aria-invalid', String(!okN)); f.elements.email.setAttribute('aria-invalid', String(!okE));
+  $('#g-name-err').textContent = okN ? '' : 'Add your first name.';
+  $('#g-email-err').textContent = okE ? '' : 'Enter an email address, like name@example.com.';
+  if (!okN) { f.elements.name.focus(); return; }
+  if (!okE) { f.elements.email.focus(); return; }
+  lead = { name, email }; store.set('vw_lead', '1'); track('quiz_lead');
+  renderResult(); shBody.scrollTop = 0; focusFirst();
+}
 function renderResult(key, sector) {
   let second;
   if (!key) {
@@ -1621,42 +1692,60 @@ function renderResult(key, sector) {
   setProg(4); qBack.hidden = answers.length === 0;
   shBody.innerHTML = '<div class="q-step q-res"><p class="q-count">Your starting point</p><h2 class="q-h" id="quiz-h">' + r.t + '</h2>' +
     '<p class="lead">' + r.d + built + '</p>' +
+    (r.proof ? '<p class="q-proof"><b>' + r.proof[0] + '</b><span>' + r.proof[1] + '<small>Reported by Vital Works for Academy participants, October 2021 to January 2026.</small></span></p>' : '') +
     '<ol class="tl">' + r.next.map(n => '<li>' + n + '</li>').join('') + '</ol>' +
     '<div class="q-act">' + primary + '<a class="link" href="' + RES[second].href + '">Also a fit: ' + RES[second].alt + '</a></div>' +
+    (key === 'enroll' ? '<p class="q-also"><a class="link" href="https://drtamiberry.com" target="_blank" rel="noopener">Want Dr. Berry one to one? Private coaching</a></p>' : '') +
     '<p style="margin-top:6px"><button type="button" class="link plain" data-q-restart>Start over</button></p>' +
-    (key === 'read'
+    (lead ? '<p class="form-note q-sent">On the live site ' + (key === 'read' ? 'the white paper is emailed to ' + esc(lead.email) + '.' : 'this result is emailed to ' + esc(lead.email) + ', with the white paper.') + ' Preview only: nothing was sent.</p>'
+    : key === 'read'
       ? newsForm('q-email', 'paper', 'Get the white paper', 'Dr. Berry’s case for treating burnout as physiology. Free.', 'Send it to me')
       : newsForm('q-email', 'result', 'Send this to my inbox', 'Get your result by email, with the white paper.', 'Send my result')) + '</div>';
 }
 function renderInq() {
-  const K = INQ[kind];
-  qBack.hidden = ai === 0 || ai === 4;
+  const K = INQ[kind], n = K.q.length, NOTE = n + 1, BOOK = n + 2, DONE = n + 3, total = n + 3;
+  const count = i => '<p class="q-count">' + K.name + ', step ' + i + ' of ' + total + '</p>';
+  const prog = i => setProg(Math.max(1, Math.round(i / total * 4)));
+  qBack.hidden = ai === 0 || ai === DONE;
   if (ai === 0) {
-    setProg(1);
-    shBody.innerHTML = '<div class="q-step"><p class="q-count">' + K.name + ', step 1 of 4</p><h2 class="q-h" id="quiz-h">First, who are you?</h2>' +
+    prog(1);
+    shBody.innerHTML = '<div class="q-step">' + count(1) + '<h2 class="q-h" id="quiz-h">First, who are you?</h2>' +
       '<form data-inq-form novalidate><div class="fld2">' +
       '<div class="fld"><label for="ap-name">Your name</label><input class="inp" id="ap-name" name="name" autocomplete="name" value="' + esc(app.name || '') + '" aria-describedby="ap-name-err"><span class="fld-err" id="ap-name-err"></span></div>' +
       '<div class="fld"><label for="ap-email">Work email</label><input class="inp" id="ap-email" name="email" type="email" autocomplete="email" value="' + esc(app.email || '') + '" aria-describedby="ap-email-err"><span class="fld-err" id="ap-email-err"></span></div>' +
       '<div class="fld"><label for="ap-role">Your role</label><input class="inp" id="ap-role" name="role" autocomplete="organization-title" value="' + esc(app.role || '') + '"></div>' +
       '<div class="fld"><label for="ap-org">Organization</label><input class="inp" id="ap-org" name="org" autocomplete="organization" value="' + esc(app.org || '') + '"></div>' +
       '</div><button class="btn" type="submit">Continue ' + ARR + '</button></form></div>';
-  } else if (ai === 1 || ai === 2) {
+  } else if (ai >= 1 && ai <= n) {
     const q = K.q[ai - 1];
-    setProg(ai + 1);
-    shBody.innerHTML = '<div class="q-step"><p class="q-count">' + K.name + ', step ' + (ai + 1) + ' of 4</p><h2 class="q-h" id="quiz-h">' + q.q + '</h2>' + optsHTML(q.o) + '</div>';
+    prog(ai + 1);
+    shBody.innerHTML = '<div class="q-step">' + count(ai + 1) + '<h2 class="q-h" id="quiz-h">' + q.q + '</h2>' + optsHTML(q.o) + '</div>';
     if (app['a' + ai] != null) $$('.opt', shBody)[app['a' + ai]].classList.add('sel');
-  } else if (ai === 3) {
-    setProg(4);
-    shBody.innerHTML = '<div class="q-step"><p class="q-count">' + K.name + ', step 4 of 4</p><h2 class="q-h" id="quiz-h">Anything the team should know before you talk?</h2>' +
+  } else if (ai === NOTE) {
+    prog(NOTE + 1);
+    shBody.innerHTML = '<div class="q-step">' + count(NOTE + 1) + '<h2 class="q-h" id="quiz-h">Anything the team should know before you talk?</h2>' +
       '<form data-inq-form novalidate><div class="fld"><label for="ap-note">In your own words (optional)</label><textarea class="inp" id="ap-note" name="note">' + esc(app.note || '') + '</textarea></div>' +
       '<button class="btn" type="submit">' + K.send + ' ' + ARR + '</button></form></div>';
-  } else if (ai === 4) {
+  } else if (ai === BOOK) {
+    prog(total);
+    const ok = app.day != null && app.time != null;
+    shBody.innerHTML = '<div class="q-step">' + count(total) + '<h2 class="q-h" id="quiz-h">Pick a time to talk.</h2>' +
+      '<p class="lead bk-lead">Twenty minutes on Zoom with the Vital Works team. Times are Eastern.</p>' +
+      '<div class="bk" role="group" aria-label="Day">' + bkDays.map((x, i) => '<button type="button" class="bk-c' + (i === app.day ? ' sel' : '') + '" data-bk-day="' + i + '" aria-pressed="' + (i === app.day) + '"><b>' + x.wd + '</b><span>' + x.md + '</span></button>').join('') + '</div>' +
+      '<div class="bk bk-t" role="group" aria-label="Time">' + BK_TIMES.map((x, i) => '<button type="button" class="bk-c' + (i === app.time ? ' sel' : '') + '" data-bk-time="' + i + '" aria-pressed="' + (i === app.time) + '">' + x + '</button>').join('') + '</div>' +
+      '<button class="btn" type="button" data-bk-go' + (ok ? '' : ' disabled') + '>Confirm this time ' + ARR + '</button>' +
+      '<p class="form-note" style="margin-top:12px">Preview: on the live site this shows the team’s real calendar.</p></div>';
+  } else if (ai === DONE) {
     setProg(4);
-    const first = esc((app.name || '').trim().split(/\s+/)[0] || '');
-    shBody.innerHTML = '<div class="q-step q-res"><p class="q-count">' + K.name + ' received</p><h2 class="q-h" id="quiz-h">Thank you' + (first ? ', ' + first : '') + '.</h2>' +
-      '<p class="lead">' + K.done + '</p>' +
-      '<p class="form-note" style="margin-top:10px">Preview only: nothing was sent.</p>' +
-      '<div class="q-act"><button type="button" class="btn" data-sheet-close>Back to the site</button><a class="link" href="#library">Read the evidence while you wait</a></div></div>';
+    const first = esc((app.name || '').trim().split(/\s+/)[0] || ''), dy = bkDays[app.day] || bkDays[0], tm = BK_TIMES[app.time] || BK_TIMES[0];
+    const h = String(BK_HOURS[app.time] || 10).padStart(2, '0'), at = dy.ymd + 'T' + h + '0000', to = dy.ymd + 'T' + h + '2000';
+    const cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(K.cal) + '&dates=' + at + '/' + to + '&ctz=America/New_York&details=' + encodeURIComponent('A 20-minute conversation with the Vital Works team. The Zoom link is in your confirmation email.');
+    shBody.innerHTML = '<div class="q-step q-res"><p class="q-count">You are booked</p><h2 class="q-h" id="quiz-h">See you then' + (first ? ', ' + first : '') + '.</h2>' +
+      '<dl class="bk-sum"><div><dt>When</dt><dd>' + dy.long + ', ' + tm + ' Eastern</dd></div><div><dt>With</dt><dd>The Vital Works team, on Zoom</dd></div><div><dt>Length</dt><dd>20 minutes</dd></div></dl>' +
+      '<p class="lead">' + K.read + '</p>' +
+      '<ol class="tl"><li>A confirmation with the Zoom link goes to ' + esc(app.email || 'your inbox') + '.</li><li>You get a reminder the day before and again an hour before.</li><li>Need to move it? Reply to that email.</li></ol>' +
+      '<p class="form-note" style="margin-top:14px">Preview only: nothing was sent or booked.</p>' +
+      '<div class="q-act"><a class="btn" href="' + cal + '" target="_blank" rel="noopener">Add to my calendar ' + ARR + '</a><a class="link" href="#library">Read the evidence before you talk</a></div></div>';
   } else {
     setProg(4);
     shBody.innerHTML = '<div class="q-step q-res"><p class="q-count">A faster way in</p><h2 class="q-h" id="quiz-h">Enroll yourself today.</h2>' +
@@ -1664,21 +1753,26 @@ function renderInq() {
       '<div class="q-act"><a class="btn" href="#academy">See the Academy ' + ARR + '</a><a class="link" href="https://drtamiberry.mykajabi.com/offers/LpyAbYv9/checkout" target="_blank" rel="noopener">Enroll now</a></div></div>';
   }
 }
+function bookGo() {
+  if (app.day == null || app.time == null) return;
+  ai = INQ[kind].q.length + 3; track('call_booked', { kind });
+  renderInq(); shBody.scrollTop = 0; focusFirst();
+}
 function pick(i) {
   if (picking) return;
   if (flow === 'quiz') {
     if (qi >= QS.length || !QS[qi].o[i]) return;
     answers[qi] = i; track('quiz_answer', { question: qi + 1, answer: i + 1 });
   } else {
-    if ((ai !== 1 && ai !== 2) || !INQ[kind].q[ai - 1].o[i]) return;
+    if (ai < 1 || ai > INQ[kind].q.length || !INQ[kind].q[ai - 1].o[i]) return;
     app['a' + ai] = i; track('inquiry_step', { kind, step: ai + 1 });
   }
   picking = true; blip(660);
   $$('.opt', shBody).forEach((b, n) => b.classList.toggle('sel', n === i));
   setTimeout(() => {
     picking = false;
-    if (flow === 'quiz') { qi++; if (qi < QS.length) renderQ(); else renderResult(); }
-    else { ai = (kind === 'team' && ai === 1 && i === 0) ? 9 : ai + 1; renderInq(); }
+    if (flow === 'quiz') { qi++; if (qi < QS.length) renderQ(); else if (demo || lead) renderResult(); else renderGate(); }
+    else { ai = (kind === 'team' && ai === 1 && i === 0) ? A_OUT : ai + 1; renderInq(); }
     shBody.scrollTop = 0; focusFirst();
   }, RM ? 0 : 420);
 }
@@ -1693,6 +1787,7 @@ function openQuiz(o) {
 function openInq(k, o) {
   o = o || {}; demo = !!o.demo;
   flow = 'inq'; kind = INQ[k] ? k : 'team'; picking = false; ai = 0; app = {};
+  if (lead) { app.name = lead.name; app.email = lead.email; }
   renderInq(); shBody.scrollTop = 0; track('inquiry_open', { kind }); openSheet(sheet);
 }
 function inqSubmit(f) {
@@ -1706,7 +1801,7 @@ function inqSubmit(f) {
     if (!okE) { f.elements.email.focus(); return; }
     app.name = name; app.email = email; app.role = f.elements.role.value.trim(); app.org = f.elements.org.value.trim();
     ai = 1; track('inquiry_step', { kind, step: 1 });
-  } else if (ai === 3) { app.note = f.elements.note.value.trim(); ai = 4; track('inquiry_sent', { kind }); }
+  } else if (ai === INQ[kind].q.length + 1) { app.note = f.elements.note.value.trim(); ai++; track('inquiry_sent', { kind }); }
   renderInq(); shBody.scrollTop = 0; focusFirst();
 }
 
@@ -1786,7 +1881,7 @@ d.addEventListener('click', e => {
   if (t.closest('[data-q-restart]')) { store.del('vw_path'); store.del('vw_sector'); labelPath(); openQuiz({ fresh: true }); return; }
   if (t.closest('[data-q-back]')) {
     if (flow === 'quiz') { qi = Math.max(0, Math.min(qi, QS.length) - 1); renderQ(); }
-    else { ai = ai === 9 ? 1 : Math.max(0, ai - 1); renderInq(); }
+    else { ai = ai === A_OUT ? 1 : Math.max(0, ai - 1); renderInq(); }
     focusFirst(); return;
   }
   const ch = t.closest('.fchip');
@@ -1802,11 +1897,21 @@ d.addEventListener('click', e => {
     try { navigator.clipboard.writeText(cp.dataset.copy).then(() => say('Copied'), () => say('Select the address')); } catch (err) { say('Select the address'); }
     return;
   }
+  const bk = t.closest('[data-bk-day],[data-bk-time]');
+  if (bk) {
+    const day = bk.dataset.bkDay != null; if (day) app.day = +bk.dataset.bkDay; else app.time = +bk.dataset.bkTime;
+    $$(day ? '[data-bk-day]' : '[data-bk-time]', shBody).forEach(x => { const on = x === bk; x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on); });
+    const go = $('[data-bk-go]', shBody); if (go) go.disabled = !(app.day != null && app.time != null);
+    blip(600); return;
+  }
+  if (t.closest('[data-bk-go]')) { bookGo(); return; }
   const opt = t.closest('.opt');
   if (opt) pick(+opt.dataset.i);
 });
 d.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 d.addEventListener('submit', e => {
+  const gf = e.target.closest('[data-gate-form]');
+  if (gf) { e.preventDefault(); gateSubmit(gf); return; }
   const af = e.target.closest('[data-inq-form]');
   if (af) { e.preventDefault(); inqSubmit(af); return; }
   const cf = e.target.closest('[data-contact-form]');
@@ -2238,6 +2343,7 @@ window.VW = {
   $, $$, go, view: () => current, openQuiz, openInq, openMore: () => openSheet(more), closeSheet, pick, setFilter, seg: (n, i) => segs[n](i, true),
   fill(v) { for (const k in v) { const el = $('#ap-' + k); if (el) el.value = v[k]; } },
   submit() { const f = $('[data-inq-form]', shBody); if (f) inqSubmit(f); },
+  book(a, b) { app.day = a == null ? 1 : a; app.time = b == null ? 1 : b; bookGo(); },
   stir(v) { shake = clamp(v); }, sound, gl: () => !!G, beat: () => beatF,
   faq(n, open) { toggleAcc($$('.view:not([hidden]) .acc-i')[n], open); }
 };
@@ -2314,6 +2420,28 @@ window.VW = {
   var q = false; new MutationObserver(function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; all(); }); }).observe(document.body, { childList: true, subtree: true });
   if (window.LG) ['.nav', '.tabbar'].forEach(function (s) { var el = document.querySelector(s); if (el) LG.watch(el); });
   if (document.fonts && document.fonts.load) { document.fonts.load('300 20px "acumin-pro-1"').then(function () { if (document.fonts.check('300 20px "acumin-pro-1"')) { document.documentElement.classList.add('adobe-on'); window.dispatchEvent(new Event('resize')); } }).catch(function () {}); }
+})();
+
+/* ===== The floating bar and the phone tab bar thicken over light cards, so their labels stay readable ===== */
+(function () {
+  var bars = [].slice.call(document.querySelectorAll('.nav, .tabbar')); if (!bars.length || !document.elementsFromPoint) return;
+  var q = false;
+  var light = function (el) { return !!(el && el.closest && el.closest('.on-paper, .on-mint, .card-paper, .card-mint')); };
+  var check = function () {
+    q = false;
+    bars.forEach(function (b) {
+      var r = b.getBoundingClientRect(); if (!r.width || !r.height) return;
+      var y = r.top + r.height / 2, hit = 0;
+      [.1, .5, .9].forEach(function (f) {
+        var st = document.elementsFromPoint(r.left + r.width * f, y);
+        for (var i = 0; i < st.length; i++) { if (b.contains(st[i])) continue; if (light(st[i])) hit++; break; }
+      });
+      b.classList.toggle('lg-dense', hit > 0);
+    });
+  };
+  var ask = function () { if (!q) { q = true; requestAnimationFrame(check); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('hashchange', function () { setTimeout(ask, 400); });
+  ask(); setTimeout(ask, 1500);
 })();
 </script>
 </body>
