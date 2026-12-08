@@ -1,5 +1,3 @@
-<!doctype html><html><head><meta charset=utf8>
-<meta name="robots" content="noindex, nofollow"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -535,6 +533,92 @@ select.inp option{color:#0B1B36}
 @media(min-width:900px){.gets{grid-template-columns:6fr 5fr}}
 .on-paper .ticks li::before{background:rgba(27,86,184,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B56B8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
 </style>
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/pbo6fgv.css">
+<style id="vw-up">
+/* ===== Liquid glass: one optical construction, tuned per site through custom properties ===== */
+@property --lg-a{syntax:"<angle>";inherits:true;initial-value:218deg}
+@property --lg-s{syntax:"<number>";inherits:true;initial-value:0}
+@keyframes lgDrift{0%{transform:translate3d(-14%,6%,0) rotate(0deg) scale(1)}50%{transform:translate3d(12%,-8%,0) rotate(160deg) scale(1.18)}100%{transform:translate3d(-14%,6%,0) rotate(360deg) scale(1)}}
+@keyframes lgSweep{0%,62%{transform:translateX(-160%) skewX(-22deg);opacity:0}66%{opacity:.9}86%{opacity:.9}100%{transform:translateX(460%) skewX(-22deg);opacity:0}}
+.lg{
+  --lg-h:54px;--lg-r:999px;--lg-pad:1.5rem;
+  --lg-tint:rgba(14,25,44,.74);--lg-ink:#F6EDE1;--lg-rim:255,255,255;--lg-glow:111,160,255;--lg-warm:255,236,210;
+  --lg-blur:5px;--lg-sat:1.3;--lg-pool:.42;--lg-spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.9rem;min-height:var(--lg-h);padding:0 var(--lg-pad);
+  border:0;border-radius:var(--lg-r);background:none;color:var(--lg-ink);font:500 .96rem/1 var(--f-body,system-ui);letter-spacing:-.006em;text-decoration:none;white-space:nowrap;
+  cursor:pointer;isolation:isolate;overflow:visible;-webkit-tap-highlight-color:transparent;
+  transition:transform .7s var(--lg-spring),scale .55s var(--lg-spring),filter .4s;
+}
+/* light pooled under the glass; it drifts, and the glass bends it at the rim */
+.lg-c{position:absolute;inset:-3px;border-radius:inherit;overflow:hidden;z-index:-3;pointer-events:none;}
+.lg-c::before{content:"";position:absolute;left:-6%;top:-120%;width:58%;height:340%;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--lg-glow),var(--lg-pool,.5)),rgba(var(--lg-glow),0));filter:blur(10px);animation:lgDrift 13s ease-in-out infinite}
+/* the glass body */
+.lg::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(90px 60px at var(--lx,28%) var(--ly,-10%),rgba(255,255,255,calc(.16 + var(--lg-s)*.2)),transparent 70%),
+    linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 42%,rgba(255,255,255,.05)),
+    var(--lg-tint);
+  -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));
+  box-shadow:
+    inset 0 1.5px 1px -.5px rgba(var(--lg-rim),.7),
+    inset 0 -1.5px 1px -.5px rgba(var(--lg-rim),.28),
+    inset 0 9px 12px -10px rgba(255,255,255,.4),
+    inset 0 -14px 18px -14px rgba(var(--lg-glow),.75),
+    inset 0 0 0 .5px rgba(var(--lg-rim),.22),
+    0 1px 1.5px rgba(8,14,26,.3),
+    0 12px 24px -12px rgba(8,14,26,.55),
+    0 22px 34px -22px rgba(var(--lg-glow),.7);
+  transition:box-shadow .5s,background-color .5s}
+.lg-refract .lg::before{-webkit-backdrop-filter:var(--lg-f,blur(var(--lg-blur))) saturate(var(--lg-sat)) brightness(1.03);backdrop-filter:var(--lg-f,blur(var(--lg-blur))) saturate(var(--lg-sat)) brightness(1.03)}
+/* the lit edge: bright where the light meets the glass, and again where it leaves */
+.lg::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;z-index:2;pointer-events:none;
+  background:conic-gradient(from var(--lg-a),rgba(var(--lg-rim),1),rgba(var(--lg-rim),.1) 16%,rgba(var(--lg-rim),0) 34%,rgba(var(--lg-glow),.85) 50%,rgba(var(--lg-rim),.08) 68%,rgba(var(--lg-rim),0) 84%,rgba(var(--lg-rim),1));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  transition:--lg-a .9s cubic-bezier(.22,1,.36,1)}
+/* a slow band of light crossing the surface */
+.lg-w{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:1;pointer-events:none}
+.lg-w::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:26%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);filter:blur(3px);animation:lgSweep 7.5s cubic-bezier(.4,0,.2,1) infinite;animation-delay:var(--lg-d,0s)}
+/* states */
+.lg:hover,.lg.hov{--lg-s:1;--lg-a:38deg}
+.lg:hover::before,.lg.hov::before{box-shadow:inset 0 1.5px 1px -.5px rgba(var(--lg-rim),.9),inset 0 -1.5px 1px -.5px rgba(var(--lg-rim),.4),inset 0 9px 12px -10px rgba(255,255,255,.5),inset 0 -18px 22px -14px rgba(var(--lg-glow),.95),inset 0 0 0 .5px rgba(var(--lg-rim),.3),0 1px 1.5px rgba(8,14,26,.3),0 18px 30px -14px rgba(8,14,26,.55),0 30px 44px -22px rgba(var(--lg-glow),.9)}
+.lg:active{scale:.96 .93;transition-duration:.12s;transition-timing-function:ease-out}
+.lg:active::before{box-shadow:inset 0 3px 6px -1px rgba(8,14,26,.45),inset 0 -1px 1px rgba(var(--lg-rim),.5),inset 0 -10px 14px -12px rgba(var(--lg-glow),.9),0 1px 1px rgba(8,14,26,.3),0 4px 8px -4px rgba(8,14,26,.5)}
+.lg>span:not(.lg-b):not(.tb-cell),.lg{text-shadow:0 1px 0 rgba(8,14,26,var(--lg-emboss,.22))}
+.lg:focus-visible{outline:2px solid rgba(var(--lg-glow),1);outline-offset:4px}
+.lg[disabled],.lg[aria-disabled="true"]{filter:saturate(.3) opacity(.5);pointer-events:none}
+/* the bead: a small convex lens that carries the icon */
+.lg-b{position:relative;display:grid;place-items:center;flex:none;width:calc(var(--lg-h) - 14px);height:calc(var(--lg-h) - 14px);margin-right:calc(7px - var(--lg-pad));border-radius:50%;color:var(--lg-bead-ink,currentColor);background:radial-gradient(circle at 50% 120%,rgba(var(--lg-glow),.55),rgba(var(--lg-glow),0) 62%),rgba(255,255,255,.07);box-shadow:inset 0 1.2px .5px -.2px rgba(var(--lg-rim),.85),inset 0 -1.2px .5px -.2px rgba(var(--lg-rim),.3),inset 0 0 0 .6px rgba(var(--lg-rim),.28),inset 0 4px 7px -4px rgba(8,14,26,.35),0 3px 8px -3px rgba(8,14,26,.45);transition:transform .7s var(--lg-spring)}
+.lg:hover .lg-b,.lg.hov .lg-b{transform:translateX(3px) scale(1.06)}
+.lg:active .lg-b{transform:scale(.9)}
+@media(prefers-reduced-motion:reduce){.lg-c::before,.lg-c::after,.lg-w::before{animation:none}.lg,.lg-b{transition:none}}
+/* ===== Vital Works: luminous precision glass. Lozenge shape, the arrow in a square lens on the left. ===== */
+.btn.lg{--lg-h:52px;--lg-r:19px;--lg-pad:1.4rem;--lg-tint:rgba(143,194,255,.84);--lg-ink:#071B3A;--lg-glow:214,234,255;--lg-emboss:0;--lg-pool:.5;gap:.8rem;border:0;font:500 .98rem/1 var(--f-body);letter-spacing:-.008em;box-shadow:none}
+.btn.lg:hover{box-shadow:none}
+.btn.lg .lg-b{order:-1;margin:0 0 0 calc(7px - var(--lg-pad));border-radius:13px;width:calc(var(--lg-h) - 14px);height:calc(var(--lg-h) - 14px)}
+.btn.lg:hover .lg-b{transform:translateX(-2px) scale(1.05)}
+.btn.lg .lg-b .arr{transition:transform .6s var(--ease)}
+.btn.lg:hover .lg-b .arr{transform:translateX(3px)}
+.btn-ghost.lg{--lg-tint:rgba(143,194,255,.09);--lg-ink:#EDF2FA;--lg-glow:143,194,255;--lg-blur:2.5px;--lg-pool:.3;--lg-emboss:.25;background:none}
+.btn-ghost.lg:hover{background:none;border:0}
+.btn-dark.lg{--lg-tint:rgba(7,27,58,.86);--lg-ink:#EDF2FA;--lg-glow:143,194,255;--lg-emboss:.25}
+.on-paper .btn.lg{--lg-tint:rgba(11,27,54,.9);--lg-ink:#F2F5FA;--lg-glow:120,170,255;--lg-emboss:.25}
+.on-paper .btn-ghost.lg{--lg-tint:rgba(11,27,54,.05);--lg-ink:#0B1B36;--lg-glow:27,86,184;--lg-emboss:0}
+.btn-sm.lg{--lg-h:42px;--lg-r:15px;--lg-pad:1.1rem;font-size:.9rem}
+.btn-sm.lg .lg-b{border-radius:10px}
+.hero .btn-ghost.lg{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* the floating bar and the phone tab bar bend what passes beneath them */
+.lg-refract .nav,.lg-refract .tabbar{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03)),rgba(10,23,48,.5);-webkit-backdrop-filter:var(--lg-f,blur(22px)) blur(4px) saturate(1.5);backdrop-filter:var(--lg-f,blur(22px)) blur(4px) saturate(1.5)}
+/* ===== Type: Acumin Pro across the site (Adobe Fonts web project pbo6fgv). Lexend stands in where Adobe cannot load. ===== */
+:root{--f-display:"acumin-pro-1","acumin-pro","Lexend","Avenir Next","Segoe UI",system-ui,sans-serif;--f-body:"acumin-pro-1","acumin-pro","Lexend","Avenir Next","Segoe UI",system-ui,sans-serif}
+html.adobe-on{font-synthesis-weight:none}
+html.adobe-on h1,html.adobe-on h2,html.adobe-on h3{letter-spacing:-.024em}
+html.adobe-on .hero h1,html.adobe-on .phead h1{letter-spacing:-.032em;line-height:1.02}
+html.adobe-on .num{letter-spacing:-.04em}
+html.adobe-on .quote blockquote p,html.adobe-on .big p,html.adobe-on .hss-base b{letter-spacing:-.022em}
+html.adobe-on body{font-size:1.09rem}
+html.adobe-on .btn.lg{letter-spacing:0}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -676,7 +760,7 @@ select.inp option{color:#0B1B36}
     <div class="page">
       <div class="sec-head">
         <span class="chip" data-rv>Outcomes, October 2021 to January 2026</span>
-        <h2 class="h2" data-rv>What participants report.</h2>
+        <h2 class="h2" data-rv>What changes, by the numbers.</h2>
       </div>
       <div class="grid">
         <div class="card card-paper on-paper stat c-4" data-rv><div class="num">100%</div><p>report less stress within the first two weeks</p></div>
@@ -823,7 +907,7 @@ select.inp option{color:#0B1B36}
 
     <section class="sec" style="padding-top:0">
       <div class="sec-head">
-        <h2 class="h2" data-rv>What enrollment includes.</h2>
+        <h2 class="h2" data-rv>Everything in your enrollment.</h2>
       </div>
       <div class="grid">
         <div class="card incl glow c-3" data-rv><div class="incl-viz"><div class="weeks" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i></div></div><h3 class="h3">Eight weeks of lessons</h3><p>On demand and self-paced, created by a physician.</p></div>
@@ -850,7 +934,7 @@ select.inp option{color:#0B1B36}
     </section>
 
     <section class="sec" style="padding-top:0">
-      <div class="sec-head"><h2 class="h2" data-rv>Questions people ask.</h2></div>
+      <div class="sec-head"><h2 class="h2" data-rv>Before you enroll.</h2></div>
       <div class="faq">
         <div class="acc-i" data-rv><h3><button class="acc-q" type="button" aria-expanded="false" aria-controls="aq-a1" id="aq-q1"><span>Who is the Academy for?</span><i class="acc-x" aria-hidden="true"></i></button></h3><div class="acc-a" id="aq-a1" role="region" aria-labelledby="aq-q1"><div><p>Healthcare professionals, first responders, educators and leaders, and anyone whose work carries sustained pressure and responsibility.</p></div></div></div>
         <div class="acc-i" data-rv><h3><button class="acc-q" type="button" aria-expanded="false" aria-controls="aq-a2" id="aq-q2"><span>How much time does it take?</span><i class="acc-x" aria-hidden="true"></i></button></h3><div class="acc-a" id="aq-a2" role="region" aria-labelledby="aq-q2"><div><p>Eight weeks of on-demand lessons that you take at your own pace.</p></div></div></div>
@@ -911,7 +995,7 @@ select.inp option{color:#0B1B36}
 
     <section class="sec" style="padding-top:0">
       <div class="sec-head">
-        <h2 class="h2" data-rv>How it starts.</h2>
+        <h2 class="h2" data-rv>From first call to first cohort.</h2>
         <p class="lead" data-rv>Built for physicians, nurses, NPs and PAs, and the people who lead them.</p>
       </div>
       <ol class="flowsteps">
@@ -2160,7 +2244,77 @@ window.VW = {
 })();
 
 </script>
+<script>
+/* Liquid glass engine: builds a refraction map for each glass element, lights its rim from the pointer. */
+(function () {
+  var root = document.documentElement;
+  var UA = navigator.userAgent, CHROMIUM = /Chrome\/\d+/.test(UA) && !/CriOS|FxiOS|EdgiOS/.test(UA) && !!window.CSS && CSS.supports('backdrop-filter', 'blur(1px)');
+  var svg = null, cache = {}, n = 0;
+  function defs() { if (svg) return svg; svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.setAttribute('aria-hidden', 'true'); svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; document.body.appendChild(svg); return svg; }
+  function mapURL(w, h, r, bezel) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'), img = x.createImageData(w, h), d = img.data, hw = w / 2, hh = h / 2, i, j, k = 0;
+    r = Math.min(r, hh, hw);
+    for (j = 0; j < h; j++) for (i = 0; i < w; i++, k += 4) {
+      var px = i + .5 - hw, py = j + .5 - hh, qx = Math.abs(px) - (hw - r), qy = Math.abs(py) - (hh - r), din, nx = 0, ny = 0;
+      if (qx > 0 && qy > 0) { var l = Math.hypot(qx, qy) || 1; din = r - l; nx = qx / l * (px < 0 ? -1 : 1); ny = qy / l * (py < 0 ? -1 : 1); }
+      else if (qx > qy) { din = r - qx; nx = px < 0 ? -1 : 1; } else { din = r - qy; ny = py < 0 ? -1 : 1; }
+      var t = Math.max(0, Math.min(1, din / bezel)), m = din < 0 ? 0 : Math.pow(1 - t, 2.4);
+      d[k] = 128 - nx * m * 127; d[k + 1] = 128 - ny * m * 127; d[k + 2] = 128; d[k + 3] = 255;
+    }
+    x.putImageData(img, 0, 0); return c.toDataURL('image/png');
+  }
+  function filterFor(w, h, r, bezel, scale) {
+    var key = [w, h, Math.round(r), bezel, scale].join('_'); if (cache[key]) return cache[key];
+    var id = 'lg' + (++n), NS = 'http://www.w3.org/2000/svg', f = document.createElementNS(NS, 'filter');
+    f.setAttribute('id', id); f.setAttribute('x', 0); f.setAttribute('y', 0); f.setAttribute('width', w); f.setAttribute('height', h);
+    f.setAttribute('filterUnits', 'userSpaceOnUse'); f.setAttribute('primitiveUnits', 'userSpaceOnUse'); f.setAttribute('color-interpolation-filters', 'sRGB');
+    var chan = function (s, m, res) { return '<feDisplacementMap in="b" in2="map" scale="' + s + '" xChannelSelector="R" yChannelSelector="G"/><feColorMatrix type="matrix" values="' + m + '" result="' + res + '"/>'; };
+    f.innerHTML = '<feImage href="' + mapURL(w, h, r, bezel) + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" result="map"/>' +
+      '<feGaussianBlur in="SourceGraphic" stdDeviation="0.7" result="b"/>' +
+      chan((scale * 1.12).toFixed(1), '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0', 'r') + chan(scale, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0', 'g') + chan((scale * .88).toFixed(1), '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0', 'bl') +
+      '<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="bl" mode="screen"/>';
+    defs().appendChild(f); return (cache[key] = id);
+  }
+  function fit(el) {
+    if (!CHROMIUM) return;
+    var r = el.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height); if (w < 8 || h < 8 || w > 900 || h > 300) return;
+    var cs = getComputedStyle(el), rad = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, h / 2), bz = parseFloat(cs.getPropertyValue('--lg-bezel')) || Math.round(h * .36), sc = parseFloat(cs.getPropertyValue('--lg-bend')) || Math.round(h * .62);
+    el.style.setProperty('--lg-f', 'url(#' + filterFor(w, h, rad, bz, sc) + ')');
+  }
+  var ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { fit(e.target); }); }) : null;
+  function dress(el) {
+    if (el.__lg) return; el.__lg = 1;
+    var has = function (c) { for (var i = 0; i < el.children.length; i++) if (el.children[i].classList.contains(c)) return true; return false; };
+    if (!has('lg-c')) { var c = document.createElement('i'); c.className = 'lg-c'; c.setAttribute('aria-hidden', 'true'); el.insertBefore(c, el.firstChild); }
+    if (!has('lg-w')) { var w = document.createElement('i'); w.className = 'lg-w'; w.setAttribute('aria-hidden', 'true'); w.style.setProperty('--lg-d', (-(Math.random() * 7)).toFixed(2) + 's'); el.insertBefore(w, el.firstChild); }
+    fit(el); if (ro) ro.observe(el);
+  }
+  function scan() { document.querySelectorAll('.lg').forEach(function (el) { el.__lg = el.__lg && el.querySelector(':scope > .lg-c') ? 1 : 0; dress(el); }); }
+  if (CHROMIUM) root.classList.add('lg-refract');
+  window.LG = { scan: scan, fit: fit, watch: function (el) { fit(el); if (ro) ro.observe(el); } };
+  scan();
+  /* the rim light turns to face the pointer, and a soft highlight follows it across the surface */
+  document.addEventListener('pointermove', function (e) {
+    var el = e.target.closest && e.target.closest('.lg'); if (!el) return;
+    var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--lx', (x * 100).toFixed(1) + '%'); el.style.setProperty('--ly', (y * 100).toFixed(1) + '%');
+    el.style.setProperty('--lg-a', (Math.atan2(y - .5, (x - .5) * (r.width / r.height)) * 180 / Math.PI + 90).toFixed(1) + 'deg');
+  }, { passive: true });
+  document.addEventListener('pointerout', function (e) { var el = e.target.closest && e.target.closest('.lg'); if (el && !el.contains(e.relatedTarget)) { el.style.removeProperty('--lg-a'); el.style.removeProperty('--lx'); el.style.removeProperty('--ly'); } }, { passive: true });
+})();
+/* ===== Vital Works: every button is cut from the same glass ===== */
+(function () {
+  var dress = function (b) {
+    if (!b.classList.contains('lg')) b.classList.add('lg');
+    var a = null, i; for (i = 0; i < b.children.length; i++) if (b.children[i].classList.contains('arr')) a = b.children[i];
+    if (a) { var s = document.createElement('span'); s.className = 'lg-b'; s.setAttribute('aria-hidden', 'true'); b.insertBefore(s, b.firstChild); s.appendChild(a); }
+  };
+  var all = function () { document.querySelectorAll('.btn').forEach(dress); if (window.LG) LG.scan(); };
+  all();
+  var q = false; new MutationObserver(function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; all(); }); }).observe(document.body, { childList: true, subtree: true });
+  if (window.LG) ['.nav', '.tabbar'].forEach(function (s) { var el = document.querySelector(s); if (el) LG.watch(el); });
+  if (document.fonts && document.fonts.load) { document.fonts.load('300 20px "acumin-pro-1"').then(function () { if (document.fonts.check('300 20px "acumin-pro-1"')) { document.documentElement.classList.add('adobe-on'); window.dispatchEvent(new Event('resize')); } }).catch(function () {}); }
+})();
+</script>
 </body>
 </html>
-
-</body></html>
