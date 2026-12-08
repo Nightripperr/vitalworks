@@ -674,7 +674,7 @@ html.adobe-on .btn.lg{letter-spacing:0}
 <nav class="tabbar" id="tabbar" aria-label="Main">
   <a class="tab" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
   <a class="tab" href="#academy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5.2 7.500 4.900 4 5v13c3.500-.1 6 .2 8 1.500 2-1.300 4.500-1.600 8-1.500V5c-3.500-.1-6 .2-8 1.500zm0 0v13"/></svg>Academy</a>
-  <button class="tab tab-go" type="button" data-flow-open aria-label="Find your starting point"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.500"/></svg></b>Start</button>
+  <button class="tab tab-go" type="button" data-flow-open aria-label="Start: find your starting point"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.500"/></svg></b>Start</button>
   <a class="tab" href="#teams"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.500 19c.6-3 2.700-4.500 5.500-4.500s4.900 1.500 5.500 4.500"/><circle cx="17" cy="8" r="2.400"/><path d="M17 13.800c2.200.3 3.400 1.700 3.800 4.400"/></svg>Teams</a>
   <button class="tab" type="button" data-more-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>More</button>
 </nav>
@@ -1713,8 +1713,8 @@ function renderInq() {
       '<form data-inq-form novalidate><div class="fld2">' +
       '<div class="fld"><label for="ap-name">Your name</label><input class="inp" id="ap-name" name="name" autocomplete="name" value="' + esc(app.name || '') + '" aria-describedby="ap-name-err"><span class="fld-err" id="ap-name-err"></span></div>' +
       '<div class="fld"><label for="ap-email">Work email</label><input class="inp" id="ap-email" name="email" type="email" autocomplete="email" value="' + esc(app.email || '') + '" aria-describedby="ap-email-err"><span class="fld-err" id="ap-email-err"></span></div>' +
-      '<div class="fld"><label for="ap-role">Your role</label><input class="inp" id="ap-role" name="role" autocomplete="organization-title" value="' + esc(app.role || '') + '"></div>' +
-      '<div class="fld"><label for="ap-org">Organization</label><input class="inp" id="ap-org" name="org" autocomplete="organization" value="' + esc(app.org || '') + '"></div>' +
+      '<div class="fld"><label for="ap-role">Your role (optional)</label><input class="inp" id="ap-role" name="role" autocomplete="organization-title" value="' + esc(app.role || '') + '"></div>' +
+      '<div class="fld"><label for="ap-org">Organization (optional)</label><input class="inp" id="ap-org" name="org" autocomplete="organization" value="' + esc(app.org || '') + '"></div>' +
       '</div><button class="btn" type="submit">Continue ' + ARR + '</button></form></div>';
   } else if (ai >= 1 && ai <= n) {
     const q = K.q[ai - 1];
@@ -2442,6 +2442,22 @@ window.VW = {
   var ask = function () { if (!q) { q = true; requestAnimationFrame(check); } };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('hashchange', function () { setTimeout(ask, 400); });
   ask(); setTimeout(ask, 1500);
+})();
+
+/* ===== Form fields: an error clears the moment the entry becomes valid, and an email is checked when you leave the field ===== */
+(function () {
+  var EM = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, SEL = '#g-name,#g-email,#ap-name,#ap-email';
+  var ok = function (el) { var v = el.value.trim(); return el.type === 'email' ? EM.test(v) : v.length > (el.id === 'ap-name' ? 1 : 0); };
+  var note = function (el) { return document.getElementById(el.id + '-err'); };
+  document.addEventListener('input', function (e) {
+    var el = e.target; if (!el.matches || !el.matches(SEL)) return;
+    if (el.getAttribute('aria-invalid') === 'true' && ok(el)) { el.setAttribute('aria-invalid', 'false'); var x = note(el); if (x) x.textContent = ''; }
+  });
+  document.addEventListener('focusout', function (e) {
+    var el = e.target; if (!el.matches || !el.matches('#g-email,#ap-email')) return;
+    var v = el.value.trim(); if (!v || EM.test(v)) return;
+    el.setAttribute('aria-invalid', 'true'); var x = note(el); if (x) x.textContent = 'Enter an email address, like name@example.com.';
+  });
 })();
 </script>
 </body>
