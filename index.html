@@ -652,60 +652,103 @@ html.adobe-on .btn.lg{letter-spacing:0}
 .pillf input{max-width:100%}
 @media(max-width:379px){.mcl .chip{white-space:normal;padding:6px 13px;border-radius:16px}}
 </style>
-<style id="lg2">
-/* ===== Controls. Flat colour, a hairline, and one considered movement: the label rolls up to its twin while the colour spreads through the button, and the arrow steps out and back in. Nothing shines. ===== */
+<style id="controls">
+@font-face{font-family:"VW Mono";font-style:normal;font-weight:500;font-display:block;src:url(data:font/woff2;base64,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) format("woff2")}
+/* ===== Controls. Five moves, each in its own place: the ticker, the decode, the blur swap, the orbit and the hand-drawn underline. Nothing shines; everything else stays flat and quiet. ===== */
 @property --g-a{syntax:"<angle>";inherits:true;initial-value:218deg}
 @property --g-s{syntax:"<number>";inherits:true;initial-value:0}
-html:root{--g-spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);--g-out:cubic-bezier(.22,1,.36,1);--b-ease:cubic-bezier(.65,.05,.2,1)}
+html:root{--g-spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1);--g-out:cubic-bezier(.22,1,.36,1);--b-ease:cubic-bezier(.65,.05,.2,1);--e1:cubic-bezier(.625,.05,0,1);
+  --f-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,"VW Mono",Consolas,monospace}
 
-/* ---------- the button ---------- */
-html:root .lg{
-  --b-bg:var(--q-bg);--b-ink:var(--q-ink);--b-line:var(--q-line);--b-bd:var(--q-bd,none);--b-bg-on:var(--q-bg-on);--b-ink-on:var(--q-ink-on);--b-line-on:var(--q-line-on);--b-sh:0 0 0 0 transparent;--b-sh-on:0 0 0 0 transparent;--b-spot:var(--q-spot,transparent);
-  --b-dot:var(--q-dot);--b-dot-line:var(--q-dot-line);--b-dot-ink:var(--q-dot-ink);--b-dot-on:var(--q-dot-on);--b-dot-ink-on:var(--q-dot-ink-on);--lg-focus:var(--k-focus);
-  gap:.85rem;border:0;border-radius:var(--lg-r,999px);background:none;box-shadow:none;color:var(--b-ink);font-weight:500;letter-spacing:-.004em;text-shadow:none;overflow:visible;
-  transition:scale .5s var(--g-spring),color .5s var(--b-ease)}
+/* ---------- every button starts flat: one body, one hairline ---------- */
+html:root .lg{--lg-focus:var(--k-focus);
+  gap:12px;border:0;border-radius:999px;background:none;box-shadow:none;color:var(--q-ink);font-weight:500;text-shadow:none;overflow:hidden;
+  transition:scale .5s var(--g-spring),color .4s}
 html:root .lg.lg:hover{box-shadow:none;background:none;border:0}
 html:root .lg>span:not(.lg-b):not(.tb-cell),html:root .lg{text-shadow:none}
-/* the main buttons carry the colour */
-html:root .btn.lg{--b-bg:var(--p-bg);--b-ink:var(--p-ink);--b-line:var(--p-line,transparent);--b-bd:none;--b-bg-on:var(--p-bg-on);--b-ink-on:var(--p-ink-on);--b-line-on:var(--p-line-on,transparent);--b-sh:var(--p-sh,0 0 0 0 transparent);--b-sh-on:var(--p-sh-on,0 0 0 0 transparent);--b-spot:var(--p-spot,transparent);
-  --b-dot:var(--p-dot);--b-dot-line:transparent;--b-dot-ink:var(--p-dot-ink);--b-dot-on:var(--p-dot-on);--b-dot-ink-on:var(--p-dot-ink-on)}
-/* quiet buttons are an outline until they are reached for */
-html:root .lg:is(.btn-ghost,.lg-x,.g2q){--b-bg:var(--q-bg);--b-ink:var(--q-ink);--b-line:var(--q-line);--b-bd:var(--q-bd,none);--b-bg-on:var(--q-bg-on);--b-ink-on:var(--q-ink-on);--b-line-on:var(--q-line-on);--b-sh:0 0 0 0 transparent;--b-sh-on:0 0 0 0 transparent;--b-spot:var(--q-spot,transparent);
-  --b-dot:var(--q-dot);--b-dot-line:var(--q-dot-line);--b-dot-ink:var(--q-dot-ink);--b-dot-on:var(--q-dot-on);--b-dot-ink-on:var(--q-dot-ink-on);color:var(--b-ink)}
-/* the body */
-html:root .lg::before{inset:0;transform:none;clip-path:none;background:var(--b-bg);-webkit-backdrop-filter:var(--b-bd);backdrop-filter:var(--b-bd);
-  box-shadow:inset 0 0 0 1px var(--b-line),var(--b-sh);transition:box-shadow .5s var(--b-ease)}
-.lg-refract:is(html:root) .lg::before{-webkit-backdrop-filter:var(--b-bd);backdrop-filter:var(--b-bd)}
-html:root .lg:is(:hover,.hov)::before,html:root .lg:active::before{transform:none;box-shadow:inset 0 0 0 1px var(--b-line),var(--b-sh)}
-html:root .lg:is(.lg-on,.hov,:focus-visible)::before{box-shadow:inset 0 0 0 1px var(--b-line-on),var(--b-sh-on)}
+html:root .lg::before{inset:0;transform:none;clip-path:none;background:var(--q-bg,transparent);-webkit-backdrop-filter:var(--q-bd,none);backdrop-filter:var(--q-bd,none);box-shadow:inset 0 0 0 1px var(--q-line);transition:background-color .35s,box-shadow .35s}
+html:root .lg:is(:hover,.hov)::before,html:root .lg:active::before{transform:none;box-shadow:inset 0 0 0 1px var(--q-line)}
+html:root .lg:not([data-fx]):is(.lg-on,.hov,:focus-visible)::before{background:var(--q-bg-on);box-shadow:inset 0 0 0 1px var(--q-line-on)}
 html:root .lg::after{content:none}
 html:root .lg-c{display:none}
-/* the fill: colour spreads from the arrow's dot, or from wherever the pointer came in, and goes back the way it came */
-html:root .lg-w{z-index:-1}
-html:root .lg-w::before{content:"";position:absolute;left:var(--ex,50%);top:var(--ey,100%);bottom:auto;width:calc(var(--fr,125%)*2);height:calc(var(--fr,125%)*2);translate:-50% -50%;border:0;border-radius:50%;opacity:1;filter:none;animation:none;box-shadow:none;
-  background:var(--b-bg-on);transform:scale(0);transition:transform .6s var(--b-ease)}
-html:root .lg:is(.lg-on,.hov,:focus-visible) .lg-w::before{transform:scale(1);transition:transform .72s var(--b-ease)}
-/* where a site asks for it, a soft light sits under the pointer */
-html:root .lg-w::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(150px 110px at var(--lx,50%) var(--ly,50%),var(--b-spot),transparent 72%);transition:opacity .45s}
-html:root .lg:is(.lg-on,.hov) .lg-w::after{opacity:1}
-html:root .lg:is(.lg-on,.hov,:focus-visible){color:var(--b-ink-on)}
-html:root .lg:active{scale:.975;transition-duration:.12s,.5s}
-/* the label rolls up and its twin, already in the new colour, follows it in */
-html:root .lg-t{display:block;min-width:0;overflow:hidden;margin-block:-.32em}
-html:root .lg-ti{position:relative;display:block;padding-block:.32em;white-space:nowrap;transition:transform .62s var(--b-ease)}
-html:root .lg-ti::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;left:0;right:0;top:100%;padding-block:.32em;color:var(--b-ink-on)}
-html:root .lg:is(.lg-on,.hov) .lg-ti{transform:translateY(-100%)}
-html:root .lg.lg-wr{max-width:100%;padding-block:.8rem;white-space:normal}
-html:root .lg.lg-wr .lg-ti{white-space:normal;line-height:1.3;text-align:left;text-wrap:balance}
-/* the arrow's dot. The arrow leaves by one side and comes back by the other. */
-html:root .lg-b{position:relative;display:grid;place-items:center;flex:none;order:2;width:calc(var(--lg-h) - 14px);height:calc(var(--lg-h) - 14px);margin:0 calc(7px - var(--lg-pad)) 0 0;border-radius:50%;color:var(--b-dot-ink);background:var(--b-dot);box-shadow:inset 0 0 0 1px var(--b-dot-line);isolation:isolate;overflow:hidden;transform:none;
-  transition:background-color .5s var(--b-ease),color .5s var(--b-ease),box-shadow .5s var(--b-ease)}
-html:root .lg:hover .lg-b,html:root .lg.hov .lg-b,html:root .lg:active .lg-b{transform:none}
-html:root .lg:is(.lg-on,.hov,:focus-visible) .lg-b{color:var(--b-dot-ink-on);background:var(--b-dot-on);box-shadow:inset 0 0 0 1px transparent}
-html:root .lg-b>svg{filter:drop-shadow(calc(var(--sw,34px)*-1) 0 0 currentColor);transition:transform .62s var(--b-ease)}
-html:root .lg:is(.lg-on,.hov) .lg-b>svg{transform:translateX(var(--sw,34px))}
+html:root .lg-w{z-index:1;font-style:normal}
+html:root .lg-w::before,html:root .lg-w::after{content:none}
+html:root .lg:active{scale:.975;transition-duration:.12s,.4s}
 html:root .lg:focus-visible{outline:2px solid var(--lg-focus);outline-offset:3px}
 html:root .lg[disabled],html:root .lg[aria-disabled="true"]{filter:none;opacity:.45;pointer-events:none}
+html:root .lg-t{display:block;min-width:0}
+html:root .lg-ti{display:block;white-space:nowrap}
+html:root .lg.lg-wr{max-width:100%;padding-block:.8rem;white-space:normal}
+html:root .lg.lg-wr .lg-ti{white-space:normal;line-height:1.3;text-align:left;text-wrap:balance}
+html:root .lg-b{position:relative;display:grid;place-items:center;flex:none;order:2;width:auto;height:auto;margin:0;border-radius:0;background:none;box-shadow:none;color:inherit;transform:none;overflow:visible}
+html:root .lg:hover .lg-b,html:root .lg.hov .lg-b,html:root .lg:active .lg-b{transform:none}
+html:root .lg[data-fx] .lg-b{display:none}
+
+/* ---------- the ticker: an outlined pill. Reach for it and it fills, and its words run as a ticker for as long as you stay. ---------- */
+html:root .lg[data-fx="tk"]{--lg-h:54px;--lg-pad:26px;min-height:var(--lg-h);color:var(--tk-ink)}
+html:root .lg.lg[data-fx="tk"]{font:500 15px/1 var(--f-body);letter-spacing:-.01em}
+html:root .lg[data-fx="tk"]::before{background:var(--tk-bg,transparent);-webkit-backdrop-filter:var(--tk-bd,none);backdrop-filter:var(--tk-bd,none);box-shadow:inset 0 0 0 1.5px var(--tk-ink);transition:background-color .4s}
+html:root .lg[data-fx="tk"]:is(.lg-on,.hov){color:var(--tk-on)}
+html:root .lg[data-fx="tk"]:is(.lg-on,.hov)::before{background:var(--tk-ink);box-shadow:inset 0 0 0 1.5px var(--tk-ink)}
+html:root .lg[data-fx="tk"] .lg-t{transition:transform .5s var(--e1),opacity .3s}
+html:root .lg[data-fx="tk"]:is(.lg-on,.hov) .lg-t{transform:translateY(-120%);opacity:0}
+html:root .tk{position:absolute;inset:0;display:flex;align-items:center;opacity:0;transform:translateY(120%);transition:transform .5s var(--e1),opacity .3s;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+html:root .lg:is(.lg-on,.hov) .tk{opacity:1;transform:none}
+html:root .tk b{flex:none;display:inline-flex;align-items:center;gap:.95em;padding-right:.95em;font:inherit;white-space:nowrap;animation:tkRun var(--tk-t,4.6s) linear infinite;animation-play-state:paused}
+html:root .tk b::after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.65}
+html:root .lg:is(.lg-on,.hov) .tk b{animation-play-state:running}
+@keyframes tkRun{to{transform:translateX(-100%)}}
+
+/* ---------- the decode: a squared plate with one hairline and a small square. Reach for it and the square turns while the label scrambles into code and resolves, letter by letter. ---------- */
+html:root .lg[data-fx="dc"]{--lg-h:54px;--lg-pad:26px;min-height:var(--lg-h);border-radius:10px;gap:11px;color:var(--dc-ink)}
+html:root .lg.lg[data-fx="dc"]{font:500 13px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;font-feature-settings:"liga" 0,"calt" 0}
+html:root .lg[data-fx="dc"]::before{background:var(--dc-bg,transparent);-webkit-backdrop-filter:var(--dc-bd,none);backdrop-filter:var(--dc-bd,none);box-shadow:inset 0 0 0 1px var(--dc-line);transition:box-shadow .3s,background-color .3s}
+html:root .lg[data-fx="dc"]:is(.lg-on,.hov,:focus-visible)::before{background:var(--dc-tint);box-shadow:inset 0 0 0 1px var(--dc-acc)}
+html:root .lg[data-fx="dc"] .lg-t{display:inline-flex;align-items:center;gap:11px}
+html:root .lg[data-fx="dc"] .lg-t::before{content:"";flex:none;width:7px;height:7px;background:var(--dc-acc);box-shadow:inset 0 0 0 1.5px var(--dc-acc);transition:transform .5s var(--g-out),background-color .3s}
+html:root .lg[data-fx="dc"].btn-ghost .lg-t::before{background:transparent}
+html:root .lg[data-fx="dc"]:is(.lg-on,.hov,:focus-visible) .lg-t::before{transform:rotate(135deg) scale(1.2);background:var(--dc-acc)}
+html:root .lg[data-fx="dc"] .lg-ti{position:relative}
+html:root .lg[data-fx="dc"] .lg-ti.dc-on{color:transparent}
+html:root .lg[data-fx="dc"] .lg-ti.dc-on::after{content:attr(data-s);content:attr(data-s)/"";position:absolute;inset:0;color:var(--dc-ink);white-space:inherit;text-align:inherit}
+html:root .lg.lg-wr[data-fx="dc"] .lg-ti{line-height:1.5}
+
+/* ---------- the blur swap: a solid pill. Its label blurs away and a second line comes into focus. ---------- */
+html:root .lg[data-fx="bs"]{--lg-h:54px;--lg-pad:26px;min-height:var(--lg-h);color:var(--bs-ink)}
+html:root .lg.lg[data-fx="bs"]{font:500 15px/1 var(--f-body);letter-spacing:-.01em}
+html:root .lg[data-fx="bs"]::before{background:var(--bs-bg);box-shadow:none}
+html:root .lg[data-fx="bs"] .lg-t{display:grid}
+html:root .lg[data-fx="bs"] :is(.lg-ti,.bs2){grid-area:1/1;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .55s var(--e1),filter .55s var(--e1),opacity .55s var(--e1)}
+html:root .lg[data-fx="bs"] .bs2{white-space:nowrap;transform:translateY(75%);filter:blur(8px);opacity:0}
+html:root .bs2 svg{display:block;flex:none}
+html:root .lg.lg-wr[data-fx="bs"] .bs2{white-space:normal;text-align:left}
+html:root .lg[data-fx="bs"]:is(.lg-on,.hov) .lg-ti{transform:translateY(-75%);filter:blur(8px);opacity:0}
+html:root .lg[data-fx="bs"]:is(.lg-on,.hov) .bs2{transform:none;filter:none;opacity:1}
+
+/* ---------- the orbit: a round badge. Its words circle an arrow that straightens when you reach for it. ---------- */
+html:root .lg[data-fx="ob"]{--ob:104px;width:var(--ob);height:var(--ob);min-height:0;padding:0;border-radius:50%;overflow:visible;color:var(--ob-ink)}
+html:root .lg[data-fx="ob"]::before{content:none}
+html:root .lg[data-fx="ob"] .lg-w{display:none}
+/* the words stay in the page for a screen reader; the ring is what shows them */
+html:root .lg[data-fx="ob"] .lg-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html:root .ob-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;animation:obTurn 16s linear infinite paused;transition:scale .6s var(--g-spring)}
+html:root .ob-ring.ob-live{animation-play-state:running}
+html:root .ob-ring text{font:500 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase;fill:currentColor}
+html:root .ob-hub{position:relative;display:grid;place-items:center;flex:none;width:42.3%;height:42.3%;border-radius:50%;background:var(--ob-acc);color:var(--ob-on);transition:scale .6s var(--g-spring)}
+html:root .ob-hub svg{display:block;transform:rotate(-45deg);transition:transform .5s var(--e1)}
+html:root :is(.lg.lg-on,.lg.hov,.ob-h:hover,.ob-h:focus-visible) .ob-hub{scale:1.42}
+html:root :is(.lg.lg-on,.lg.hov,.ob-h:hover,.ob-h:focus-visible) .ob-hub svg{transform:none}
+html:root :is(.lg.lg-on,.lg.hov,.ob-h:hover,.ob-h:focus-visible) .ob-ring{scale:1.08}
+@keyframes obTurn{to{rotate:360deg}}
+
+/* ---------- the scribble: an underline drawn by hand under a link's words ---------- */
+html:root .sx{position:relative;text-decoration:none}
+html:root .sx-l{position:absolute;left:var(--sl,0px);top:var(--st,100%);width:var(--sw,100%);height:10px;overflow:visible;pointer-events:none}
+html:root .sx-l path{fill:none;stroke:var(--sx-c,var(--k-focus));stroke-width:var(--sx-w,2.1px);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100 120;stroke-dashoffset:100;transition:stroke-dashoffset .75s var(--e1)}
+html:root .sx:is(:hover,.hov,:focus-visible) .sx-l path,html:root .sx-on.in .sx-l path{stroke-dashoffset:0}
+html:root .sx-on.in:is(:hover,.hov) .sx-l path{animation:sxRedraw .95s var(--g-out)}
+@keyframes sxRedraw{0%{stroke-dashoffset:0}40%{stroke-dashoffset:-100}40.01%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}
 
 /* ---------- panes: bars, sheets and slabs. A flat tint, a hairline, and a blur where the page runs underneath. ---------- */
 html:root :is(.g2,.g2c,.nav,.tabbar,.sheet-dark,.more-links a,.seg,.opt,.bk-c,.toast){
@@ -746,41 +789,61 @@ html:root .g2l{position:absolute;left:0;top:0;width:var(--lw,60px);height:var(--
   transition:transform .55s var(--b-ease),width .55s var(--b-ease),height .4s var(--b-ease),opacity .3s}
 html:root .g2l.on{opacity:1}
 html:root .g2l.snap{transition:opacity .3s}
-@media(prefers-reduced-motion:reduce){html:root .lg,html:root .lg-w::before,html:root .lg-b,html:root .lg-b>svg,html:root .g2i,html:root .g2c,html:root .g2b,html:root .g2b::before,html:root .g2l{transition:none}html:root .lg:is(.lg-on,.hov) .lg-ti{transform:none}html:root .lg:is(.lg-on,.hov) .lg-b>svg{transform:none}html:root .lg-ti::after{content:none}}
+
+/* less motion: the fills and the swaps still happen, nothing runs, scrambles, blurs or turns */
+@media(prefers-reduced-motion:reduce){
+  html:root .lg,html:root .lg::before,html:root .lg-t,html:root .lg-t::before,html:root .lg-ti,html:root .bs2,html:root .ob-ring,html:root .ob-hub,html:root .ob-hub svg,html:root .g2i,html:root .g2c,html:root .g2b,html:root .g2b::before,html:root .g2l,html:root .sx-l path{transition:none}
+  html:root .lg[data-fx="tk"]:is(.lg-on,.hov) .lg-t{transform:none;opacity:1}
+  html:root .tk{display:none}
+  html:root .lg[data-fx="bs"] .bs2,html:root .lg[data-fx="bs"]:is(.lg-on,.hov) :is(.lg-ti,.bs2){filter:none;transform:none}
+  html:root .ob-ring{animation:none}
+  html:root .sx-on.in:is(:hover,.hov) .sx-l path{animation:none}
+}
 /* high-contrast mode drops every fill, so the controls get a plain edge */
-@media(forced-colors:active){html:root :is(.lg,.g2c,.g2b,.g2i){outline:1px solid ButtonText;outline-offset:-1px}html:root :is(.lg,.g2c,.g2b,.g2i):focus-visible{outline:2px solid Highlight;outline-offset:3px}html:root .lg-ti::after{content:none}html:root .lg:is(.lg-on,.hov) .lg-ti{transform:none}}
-/* ===== Vital Works: sky-blue buttons on the dark ground, navy on paper. A soft light follows the pointer across them and the edge lights where it is nearest. ===== */
+@media(forced-colors:active){html:root :is(.lg,.g2c,.g2b,.g2i){outline:1px solid ButtonText;outline-offset:-1px}html:root :is(.lg,.g2c,.g2b,.g2i):focus-visible{outline:2px solid Highlight;outline-offset:3px}html:root .tk{display:none}html:root .lg[data-fx="tk"]:is(.lg-on,.hov) .lg-t{transform:none;opacity:1}html:root .ob-hub{outline:1px solid ButtonText}}
+/* ===== Vital Works: the decode is the button. The starting-point buttons and the short forms answer with a blur swap, the live masterclass runs a ticker, and every text link is underlined by hand. ===== */
 html:root body{
-  --p-bg:#8FC2FF;--p-ink:#071B3A;--p-bg-on:#BCDAFF;--p-ink-on:#071B3A;--p-spot:rgba(255,255,255,.6);--p-rim:#fff;--p-sh:0 12px 30px -16px rgba(143,194,255,.6);--p-sh-on:0 16px 40px -14px rgba(143,194,255,.9);--p-dot:transparent;--p-dot-on:transparent;--p-dot-ink:#071B3A;--p-dot-ink-on:#071B3A;
-  --q-bg:rgba(10,23,48,.4);--q-bd:blur(8px);--q-ink:var(--fg);--q-line:rgba(143,194,255,.34);--q-bg-on:rgba(143,194,255,.16);--q-ink-on:#fff;--q-line-on:rgba(143,194,255,.7);--q-spot:rgba(143,194,255,.22);--q-rim:#DCEBFF;--q-dot:transparent;--q-dot-on:transparent;--q-dot-line:transparent;--q-dot-ink:var(--fg);--q-dot-ink-on:#fff;
+  --dc-ink:var(--fg);--dc-line:rgba(234,241,251,.28);--dc-acc:#8FC2FF;--dc-tint:rgba(143,194,255,.11);
+  --tk-ink:var(--fg);--tk-on:#0A1730;
+  --bs-bg:var(--fg);--bs-ink:#0A1730;
+  --q-bg:rgba(10,23,48,.4);--q-bd:blur(8px);--q-ink:var(--fg);--q-line:rgba(143,194,255,.34);--q-bg-on:rgba(143,194,255,.16);--q-line-on:rgba(143,194,255,.7);
   --k-ink:var(--fg);--k-ink-on:#071B3A;--k-fill:#8FC2FF;--k-bead:#8FC2FF;--k-bead-ink:#071B3A;--k-focus:#8FC2FF;--k2-tint:rgba(255,255,255,.03);--k2-fill:rgba(143,194,255,.14);
   --g-tint:rgba(255,255,255,.04);--g-line:rgba(237,242,250,.16);--g-ink:2,8,20;--g-sh-a:.5;--g-bead:rgba(255,255,255,.05);--g-lens:rgba(143,194,255,.16)}
 html:root .on-paper{
-  --p-bg:#0B1B36;--p-ink:#F2F5FA;--p-bg-on:#1B56B8;--p-ink-on:#fff;--p-spot:rgba(255,255,255,.18);--p-rim:#8FC2FF;--p-sh:0 12px 28px -18px rgba(11,27,54,.55);--p-sh-on:0 16px 36px -16px rgba(27,86,184,.65);--p-dot-ink:#F2F5FA;--p-dot-ink-on:#fff;
-  --q-bg:transparent;--q-bd:none;--q-ink:#0B1B36;--q-line:rgba(11,27,54,.28);--q-bg-on:rgba(27,86,184,.1);--q-ink-on:#0B1B36;--q-line-on:rgba(27,86,184,.6);--q-spot:rgba(27,86,184,.12);--q-rim:#1B56B8;--q-dot-ink:#0B1B36;--q-dot-ink-on:#0B1B36;
+  --dc-ink:#0B1B36;--dc-line:rgba(11,27,54,.28);--dc-acc:#1B56B8;--dc-tint:rgba(27,86,184,.1);
+  --tk-ink:#0B1B36;--tk-on:#F2F5FA;
+  --bs-bg:#0B1B36;--bs-ink:#F2F5FA;
+  --q-bg:transparent;--q-bd:none;--q-ink:#0B1B36;--q-line:rgba(11,27,54,.28);--q-bg-on:rgba(27,86,184,.1);--q-line-on:rgba(27,86,184,.6);
   --k-ink:#0B1B36;--k-ink-on:#fff;--k-fill:#1B56B8;--k-bead:#1B56B8;--k-bead-ink:#fff;--k-focus:#1B56B8;--k2-tint:rgba(255,255,255,.4);--k2-fill:rgba(27,86,184,.1);
   --g-tint:rgba(255,255,255,.5);--g-line:rgba(11,27,54,.14);--g-ink:11,27,54;--g-sh-a:.22;--g-bead:rgba(255,255,255,.6);--g-lens:rgba(27,86,184,.1)}
 html:root .on-mint{
-  --p-bg:#071B3A;--p-ink:#EDF2FA;--p-bg-on:#143568;--p-ink-on:#fff;--p-spot:rgba(143,194,255,.24);--p-rim:#CFE4FF;--p-sh:0 12px 28px -18px rgba(7,27,58,.6);--p-sh-on:0 16px 36px -16px rgba(7,27,58,.75);--p-dot-ink:#EDF2FA;--p-dot-ink-on:#fff;
-  --q-bg:transparent;--q-bd:none;--q-ink:#071B3A;--q-line:rgba(7,27,58,.36);--q-bg-on:rgba(7,27,58,.1);--q-ink-on:#071B3A;--q-line-on:rgba(7,27,58,.8);--q-spot:rgba(255,255,255,.32);--q-rim:#071B3A;--q-dot-ink:#071B3A;--q-dot-ink-on:#071B3A;
+  --dc-ink:#071B3A;--dc-line:rgba(7,27,58,.4);--dc-acc:#071B3A;--dc-tint:rgba(7,27,58,.1);
+  --tk-ink:#071B3A;--tk-on:#DCEBFF;
+  --bs-bg:#071B3A;--bs-ink:#EDF2FA;
+  --q-bg:transparent;--q-bd:none;--q-ink:#071B3A;--q-line:rgba(7,27,58,.36);--q-bg-on:rgba(7,27,58,.1);--q-line-on:rgba(7,27,58,.8);
   --k-ink:#071B3A;--k-ink-on:#EDF2FA;--k-fill:#071B3A;--k-bead:#071B3A;--k-bead-ink:#EDF2FA;--k-focus:#071B3A;--k2-tint:rgba(255,255,255,.14);--k2-fill:rgba(7,27,58,.1);
   --g-tint:rgba(255,255,255,.2);--g-line:rgba(7,27,58,.18);--g-ink:7,27,58;--g-sh-a:.26;--g-bead:rgba(255,255,255,.3);--g-lens:rgba(7,27,58,.1)}
 
-/* ---------- buttons: a pill, with the arrow after the words ---------- */
-html:root .btn.lg{--lg-h:52px;--lg-pad:1.6rem;--b-rim:var(--p-rim);gap:.7rem;min-height:52px;font:500 .98rem/1 var(--f-body)}
-html:root .btn-ghost.lg{--b-rim:var(--q-rim)}
-html:root .btn-sm.lg{--lg-h:42px;--lg-pad:1.2rem;min-height:42px;font-size:.9rem}
-html:root .btn.lg .lg-b{order:2;width:18px;height:18px;margin:0;border-radius:0;transform:none}
-html:root .btn.lg:hover .lg-b{transform:none}
-html:root .btn.lg .lg-b .arr{--sw:24px;filter:drop-shadow(-24px 0 0 currentColor);transition:transform .62s var(--b-ease)}
-html:root .btn.lg:hover .lg-b .arr{transform:none}
-html:root .btn.lg:is(.lg-on,.hov) .lg-b .arr{transform:translateX(24px)}
-/* the edge lights where the pointer is nearest, and turns to follow it */
-html:root .btn.lg::after{content:"";padding:1px;height:auto;transform:none;animation:none;opacity:0;background:conic-gradient(from var(--lg-a),var(--b-rim),transparent 15%,transparent 85%,var(--b-rim));transition:opacity .45s,--lg-a .9s var(--g-out)}
-html:root .btn.lg:is(.lg-on,.hov)::after{opacity:1}
-html:root .hold.down{background:none;box-shadow:none;color:var(--b-ink-on)}
-html:root .hold.down::before{box-shadow:inset 0 0 0 1px var(--b-line-on),var(--b-sh-on)}
-html:root .hold.down .lg-w::before{transform:scale(1);transition:transform .72s var(--b-ease)}
+/* ---------- buttons ---------- */
+html:root .btn-sm.lg[data-fx]{--lg-h:42px;--lg-pad:18px}
+html:root .btn-sm.lg.lg[data-fx="dc"]{font-size:12px}
+html:root .btn-sm.lg.lg:is([data-fx="bs"],[data-fx="tk"]){font-size:14px}
+html:root .pillf .btn.lg[data-fx]{--lg-h:46px;--lg-pad:22px}
+html:root .pillf .btn.lg.lg[data-fx]{font-size:14px}
+/* over the moving field in the opening, a plate keeps a little of the night behind its words */
+html:root #stage .lg[data-fx="dc"]{--dc-bg:rgba(10,23,48,.62);--dc-bd:blur(6px)}
+/* the breathing button is held, not clicked: it lights while it is down and its words are left alone */
+html:root .hold.down{background:none;box-shadow:none;color:var(--dc-ink)}
+html:root .hold.down::before{background:color-mix(in srgb,var(--dc-acc) 22%,transparent);box-shadow:inset 0 0 0 1px var(--dc-acc)}
+html:root .hold.down .lg-t::before{transform:rotate(135deg) scale(1.2);background:var(--dc-acc)}
+/* the privacy answer is a quiet button, the same weight as the one beside it */
+html:root #consent .btn.lg{--lg-h:40px;--lg-pad:1.1rem;min-height:40px;font:500 .9rem/1 var(--f-body)}
+/* links stay as words, underlined by hand */
+html:root .link.sx{text-decoration:none}
+html:root .who-go.sx{position:static}
+html:root .who:is(:hover,:focus-within) .who-go .sx-l path{stroke-dashoffset:0}
+html:root .foot-note button.sx{text-decoration:none}
+html:root .foot-grid a.sx,html:root .more-meta a.sx,html:root .crumb a.sx,html:root dd a.sx{--sx-w:1.6px}
 
 /* ---------- the floating bar and the phone tab bar ---------- */
 html:root .nav,html:root .tabbar{border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;--lg-ca:1;--g-blur:12px;--g-sat:1.6;
@@ -2655,12 +2718,16 @@ window.VW = {
 })();
 </script>
 <script>
-/* ===== Controls: labels that roll to their twin, colour that spreads from the arrow's dot or from where the pointer came in, panes that follow the pointer, one marker that travels ===== */
+/* ===== Controls: the ticker, the decode, the blur swap and the orbit; links underlined by hand; panes that follow the pointer; one marker that travels ===== */
 (function () {
-  var G = window.G2 = { on: function () { return true; }, apply: function () {}, lenses: [] };
-  var KEEP = /(^|\s)(lg-c|lg-w|lg-b|lg-t|tb-cell|arr|g2b|g2ch|mb-lines|mb-txt|pe-i|sr|sx-l)(\s|$)/;
+  var G = window.G2 = { on: function () { return true; }, apply: function () {}, kind: function () { return ''; }, second: function (b, t) { return t; }, ringText: function (b, t) { return t; }, lenses: [] };
+  var KEEP = /(^|\s)(lg-c|lg-w|lg-b|lg-t|tb-cell|arr|g2b|g2ch|mb-lines|mb-txt|pe-i|sr|sx-l|ob-hub)(\s|$)/;
+  var NS = 'http://www.w3.org/2000/svg';
+  var ARROW = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg>';
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* a button's words go in a sleeve that can roll, and the sleeve keeps a copy of them for the twin; anything a script writes later is folded back in */
+  var sleeve = function (b) { return b.querySelector(':scope > .lg-t > .lg-ti'); };
+  var words = function (b) { var ti = sleeve(b); return ti ? ti.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  /* a button's words go in a sleeve of their own, so each kind of button can move them; anything a script writes later is folded back in */
   G.label = function (b) {
     var kids = b.childNodes, move = [], t = null, i, n;
     for (i = 0; i < kids.length; i++) {
@@ -2668,7 +2735,7 @@ window.VW = {
       if (n.nodeType === 3) { if (n.textContent.trim()) move.push(n); }
       else if (n.nodeType === 1) {
         if (n.classList.contains('lg-t')) t = n;
-        else if (n.namespaceURI !== 'http://www.w3.org/2000/svg' && !KEEP.test(n.getAttribute('class') || '')) move.push(n);
+        else if (n.namespaceURI !== NS && !KEEP.test(n.getAttribute('class') || '')) move.push(n);
       }
     }
     var ti = t ? t.firstElementChild : null;
@@ -2676,14 +2743,86 @@ window.VW = {
       if (!t || !ti) { t = document.createElement('span'); t.className = 'lg-t'; ti = document.createElement('span'); ti.className = 'lg-ti'; t.appendChild(ti); b.insertBefore(t, move[0]); }
       for (i = 0; i < move.length; i++) ti.appendChild(move[i]);
     }
-    G.twin(b);
+    G.fx(b);
   };
-  /* the twin always says what the label says */
-  G.twin = function (b) {
-    var ti = b.querySelector(':scope > .lg-t > .lg-ti'); if (!ti) return null;
-    var tx = ti.textContent.replace(/\s+/g, ' ').trim(); if (ti.getAttribute('data-t') !== tx) ti.setAttribute('data-t', tx);
-    return ti;
+
+  /* ---------- the ticker: the label, repeated often enough to run across the button without a gap ---------- */
+  var tick = function (b, on) {
+    var w = b.querySelector(':scope > .lg-w'), s = w && w.querySelector(':scope > .tk');
+    if (!on) { if (s) s.remove(); b.__tk = null; return; }
+    if (!w) return;
+    var t = words(b), bw = b.offsetWidth, st = b.__tk;
+    if (!t) { if (s) s.remove(); b.__tk = null; return; }
+    if (s && st && st.t === t && st.w === bw) return;
+    if (!s) { s = document.createElement('span'); s.className = 'tk'; w.appendChild(s); }
+    if (!st || st.t !== t || !s.firstChild) { s.textContent = ''; var one = document.createElement('b'); one.textContent = t; s.appendChild(one); }
+    var cw = s.firstChild.offsetWidth, n = bw && cw ? Math.min(24, Math.max(3, Math.ceil(bw / cw) + 2)) : 3;
+    while (s.children.length < n) s.appendChild(s.firstChild.cloneNode(true));
+    while (s.children.length > n) s.removeChild(s.lastChild);
+    if (cw) s.style.setProperty('--tk-t', Math.max(2.4, cw / 44).toFixed(2) + 's');   /* the same pace whatever the length of the label */
+    b.__tk = { t: t, w: bw && cw ? bw : -1 };
   };
+  /* ---------- the blur swap: a second line waits behind the label ---------- */
+  var swap = function (b, on) {
+    var t = b.querySelector(':scope > .lg-t'), s = t && t.querySelector(':scope > .bs2');
+    if (!on) { if (s) s.remove(); return; }
+    if (!t) return;
+    var tx = G.second(b, words(b)) || words(b);
+    if (!s) { s = document.createElement('span'); s.className = 'bs2'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<span></span>' + ARROW; t.appendChild(s); }
+    if (s.firstChild.textContent !== tx) s.firstChild.textContent = tx;
+  };
+  /* ---------- the orbit: words set on a circle, turning slowly while they are on screen ---------- */
+  var obN = 0;
+  var oio = 'IntersectionObserver' in window ? new IntersectionObserver(function (l) { l.forEach(function (en) { en.target.classList.toggle('ob-live', en.isIntersecting); }); }) : null;
+  G.ring = function (host, text) {
+    var svg = host.querySelector(':scope > .ob-ring');
+    if (!svg) {
+      obN++; svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ob-ring'); svg.setAttribute('viewBox', '0 0 104 104'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+      svg.innerHTML = '<path id="ob-p' + obN + '" fill="none" d="M52 11a41 41 0 1 1 0 82a41 41 0 1 1 0-82"/><text><textPath href="#ob-p' + obN + '"></textPath></text>';
+      host.insertBefore(svg, host.firstChild); if (oio) oio.observe(svg); else svg.classList.add('ob-live');
+    }
+    var unit = text + ' · ', t = unit; while (t.length < 26) t += unit;
+    var tp = svg.querySelector('textPath'); if (tp.textContent === t) return svg;
+    tp.textContent = t; tp.setAttribute('textLength', '250'); tp.setAttribute('lengthAdjust', 'spacing');
+    svg.querySelector('text').style.fontSize = Math.max(8.5, Math.min(12, 250 / (t.length * .77))).toFixed(1) + 'px';
+    return svg;
+  };
+  var orb = function (b, on) {
+    var hub = b.querySelector(':scope > .ob-hub'), ring = b.querySelector(':scope > .ob-ring');
+    if (!on) { if (hub) hub.remove(); if (ring) { if (oio) oio.unobserve(ring); ring.remove(); } return; }
+    var t = G.ringText(b, words(b)); if (!t) return;
+    G.ring(b, t);
+    if (!hub) { hub = document.createElement('span'); hub.className = 'ob-hub'; hub.setAttribute('aria-hidden', 'true'); hub.innerHTML = ARROW; b.appendChild(hub); }
+  };
+  /* an arrow that already sits in the page becomes the hub of an orbit (the link around it does the reaching) */
+  G.orbit = function (arr, text) {
+    if (!arr || !arr.parentNode) return null; var hub = arr.parentNode, ob;
+    if (hub.classList && hub.classList.contains('ob-hub')) ob = hub.parentNode;
+    else {
+      ob = document.createElement('span'); ob.className = 'ob g2w'; ob.setAttribute('aria-hidden', 'true'); hub = document.createElement('span'); hub.className = 'ob-hub';
+      arr.parentNode.insertBefore(ob, arr); ob.appendChild(hub); hub.appendChild(arr);
+    }
+    G.ring(ob, text); return ob;
+  };
+  /* ---------- the decode: the label scrambles into code and resolves from the left. The real words never change; the code is drawn over them. ---------- */
+  var GLYPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%<>';
+  var scramble = function (b) {
+    var ti = sleeve(b); if (!ti || still || b.hasAttribute('data-steady')) return;
+    var s = performance.now(), D = 620; cancelAnimationFrame(ti.__r);
+    (function step(n) {
+      var t = ti.textContent.replace(/\s+/g, ' '), p = Math.min(1, Math.max(0, (n - s) / D)), k = Math.floor(p * t.length), o = '', i, c;
+      if (p >= 1 || !ti.isConnected || b.getAttribute('data-fx') !== 'dc') { ti.classList.remove('dc-on'); ti.removeAttribute('data-s'); return; }
+      for (i = 0; i < t.length; i++) { c = t.charAt(i); o += (i < k || c === ' ') ? c : GLYPH.charAt((Math.random() * GLYPH.length) | 0); }
+      ti.setAttribute('data-s', o); ti.classList.add('dc-on'); ti.__r = requestAnimationFrame(step);
+    })(s);
+  };
+  /* which of the four a button is, and whatever that kind needs inside it */
+  G.fx = function (b) {
+    var k = G.on() ? (G.kind(b) || '') : '', was = b.getAttribute('data-fx') || '';
+    if (k !== was) { if (k) b.setAttribute('data-fx', k); else b.removeAttribute('data-fx'); }
+    tick(b, k === 'tk'); swap(b, k === 'bs'); orb(b, k === 'ob');
+  };
+
   /* an icon gets a round key to sit in */
   G.bead = function (node, cls) {
     if (!node) return null; var p = node.parentNode; if (!p) return null;
@@ -2719,28 +2858,21 @@ window.VW = {
   };
   G.relens = function () { for (var i = 0; i < G.lenses.length; i++) G.lenses[i].rest(true); };
 
-  /* ---------- the fill ---------- */
+  /* ---------- reaching for a button, with a pointer, a finger or the keyboard ---------- */
   var HOST = 'a.lg,button.lg', live = [];
-  /* where the colour starts from, and how far it must travel to cover the button: the arrow's dot if a site says so and the button has one, otherwise the point where the pointer came in */
-  var aim = function (h, x, y) {
-    var r = h.getBoundingClientRect(); if (!r.width) return;
-    var d = G.fromDot ? h.querySelector(':scope > .lg-b') : null, dr = d && d.offsetWidth ? d.getBoundingClientRect() : null;
-    if (dr) { x = dr.left + dr.width / 2; y = dr.top + dr.height / 2; }
-    var px = Math.max(0, Math.min(r.width, x - r.left)), py = Math.max(0, Math.min(r.height, y - r.top)), dx = Math.max(px, r.width - px), dy = Math.max(py, r.height - py);
-    h.style.setProperty('--ex', px.toFixed(1) + 'px'); h.style.setProperty('--ey', py.toFixed(1) + 'px'); h.style.setProperty('--fr', Math.ceil(Math.sqrt(dx * dx + dy * dy) + 2) + 'px');
-  };
-  var enter = function (h, x, y) {
+  var enter = function (h) {
     if (h.__on || !G.on()) return; h.__on = performance.now();
     if (live.indexOf(h) < 0) live.push(h);
-    aim(h, x, y);
-    /* even if the page rewrites the label while the button is held */
-    if (G.twin(h) && 'MutationObserver' in window) { h.__mo = new MutationObserver(function () { G.twin(h); }); h.__mo.observe(h, { childList: true, characterData: true, subtree: true }); }
+    var k = h.getAttribute('data-fx');
+    if (k === 'tk') tick(h, true);
+    /* if the page rewrites the label while the button is held, its ticker and its second line follow */
+    if (k && 'MutationObserver' in window) { h.__mo = new MutationObserver(function () { G.fx(h); }); h.__mo.observe(h, { childList: true, characterData: true, subtree: true }); }
     h.classList.add('lg-on');
+    if (k === 'dc') scramble(h);
   };
-  var leave = function (h, x, y) {
-    if (!h.__on) return; var t0 = h.__on; h.__on = 0;
+  var leave = function (h) {
+    if (!h.__on) return; h.__on = 0;
     var i = live.indexOf(h); if (i > -1) live.splice(i, 1);
-    if (x != null && performance.now() - t0 > 760) aim(h, x, y);   /* a full button empties toward the point the pointer left by; one still filling runs back to where it started */
     if (h.__mo) { h.__mo.disconnect(); h.__mo = null; }
     h.classList.remove('lg-on');
   };
@@ -2751,35 +2883,35 @@ window.VW = {
     if (e.pointerType === 'touch') return;
     var h = e.target.closest && e.target.closest(HOST); if (!h || h.contains(e.relatedTarget)) return;
     if (live.length) sweep();
-    h.__hv = 1; enter(h, e.clientX, e.clientY);
+    h.__hv = 1; enter(h);
   }, { passive: true });
   document.addEventListener('pointerout', function (e) {
     var h = e.target.closest && e.target.closest(HOST); if (!h || !h.__hv || h.contains(e.relatedTarget)) return;
-    h.__hv = 0; if (!held(h)) leave(h, e.clientX, e.clientY);
+    h.__hv = 0; if (!held(h)) leave(h);
   }, { passive: true });
-  /* under a finger the button fills from the fingertip, and holds long enough to be seen */
+  /* under a finger the button answers at once, and holds long enough to be seen */
   var pressed = null;
   document.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse') return;
     var h = e.target.closest && e.target.closest(HOST); if (!h || h.__hv) return;
-    pressed = h; h.__tp = performance.now(); enter(h, e.clientX, e.clientY);
+    pressed = h; h.__tp = performance.now(); enter(h);
   }, { passive: true });
   var lift = function () {
     var h = pressed; if (!h) return; pressed = null;
-    setTimeout(function () { h.__tp = 0; if (!held(h)) leave(h); }, Math.max(0, 560 - (performance.now() - h.__tp)));
+    setTimeout(function () { h.__tp = 0; if (!held(h)) leave(h); }, Math.max(0, 640 - (performance.now() - h.__tp)));
   };
   document.addEventListener('pointerup', lift, { passive: true }); document.addEventListener('pointercancel', lift, { passive: true });
   document.addEventListener('focusin', function (e) {
     var h = e.target.closest && e.target.closest(HOST), ok = false; if (!h) return;
     try { ok = h.matches(':focus-visible'); } catch (x) {}
-    if (ok) { h.__fc = 1; var r = h.getBoundingClientRect(); enter(h, r.left + r.width / 2, r.bottom); }
+    if (ok) { h.__fc = 1; enter(h); }
   });
   document.addEventListener('focusout', function (e) { var h = e.target.closest && e.target.closest(HOST); if (h && h.__fc) { h.__fc = 0; if (!held(h)) leave(h); } });
   addEventListener('hashchange', function () { setTimeout(sweep, 80); });
   addEventListener('blur', sweep);
-  G.seed = function () {};
-  /* the scribble: an underline drawn by hand under a link's words. No two are quite alike. */
-  var NS = 'http://www.w3.org/2000/svg', scribbles = [];
+
+  /* ---------- the scribble: an underline drawn by hand under a link's words. No two are quite alike. ---------- */
+  var scribbles = [];
   var seedOf = function (t) { var h = 7, i; for (i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 9973; return h; };
   var fit = function (el) {
     var svg = el.__sx; if (!svg || !el.isConnected) return;
@@ -2824,44 +2956,60 @@ window.VW = {
   document.addEventListener('pointerout', function (e) { var el = e.target.closest && e.target.closest('.g2i'); if (el && !el.contains(e.relatedTarget)) { el.style.removeProperty('--g-a'); el.style.removeProperty('--gx'); el.style.removeProperty('--gy'); } }, { passive: true });
   /* a label too long for its line (a long button on a small phone) may break onto a second line */
   G.wrap = function () {
-    var l = document.querySelectorAll('.btn.lg'), vw = document.documentElement.clientWidth, i, b, p, cs, add = [];
+    var l = document.querySelectorAll('.btn.lg:not([data-fx="ob"])'), vw = document.documentElement.clientWidth, i, b, p, cs, add = [];
     for (i = 0; i < l.length; i++) if (l[i].classList.contains('lg-wr')) l[i].classList.remove('lg-wr');
     for (i = 0; i < l.length; i++) {
       b = l[i]; p = b.parentElement; if (!b.offsetWidth || !p) continue; cs = getComputedStyle(p);
-      if (b.offsetWidth > p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 1 || b.getBoundingClientRect().right > vw + 1) add.push(b);
+      if (b.scrollWidth > b.clientWidth + 1 || b.offsetWidth > p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 1 || b.getBoundingClientRect().right > vw + 1) add.push(b);   /* squeezed until its words are cut, or wider than the space it has */
     }
     for (i = 0; i < add.length; i++) add[i].classList.add('lg-wr');
   };
-  /* anything the page builds later is dressed on the next frame */
+  /* anything the page builds or rewrites later is dressed on the next frame */
   var q = false;
-  G.kick = function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; G.apply(); G.seed(); G.wrap(); }); };
+  G.kick = function () { if (q) return; q = true; requestAnimationFrame(function () { q = false; G.apply(); G.wrap(); }); };
   G.start = function () {
-    G.apply(); G.seed(); G.wrap();
-    /* anything the page builds or rewrites later is dressed on the next frame */
+    G.apply(); G.wrap();
     new MutationObserver(G.kick).observe(document.body, { childList: true, subtree: true });
-    var again = function () { G.wrap(); G.relens(); G.refit(); };
-    addEventListener('resize', function () { G.kick(); again(); });
+    var again = function () { G.kick(); G.relens(); G.refit(); };
+    addEventListener('resize', again);
     addEventListener('hashchange', function () { setTimeout(again, 500); setTimeout(again, 1400); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(again, 80); });
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { setTimeout(again, 60); });
     addEventListener('load', function () { setTimeout(again, 300); setTimeout(again, 1600); });
   };
 })();
-/* ===== Vital Works: every control joins the glass ===== */
+/* ===== Vital Works: which button does what ===== */
 (function () {
   var G = window.G2; if (!G) return;
   var $ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
   var add = function (sel, cls) { $(sel).forEach(function (el) { if (!el.classList.contains(cls)) el.classList.add(cls); }); };
+  /* the decode is the button on this site. Two kinds of button step out of line, each for a reason. */
+  G.kind = function (b) {
+    if (!b.classList.contains('btn') || b.closest('#consent')) return '';
+    if (b.closest('#masterclass')) return 'tk';                                                              /* the live masterclass runs a ticker */
+    if ((b.hasAttribute('data-flow-open') && !b.classList.contains('btn-ghost')) || b.closest('.pillf')) return 'bs';   /* the starting-point buttons and the short forms: solid, with a second line */
+    return 'dc';
+  };
+  G.second = function (b, t) { return b.hasAttribute('data-flow-open') ? (/^Your next step/i.test(t) ? 'Pick it back up' : 'Let’s begin') : t; };
   G.apply = function () {
+    /* links stay as words. The ones in the page are underlined by hand; the quiet ones when you reach for them. */
+    $('.link').forEach(function (el) { if (!el.closest('.toast')) G.scribble(el, !el.classList.contains('who-go')); });
+    $('.foot-note button').forEach(function (el) { G.scribble(el, true); });
+    $('.foot-grid a:not(.brand), .more-meta a, .crumb a, dd a').forEach(function (el) { G.scribble(el, false); });
+    add('.who', 'sx-h');
     add('.rbtn, .toast-x, .res .go', 'g2b');
     add('.more-links a, .opt, .bk-c', 'g2i');
     add('.fchip, .copy, .sh-acts button, .toast .link', 'g2c');
+    /* the breathing button rewrites its own words while it is held, so they are never scrambled */
+    $('.btn.hold').forEach(function (b) { if (!b.hasAttribute('data-steady')) b.setAttribute('data-steady', ''); });
     $('.btn').forEach(G.label);
     $('.more-links a').forEach(function (a) { G.bead(a.querySelector(':scope > svg')); });
     $('.acc-q').forEach(function (q) { G.bead(q.querySelector(':scope > .acc-x')); });
     var tb = document.querySelector('.tabbar'); if (tb) G.lens(tb, '.tab:not(.tab-go)', { current: '.tab[aria-current]' });
     if (window.LG) window.LG.scan();
   };
+  /* the label face arrives after the first paint; every button is measured again once it has */
+  if ('MutationObserver' in window) new MutationObserver(function () { G.kick(); setTimeout(G.kick, 400); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   /* on a phone the plate slides to the new tab when the page changes */
   addEventListener('hashchange', function () { setTimeout(function () { var tb = document.querySelector('.tabbar'); if (tb && tb.__g2l) tb.__g2l.rest(); }, 140); });
   /* the heart line only beats while it is on screen */
