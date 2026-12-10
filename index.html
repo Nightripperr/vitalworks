@@ -801,6 +801,9 @@ html:root .g2l.snap{transition:opacity .3s}
 }
 /* high-contrast mode drops every fill, so the controls get a plain edge */
 @media(forced-colors:active){html:root :is(.lg,.g2c,.g2b,.g2i){outline:1px solid ButtonText;outline-offset:-1px}html:root :is(.lg,.g2c,.g2b,.g2i):focus-visible{outline:2px solid Highlight;outline-offset:3px}html:root .tk{display:none}html:root .lg[data-fx="tk"]:is(.lg-on,.hov) .lg-t{transform:none;opacity:1}html:root .ob-hub{outline:1px solid ButtonText}}
+
+/* ===== Draft notes: what is still to come, and the review controls, stay out of sight until they are asked for ===== */
+html:not(.notes) [data-note],html:not(.notes) .todo-in{display:none!important}
 /* ===== Vital Works: the decode is the button. The starting-point buttons and the short forms answer with a blur swap, the live masterclass runs a ticker, and every text link is underlined by hand. ===== */
 html:root body{
   --dc-ink:var(--fg);--dc-line:rgba(234,241,251,.28);--dc-acc:#8FC2FF;--dc-tint:rgba(143,194,255,.11);
@@ -926,6 +929,20 @@ html:root .hss-live path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;anim
   .js .seam.on b{transform:none}
   .js .seam.on path{stroke-dashoffset:0}
 }
+
+/* draft notes on this site: the dashed cards, and any row that holds nothing else */
+html:not(.notes) .card-dash.slotc{display:none}
+html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
+
+/* written reviews, set small beside the first one */
+.rev{display:grid;align-content:space-between;gap:16px}
+.rev blockquote p{font-size:clamp(1.02rem,1.25vw,1.16rem);font-weight:400;line-height:1.45;letter-spacing:-.01em}
+.rev figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--muted);font-weight:400}
+
+/* an audience page closes on the three ways in */
+.paths-h{margin-top:clamp(30px,4.4vw,60px)}
+.path{display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:22px;min-height:236px}
+.path p{margin-top:8px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1233,10 +1250,9 @@ html:root .hss-live path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;anim
           <figcaption><footer>Dr. Tom <span class="chip">Neurosurgeon</span></footer></figcaption>
         </figure>
         <div class="grid c-6" style="align-content:start">
-          <div class="card card-dash slotc c-6" data-rv><span class="tag">To add</span><strong>Jill, nursing supervisor</strong><p>Her written review is on the current site.</p></div>
-          <div class="card card-dash slotc c-6" data-rv><span class="tag">To add</span><strong>Dr. Tony, ER physician</strong><p>His written review is on the current site.</p></div>
-          <div class="card card-dash slotc c-6" data-rv><span class="tag">To add</span><strong>Dr. Dave, chiropractor</strong><p>His written review is on the current site.</p></div>
-          <div class="card card-dash slotc c-6" data-rv><span class="tag">To add</span><strong>Video testimonials</strong><p>Four are on the current site. Embed them here.</p></div>
+          <figure class="card rev glow" data-rv><blockquote><p>“The skills I’ve learned inside Stress Mastery Academy have been fundamental to creating radical shifts in the way I work and live.”</p></blockquote><figcaption>Jill <span class="chip">Nursing supervisor</span></figcaption></figure>
+          <figure class="card rev glow" data-rv><blockquote><p>“I’ve had several breakthroughs since beginning Stress Mastery Academy.”</p></blockquote><figcaption>Dr. Tony <span class="chip">ER physician</span></figcaption></figure>
+          <figure class="card rev glow" data-rv><blockquote><p>“I’m so glad I found this program. I’ve been able to stop being so angry, upset, impatient, and irritable.”</p></blockquote><figcaption>Dr. Dave <span class="chip">Chiropractor</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -1248,7 +1264,7 @@ html:root .hss-live path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;anim
         <div class="acc-i" data-rv><h3><button class="acc-q" type="button" aria-expanded="false" aria-controls="aq-a2" id="aq-q2"><span>How much time does it take?</span><i class="acc-x" aria-hidden="true"></i></button></h3><div class="acc-a" id="aq-a2" role="region" aria-labelledby="aq-q2"><div><p>Eight weeks of on-demand lessons that you take at your own pace.</p></div></div></div>
         <div class="acc-i" data-rv><h3><button class="acc-q" type="button" aria-expanded="false" aria-controls="aq-a3" id="aq-q3"><span>Is any of it live?</span><i class="acc-x" aria-hidden="true"></i></button></h3><div class="acc-a" id="aq-a3" role="region" aria-labelledby="aq-q3"><div><p>Yes. Dr. Berry leads a live Capacity Expansion Session every two weeks.</p></div></div></div>
         <div class="acc-i" data-rv><h3><button class="acc-q" type="button" aria-expanded="false" aria-controls="aq-a4" id="aq-q4"><span>Do I need to buy a device?</span><i class="acc-x" aria-hidden="true"></i></button></h3><div class="acc-a" id="aq-a4" role="region" aria-labelledby="aq-q4"><div><p>No. A biometric device is included with enrollment.</p></div></div></div>
-        <div class="acc-i" data-rv><h3><button class="acc-q" type="button" aria-expanded="false" aria-controls="aq-a5" id="aq-q5"><span>What does it cost?</span><i class="acc-x" aria-hidden="true"></i></button></h3><div class="acc-a" id="aq-a5" role="region" aria-labelledby="aq-q5"><div><p><span class="todo-in">Price to confirm with Vital Works</span></p></div></div></div>
+        <div class="acc-i" data-rv><h3><button class="acc-q" type="button" aria-expanded="false" aria-controls="aq-a5" id="aq-q5"><span>What does it cost?</span><i class="acc-x" aria-hidden="true"></i></button></h3><div class="acc-a" id="aq-a5" role="region" aria-labelledby="aq-q5"><div><p>The current price is shown at checkout, with flexible payment options. Your biometric device is included.</p></div></div></div>
         <div class="acc-i" data-rv><h3><button class="acc-q" type="button" aria-expanded="false" aria-controls="aq-a6" id="aq-q6"><span>Can my whole team take it?</span><i class="acc-x" aria-hidden="true"></i></button></h3><div class="acc-a" id="aq-a6" role="region" aria-labelledby="aq-q6"><div><p>Yes. Vital Works brings the Academy to teams and organizations. <a class="link plain" href="#teams">See how it works for teams</a></p></div></div></div>
         <div class="acc-i" data-rv><h3><button class="acc-q" type="button" aria-expanded="false" aria-controls="aq-a7" id="aq-q7"><span>Is this medical care?</span><i class="acc-x" aria-hidden="true"></i></button></h3><div class="acc-a" id="aq-a7" role="region" aria-labelledby="aq-q7"><div><p>No. Stress Mastery Academy is an education program. It does not diagnose or treat any condition.</p></div></div></div>
       </div>
@@ -1340,11 +1356,11 @@ html:root .hss-live path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;anim
     </header>
 
     <div class="grid">
-      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Healthcare professionals</h3><p>Tools to steady performance, protect capacity and lower the physical cost of high-stakes work.</p><a class="link" href="https://www.vitalworks.co/corporate-sponsors-and-partners" target="_blank" rel="noopener">Read the brief</a></div></div>
-      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">First responders</h3><p>Training that steadies the baseline of people who face traumatic events again and again.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/corporate-sponsors-and-partners" target="_blank" rel="noopener">Read the brief</a><a class="link" href="#first-responders">Their own page</a></div></div></div>
-      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Police</h3><p>More nervous system capacity for critical decisions made under pressure.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/corporate-sponsors-and-partners" target="_blank" rel="noopener">Read the brief</a><a class="link" href="#police">Their own page</a></div></div></div>
-      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Teachers</h3><p>The internal capacity to stay regulated and effective in a demanding classroom.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/corporate-sponsors-and-partners" target="_blank" rel="noopener">Read the brief</a><a class="link" href="#teachers">Their own page</a></div></div></div>
-      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Veterans and military</h3><p>Science-based training to steady the nervous system, work through chronic stress load and sustain readiness.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/corporate-sponsors-and-partners" target="_blank" rel="noopener">Read the brief</a><a class="link" href="#veterans">Their own page</a></div></div></div>
+      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Healthcare professionals</h3><p>Tools to steady performance, protect capacity and lower the physical cost of high-stakes work.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_7b84d20aeace4ccc91caf0d0124dcc23.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#teams">For teams</a></div></div></div>
+      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">First responders</h3><p>Training that steadies the baseline of people who face traumatic events again and again.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_24efeb8dee1145a6905a455544077197.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#first-responders">Their own page</a></div></div></div>
+      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Police</h3><p>More nervous system capacity for critical decisions made under pressure.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_16988e25329042488280e713cf83787f.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#police">Their own page</a></div></div></div>
+      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Teachers</h3><p>The internal capacity to stay regulated and effective in a demanding classroom.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_c4dd67302e9a475c870ba0cfb63ead5d.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#teachers">Their own page</a></div></div></div>
+      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Veterans and military</h3><p>Science-based training to steady the nervous system, work through chronic stress load and sustain readiness.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_87e2fc14865e46dcbd0ccbe408d03fd6.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#veterans">Their own page</a></div></div></div>
       <div class="card card-mint on-mint group c-4 w6" data-rv><span class="chip">Five groups, one program</span><div><h3 class="h3">Put this in the hands of people who serve.</h3><p>Tell the team who you want to support. Two minutes.</p><p style="margin-top:16px"><button class="btn btn-dark btn-sm" type="button" data-inq-open="sponsor">Start a sponsor inquiry <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></p></div></div>
     </div>
 
@@ -1392,7 +1408,7 @@ html:root .hss-live path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;anim
         <label class="sr" for="lib-email">Work email</label>
         <div class="pillf"><input id="lib-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required><button class="btn" type="submit">Send it to me</button></div>
         <p class="form-note" role="status"></p>
-        <a class="link" href="https://www.vitalworks.co/SMA-method-whitepaper" target="_blank" rel="noopener">Read it on the current site</a>
+        <a class="link" href="https://www.vitalworks.co/SMA-method-whitepaper" target="_blank" rel="noopener">Read it online</a>
       </form>
     </div>
 
@@ -1429,7 +1445,8 @@ html:root .hss-live path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;anim
         <div class="card ev glow c-4 w6" data-rv><span class="n">04</span><div><h3 class="h3">Moral injury in healthcare</h3><p>Clinician distress is increasingly understood as moral injury.</p></div><span class="chip">Journal of General Internal Medicine</span></div>
         <div class="card ev glow c-4 w6" data-rv><span class="n">05</span><div><h3 class="h3">Medical errors and clinician distress</h3><p>Physicians experiencing burnout have more than twice the odds of reporting a major medical error.</p></div><span class="chip">Mayo Clinic Proceedings</span></div>
         <div class="card ev glow c-4 w6" data-rv><span class="n">06</span><div><h3 class="h3">Stress and nervous system regulation</h3><p>Heart rate variability is a widely used, non-invasive marker of how well the autonomic nervous system adapts. HRV biofeedback has been studied as a way to improve stress and emotional regulation.</p></div><span class="chip">Psychological Medicine</span></div>
-        <div class="card card-dash slotc" data-rv><span class="tag">To check</span><strong>Citations</strong><p>Match each source label to its link and add authors and year before launch. <a class="link plain" href="https://www.vitalworks.co/clinical-evidence" target="_blank" rel="noopener">Open the current sources</a></p></div>
+        <p class="small note">The sources for all six are listed on the clinical evidence page. <a class="link plain" href="https://www.vitalworks.co/clinical-evidence" target="_blank" rel="noopener">See the sources</a></p>
+        <div class="card card-dash slotc" data-rv><span class="tag">To check</span><strong>Citations</strong><p>Match each source label to its link and add authors and year before launch.</p></div>
       </div>
     </section>
     <p class="next"><a class="btn btn-ghost" href="#about">Next: About <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
@@ -1454,7 +1471,7 @@ html:root .hss-live path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;anim
         <p>Dr. Tami Berry worked as a surgeon. In practice she watched what a long run of high-stakes decisions does to clinicians, and how often it leaves them physiologically depleted.</p>
         <p>She went back to the science: neuroscience, autonomic nervous system regulation and stress physiology. One finding shaped everything after it. Whether the nervous system can stay regulated and resourced under stress matters more than the stress.</p>
         <p>Stress Mastery Academy came out of that work. It combines neuroscience, biometric feedback and nervous system regulation techniques, and it is how Vital Works reaches clinicians, care teams, leaders and essential workers.</p>
-        <p>Dr. Berry also coaches privately. <a class="link plain" href="https://drtamiberry.com" target="_blank" rel="noopener">Visit drtamiberry.com</a></p>
+        <p>Dr. Berry also coaches privately. <a class="link plain" href="https://nightripperr.github.io/drtamiberry/" target="_blank" rel="noopener">Visit drtamiberry.com</a></p>
       </div>
     </div>
 
@@ -1554,7 +1571,7 @@ html:root .hss-live path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;anim
           <a href="#contact">Contact</a>
           <a href="mailto:Info@vitalworks.co">Info@vitalworks.co</a>
           <a href="tel:+16124171105">(612) 417-1105</a>
-          <a href="https://drtamiberry.com" target="_blank" rel="noopener">Dr. Tami Berry, private coaching</a>
+          <a href="https://nightripperr.github.io/drtamiberry/#coaching" target="_blank" rel="noopener">Dr. Tami Berry, private coaching</a>
         </div>
         <div>
           <h3>Legal</h3>
@@ -1563,7 +1580,7 @@ html:root .hss-live path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;anim
         </div>
       </div>
       <p class="small foot-legal">Stress Mastery Academy is an education program. It is not medical or mental health care and does not diagnose or treat any condition. Results vary from person to person.</p>
-      <p class="small foot-note">Design concept. Forms, the starting-point questions and the inquiries are not connected yet. <button type="button" data-consent-open>Privacy choices</button> <button type="button" data-top>Back to top</button></p>
+      <p class="small foot-note">Preview. Forms, the starting-point questions and the inquiries are not connected yet. <button type="button" data-consent-open>Privacy choices</button> <button type="button" data-notes-toggle aria-pressed="false"><span data-notes-label>Show draft notes</span></button> <button type="button" data-top>Back to top</button></p>
     </div>
   </div>
 </footer>
@@ -1597,7 +1614,7 @@ html:root .hss-live path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;anim
     <div class="more-meta">
       <a href="mailto:Info@vitalworks.co">Info@vitalworks.co</a>
       <a href="tel:+16124171105">(612) 417-1105</a>
-      <a href="https://drtamiberry.com" target="_blank" rel="noopener">Dr. Tami Berry</a>
+      <a href="https://nightripperr.github.io/drtamiberry/" target="_blank" rel="noopener">Dr. Tami Berry</a>
     </div>
   </div>
 </aside>
@@ -1726,8 +1743,8 @@ function renderGroup() {
   $('#group-body').innerHTML =
     '<header class="phead"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>For ' + esc(g.who) + '</p>' +
     '<h1>' + g.h + '</h1><p class="lead">' + esc(g.lead) + '</p>' +
-    '<div class="acts"><button class="btn" type="button" data-inq-open="sponsor" data-mag>Sponsor seats for ' + esc(g.who) + ' ' + ARR + '</button><a class="btn btn-ghost" href="#academy">See the Academy</a></div>' +
-    '<p class="chip g-url"><i class="pulse"></i>This page has its own link to share: vitalworks.co/' + key + '</p></header>' +
+    '<div class="acts"><a class="btn" href="#academy" data-mag>See the Academy ' + ARR + '</a><button class="btn btn-ghost" type="button" data-inq-open="sponsor">Sponsor seats for ' + esc(g.who) + '</button></div>' +
+    '<p class="chip g-url" data-note><i class="pulse"></i>This page has its own link to share: vitalworks.co/' + key + '</p></header>' +
     '<section class="sec" style="padding-top:clamp(20px,3vw,40px)"><div class="sec-head"><h2 class="h2">What the work asks.</h2></div><div class="grid">' +
     g.asks.map(a => '<div class="card ask glow c-4"><h3 class="h3">' + esc(a[0]) + '</h3><p>' + esc(a[1]) + '</p></div>').join('') + '</div></section>' +
     '<section class="sec" style="padding-top:0"><div class="card card-paper on-paper gets"><div><span class="chip">Stress Mastery Academy</span><h2 class="h2">What ' + esc(g.who) + ' get.</h2></div>' +
@@ -1735,8 +1752,12 @@ function renderGroup() {
     '<p class="small" style="margin-top:18px">Created by Dr. Tami Berry, MD, a former surgeon.</p></div></div></section>' +
     '<div class="grid" style="margin-bottom:clamp(12px,1.4vw,18px)"><div class="card card-dash slotc c-6"><span class="tag">To add</span><strong>A story from this group</strong><p>One person, in their own words, with their approval.</p></div>' +
     '<div class="card card-dash slotc c-6"><span class="tag">To add</span><strong>What changed for this group</strong><p>Results for ' + esc(g.who) + ', once Vital Works confirms them.</p></div></div>' +
-    '<div class="card card-mint on-mint cta"><h2>Put this in their hands.</h2><p class="lead">Sponsors and partners fund seats for ' + esc(g.who) + '. Vital Works delivers the program.</p>' +
-    '<div class="acts"><button class="btn btn-dark" type="button" data-inq-open="sponsor" data-mag>Start a sponsor inquiry ' + ARR + '</button><a class="link plain" href="https://drtamiberry.mykajabi.com/offers/LpyAbYv9/checkout" target="_blank" rel="noopener">Or enroll yourself</a></div></div>' +
+    '<div class="sec-head paths-h"><h2 class="h2">Three ways in.</h2></div>' +
+    '<div class="grid">' +
+    '<div class="card path glow c-4"><span class="chip">For you</span><div><h3 class="h3">Enroll yourself.</h3><p>Eight weeks at your own pace, with a biometric device included.</p></div><a class="link" href="#academy">See the Academy</a></div>' +
+    '<div class="card path glow c-4"><span class="chip">For a team</span><div><h3 class="h3">Bring it to your people.</h3><p>Vital Works plans enrollment around a unit, a department or a whole organization.</p></div><button class="link" type="button" data-inq-open="team">Book a consultation</button></div>' +
+    '<div class="card card-mint on-mint path c-4"><span class="chip">For sponsors</span><div><h3 class="h3">Fund seats for ' + esc(g.who) + '.</h3><p>Sponsors and partners fund the seats. Vital Works delivers the program.</p></div><button class="btn btn-dark btn-sm" type="button" data-inq-open="sponsor">Start a sponsor inquiry ' + ARR + '</button></div>' +
+    '</div>' +
     '<p class="next"><a class="btn btn-ghost" href="#home">Vital Works home ' + ARR + '</a></p>';
   if (booted) { d.title = g.name + ' | Vital Works'; if (descEl) descEl.setAttribute('content', g.lead); }
 }
@@ -1975,7 +1996,7 @@ function renderResult(key, sector) {
     (r.proof ? '<p class="q-proof"><b>' + r.proof[0] + '</b><span>' + r.proof[1] + '<small>Reported by Vital Works for Academy participants, October 2021 to January 2026.</small></span></p>' : '') +
     '<ol class="tl">' + r.next.map(n => '<li>' + n + '</li>').join('') + '</ol>' +
     '<div class="q-act">' + primary + '<a class="link" href="' + RES[second].href + '">Also a fit: ' + RES[second].alt + '</a></div>' +
-    (key === 'enroll' ? '<p class="q-also"><a class="link" href="https://drtamiberry.com" target="_blank" rel="noopener">Want Dr. Berry one to one? Private coaching</a></p>' : '') +
+    (key === 'enroll' ? '<p class="q-also"><a class="link" href="https://nightripperr.github.io/drtamiberry/#coaching" target="_blank" rel="noopener">Want Dr. Berry one to one? Private coaching</a></p>' : '') +
     '<p style="margin-top:6px"><button type="button" class="link plain" data-q-restart>Start over</button></p>' +
     (lead ? '<p class="form-note q-sent">On the live site ' + (key === 'read' ? 'the white paper is emailed to ' + esc(lead.email) + '.' : 'this result is emailed to ' + esc(lead.email) + ', with the white paper.') + ' Preview only: nothing was sent.</p>'
     : key === 'read'
@@ -3000,6 +3021,21 @@ window.VW = {
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { setTimeout(again, 60); });
     addEventListener('load', function () { setTimeout(again, 300); setTimeout(again, 1600); });
   };
+})();
+/* ===== Draft notes: on when the page is opened from the question pages, or from the foot of the page ===== */
+(function () {
+  var root = document.documentElement, on = false;
+  try { on = sessionStorage.getItem('draft-notes') === '1'; } catch (e) {}
+  if (/\/tami-questions\//.test(document.referrer || '')) on = true;
+  var set = function (v) {
+    on = !!v; root.classList.toggle('notes', on);
+    try { sessionStorage.setItem('draft-notes', on ? '1' : '0'); } catch (e) {}
+    [].forEach.call(document.querySelectorAll('[data-notes-toggle]'), function (b) {
+      var l = b.querySelector('[data-notes-label]') || b; l.textContent = on ? 'Hide draft notes' : 'Show draft notes'; b.setAttribute('aria-pressed', String(on));
+    });
+  };
+  set(on);
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-notes-toggle]'); if (b) set(!on); });
 })();
 /* ===== Vital Works: which button does what ===== */
 (function () {
