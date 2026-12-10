@@ -907,6 +907,25 @@ html:root .hss-live path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;anim
 @keyframes hssBeatA{0%{stroke-dashoffset:1;stroke-opacity:.62}62%{stroke-dashoffset:0;stroke-opacity:.62}100%{stroke-dashoffset:0;stroke-opacity:0}}
 @keyframes hssBeatB{0%{stroke-dashoffset:.22}75.6%,100%{stroke-dashoffset:-1}}
 @keyframes hssBeatC{0%{stroke-dashoffset:.04}64.5%,100%{stroke-dashoffset:-1}}
+
+/* sections: the rhythm line runs on between them, with one beat at each seam, and every second section sits a tone deeper.
+   The seam sits in the middle of the room between two sections; --up and --down carry the deeper tone from one seam to the next,
+   and --wide is the width of the page inside its scrollbar, so the tone reaches both edges and nothing sticks out past them. */
+.sec,.foot{position:relative}
+.sec.deep::before{content:"";position:absolute;z-index:-1;left:50%;top:calc(-1*var(--up,0px));bottom:var(--down,0px);width:var(--wide,100vw);translate:-50% 0;background:rgba(3,9,22,.4);pointer-events:none}
+.seam{--bh:40px;position:absolute;left:50%;top:calc(-.65*var(--bh) - var(--up,0px));z-index:1;display:flex;width:min(100% - 2*var(--gut),1240px);height:var(--bh);translate:-50% 0;pointer-events:none}
+.seam b{flex:var(--at,.2) 1 0;height:1px;margin-top:calc(.65*var(--bh) - .5px);background:linear-gradient(90deg,rgba(143,194,255,0),var(--line-2) 14%);transform-origin:0 50%}
+.seam svg+b{flex-grow:calc(1 - var(--at,.2));background:linear-gradient(90deg,var(--line-2) 86%,rgba(143,194,255,0))}
+.seam svg{flex:none;width:calc(1.6*var(--bh));height:var(--bh);overflow:visible;fill:none;stroke:var(--mint);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(143,194,255,.45))}
+.seam path{stroke-dasharray:1;stroke-dashoffset:0}
+@media(max-width:700px){.seam{--bh:32px}}
+@media(prefers-reduced-motion:no-preference){
+  .js .seam b{transform:scaleX(0);transition:transform .7s var(--ease)}
+  .js .seam path{stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease) .45s}
+  .js .seam svg+b{transition-delay:1.05s}
+  .js .seam.on b{transform:none}
+  .js .seam.on path{stroke-dashoffset:0}
+}
 </style>
 </head>
 <body>
@@ -1781,12 +1800,16 @@ function swap(view, anchor) {
   try {
     const p = lastPt || { x: window.innerWidth / 2, y: window.innerHeight / 2 };
     const r = Math.hypot(Math.max(p.x, window.innerWidth - p.x), Math.max(p.y, window.innerHeight - p.y));
-    const tr = d.startViewTransition(run);
+    /* a page change that begins while the last one is still moving starts from a clean slate, and nothing is left running once a change has finished */
+    (swap.moves || []).forEach(a => { try { a.cancel(); } catch (e) {} });
+    const tr = d.startViewTransition(run), moves = swap.moves = [];
     tr.ready.then(() => {
       const o = { duration: 820, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' };
-      root.animate({ clipPath: ['circle(0px at ' + p.x + 'px ' + p.y + 'px)', 'circle(' + Math.ceil(r) + 'px at ' + p.x + 'px ' + p.y + 'px)'] }, Object.assign({ pseudoElement: '::view-transition-new(root)' }, o));
-      root.animate({ filter: ['brightness(1)', 'brightness(.4)'], transform: ['scale(1)', 'scale(.965)'] }, Object.assign({ pseudoElement: '::view-transition-old(root)' }, o));
+      moves.push(root.animate({ clipPath: ['circle(0px at ' + p.x + 'px ' + p.y + 'px)', 'circle(' + Math.ceil(r) + 'px at ' + p.x + 'px ' + p.y + 'px)'] }, Object.assign({ pseudoElement: '::view-transition-new(root)' }, o)));
+      moves.push(root.animate({ filter: ['brightness(1)', 'brightness(.4)'], transform: ['scale(1)', 'scale(.965)'] }, Object.assign({ pseudoElement: '::view-transition-old(root)' }, o)));
     }).catch(() => {});
+    const clear = () => moves.forEach(a => { try { a.cancel(); } catch (e) {} });
+    tr.finished.then(clear, clear);
   } catch (e) { run(); }
 }
 function go() {
@@ -3017,6 +3040,62 @@ window.VW = {
   if (hb && 'IntersectionObserver' in window) new IntersectionObserver(function (l) { hb.classList.toggle('live', l[l.length - 1].isIntersecting); }, { threshold: .2 }).observe(hb);
   else if (hb) hb.classList.add('live');
   G.start();
+})();
+/* sections: a seam of the rhythm line wherever one section meets the next, its beat a little further along every time, and every second section a tone deeper */
+(function () {
+  var BEAT = '<b></b><svg viewBox="0 0 64 40" aria-hidden="true"><path pathLength="1" d="M0 26H8q4-5 8 0H21l2 3 4-22 4 26 3-7H42q6-8 12 0H64"/></svg><b></b>';
+  var AT = [.16, .33, .5, .67, .84];
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (l) {
+    l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' }) : null;
+  function seam(el, k) {
+    if (el.querySelector(':scope > .seam')) return;
+    var s = document.createElement('i'); s.className = 'seam'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--at', AT[k % AT.length]); s.innerHTML = BEAT;
+    el.insertBefore(s, el.firstChild);
+    if (io) io.observe(s); else s.classList.add('on');
+  }
+  /* the empty room above (end 0) or below (end 1) what a section shows, measured from its laid-out position so a waiting fade-in does not skew it */
+  function room(sec, end) {
+    var a = Infinity, b = 0, kids = sec.children, i, c;
+    for (i = 0; i < kids.length; i++) { c = kids[i]; if (c.classList.contains('seam') || !c.offsetHeight || c.offsetParent !== sec) continue; a = Math.min(a, c.offsetTop); b = Math.max(b, c.offsetTop + c.offsetHeight); }
+    if (a === Infinity) return 0;
+    return end ? sec.offsetHeight - b : a;
+  }
+  function put(el, name, v) { if (el.style.getPropertyValue(name) !== v) el.style.setProperty(name, v); }
+  /* one pass: look first, then write. A page that is not showing has no sizes to look at, so it is measured when it shows. */
+  function dress() {
+    var jobs = [], wide = document.documentElement.clientWidth + 'px';
+    document.querySelectorAll('main.view').forEach(function (view) {
+      var k = 0, shown = !view.hidden, by = new Map();
+      view.querySelectorAll('.sec').forEach(function (sec) {
+        var before = sec.previousElementSibling, j = { sec: sec, join: !!(before && before.matches('.sec, .stage')), k: k, up: 0, down: 0, shown: shown };
+        if (j.join) {                                            /* the first block under a page heading needs no seam */
+          /* the seam goes in the middle of the empty room between what the last section shows and what this one shows, wherever the padding happens to be */
+          if (shown && by.has(before)) { j.up = Math.round((room(before, 1) - room(sec, 0)) / 2); by.get(before).down = j.up; }
+          k++;
+        }
+        j.deep = k % 2 === 1; by.set(sec, j); jobs.push(j);
+      });
+    });
+    jobs.forEach(function (j) {
+      if (j.join) seam(j.sec, j.k);
+      j.sec.classList.toggle('deep', j.deep);
+      if (j.shown) { put(j.sec, '--up', j.up + 'px'); put(j.sec, '--down', j.down + 'px'); put(j.sec, '--wide', wide); }
+    });
+    var foot = document.querySelector('.foot'); if (foot) seam(foot, 2);
+  }
+  dress();
+  /* a page that comes into view is measured before it is first painted; the audience page is filled in again for each audience */
+  if ('MutationObserver' in window) {
+    var mo = new MutationObserver(function (l) { if (l.some(function (m) { return m.type === 'attributes' || !m.target.closest('.seam'); })) dress(); });
+    document.querySelectorAll('main.view').forEach(function (v) {
+      mo.observe(v, v.dataset.view === 'group' ? { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true } : { attributes: true, attributeFilter: ['hidden'] });
+    });
+  }
+  /* and again whenever the page itself changes size */
+  var due = 0, ask = function () { if (!due) due = requestAnimationFrame(function () { due = 0; dress(); }); };
+  if ('ResizeObserver' in window) new ResizeObserver(function () { dress(); }).observe(document.documentElement); else addEventListener('resize', ask);
+  addEventListener('load', ask);
 })();
 </script>
 </body>
