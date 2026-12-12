@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-vw-studio>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -922,6 +922,7 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 </style>
 <meta name="studio-revision" content="studio-vw-v1">
 <link rel="stylesheet" href="vw-studio-polish.css?v=studio-vw-v2">
+<link rel="stylesheet" href="vw-studio-signature.css?v=studio-vw-v3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -955,58 +956,83 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 <!-- ================= HOME ================= -->
 <main class="view" data-view="home">
 
-  <div class="stage" id="stage">
-    <div class="gl-wrap"><canvas id="gl" aria-hidden="true"></canvas></div>
+  <div class="stage signal-stage" id="stage">
+    <div class="gl-wrap" hidden><canvas id="gl" aria-hidden="true" hidden></canvas></div>
 
-    <section class="hero" id="hero">
-      <canvas id="field" aria-hidden="true"></canvas>
-      <p class="chip"><i class="pulse"></i>Stress Mastery Academy™</p>
-      <h1 data-words data-chars aria-label="Build the capacity to meet extraordinary demands.">Build the <em>capacity</em> to meet extraordinary demands.</h1>
-      <p class="hero-sub">An eight-week program that trains your nervous system to carry more. Created by a former surgeon for people whose work doesn’t pause.</p>
-      <div class="hero-cta">
-        <a class="btn" href="#academy" data-glass-action>See the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <button class="btn" type="button" data-flow-open>Find your starting point <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <section class="hero signal-hero" id="hero" aria-labelledby="signal-heading">
+      <canvas id="field" aria-hidden="true" hidden></canvas>
+      <canvas id="vw-home-signal" class="hero-signal" aria-hidden="true"></canvas>
+      <div class="signal-hero-copy">
+        <p class="signal-program">Stress Mastery Academy™</p>
+        <h1 id="signal-heading">Train for the moments<br class="signal-title-break"> that ask the <em>most of you.</em></h1>
+        <p class="hero-sub">An eight-week, physician-created program for people whose work carries sustained pressure. Learn how to recognize your stress response and practice responding to it.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#academy" data-glass-action>Explore the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <button class="btn" type="button" data-flow-open data-brand-action="secondary">Find your starting point <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
       </div>
-      <ul class="hero-facts">
-        <li class="chip"><i class="pulse" id="field-dot"></i><span id="field-state">Steady</span></li>
-        <li class="chip">Built for healthcare first</li>
-        <li class="chip">8 weeks, self-paced</li>
-        <li class="chip">Biometric device included</li>
-        <li class="chip">Live every two weeks</li>
-      </ul>
-      <p class="hint" id="field-hint">A live rhythm, drawn in your browser. Scroll and watch it settle.</p>
+      <div class="signal-hero-footer">
+        <ul class="hero-facts" aria-label="Academy at a glance">
+          <li><strong>Eight weeks</strong><span>Self-paced lessons</span></li>
+          <li><strong>Biometric device</strong><span>Included with enrollment</span></li>
+          <li><strong>Live sessions</strong><span>Every two weeks</span></li>
+          <li><strong>Built for</strong><span>Healthcare first</span></li>
+        </ul>
+        <button type="button" class="signal-motion-toggle" data-signal-toggle aria-controls="vw-home-signal academy-tour" hidden>
+          <span class="signal-motion-icon" aria-hidden="true"></span><span data-motion-label>Pause motion</span>
+        </button>
+      </div>
+      <span hidden><i id="field-dot"></i><span id="field-state">Steady</span></span>
+      <p id="field-hint" hidden>Illustrative rhythm.</p>
     </section>
 
-    <ol class="beats" id="beats" aria-label="The Academy experience">
-      <li class="beat"><div class="beat-card glass">
-        <span class="stepno"><b>1</b>Learn</span>
-        <h2>Eight weeks of lessons</h2>
-        <p>On-demand teaching from a physician on what stress does in the body, and how your own system responds to it.</p>
-      </div></li>
-      <li class="beat"><div class="beat-card glass">
-        <span class="stepno"><b>2</b>See</span>
-        <h2>Your physiology, in real time</h2>
-        <p>A biometric device comes with enrollment. Once you can see your stress response, regulating it stops being guesswork.</p>
-      </div></li>
-      <li class="beat"><div class="beat-card glass">
-        <span class="stepno"><b>3</b>Practice</span>
-        <h2>Tools that fit inside a shift</h2>
-        <p>Short, practical techniques for bringing your system back to steady in the middle of real work.</p>
-      </div></li>
-      <li class="beat"><div class="beat-card glass">
-        <span class="stepno"><b>4</b>Expand</span>
-        <h2>Live sessions every two weeks</h2>
-        <p>Capacity Expansion Sessions with Dr. Tami Berry keep widening how much you can carry.</p>
-      </div></li>
-    </ol>
+    <section class="signal-tour" id="academy-tour" aria-labelledby="academy-tour-title">
+      <header class="signal-tour-head">
+        <div>
+          <p class="signal-program">Inside the Academy</p>
+          <h2 id="academy-tour-title">Learn it. See it. <em>Practice it.</em></h2>
+        </div>
+        <p>Build on what you learn each week, with feedback from your own body and support from Dr. Tami Berry.</p>
+      </header>
+      <ol class="beats signal-beats" id="beats" aria-label="The Academy experience">
+        <li class="beat signal-beat" data-signal-tile="learn"><div class="beat-card">
+          <div class="beat-display beat-timeline" aria-hidden="true">
+            <div><i style="--i:0;--height:18px"></i><i style="--i:1;--height:24px"></i><i style="--i:2;--height:31px"></i><i style="--i:3;--height:36px"></i><i style="--i:4;--height:45px"></i><i style="--i:5;--height:50px"></i><i style="--i:6;--height:56px"></i><i style="--i:7;--height:64px"></i></div>
+          </div>
+          <span class="stepno"><b>1</b>Learn</span>
+          <h3>Eight weeks of lessons</h3>
+          <p>Learn what stress does in the body and how your own system responds, with on-demand teaching from a physician.</p>
+        </div></li>
+        <li class="beat signal-beat" data-signal-tile="see"><div class="beat-card">
+          <div class="beat-display beat-reading" aria-hidden="true">
+            <div><i style="--i:0;--height:10px"></i><i style="--i:1;--height:12px"></i><i style="--i:2;--height:15px"></i><i style="--i:3;--height:9px"></i><i style="--i:4;--height:13px"></i><i style="--i:5;--height:21px"></i><i style="--i:6;--height:45px"></i><i style="--i:7;--height:64px"></i><i style="--i:8;--height:39px"></i><i style="--i:9;--height:15px"></i><i style="--i:10;--height:12px"></i><i style="--i:11;--height:28px"></i><i style="--i:12;--height:32px"></i><i style="--i:13;--height:17px"></i><i style="--i:14;--height:11px"></i><i style="--i:15;--height:13px"></i><i style="--i:16;--height:10px"></i></div>
+          </div>
+          <span class="stepno"><b>2</b>See</span>
+          <h3>Your stress response, in real time</h3>
+          <p>The included biometric device helps you see how your body responds as you practice.</p>
+        </div></li>
+        <li class="beat signal-beat" data-signal-tile="practice"><div class="beat-card">
+          <div class="beat-display beat-practice" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+          <span class="stepno"><b>3</b>Practice</span>
+          <h3>Tools that fit inside a shift</h3>
+          <p>Try short techniques during the workday, when the pressure is real and time is limited.</p>
+        </div></li>
+        <li class="beat signal-beat" data-signal-tile="expand"><div class="beat-card">
+          <div class="beat-display beat-network" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <span class="stepno"><b>4</b>Expand</span>
+          <h3>Live sessions every two weeks</h3>
+          <p>Join Dr. Tami Berry’s Capacity Expansion Sessions to build on your practice across the program.</p>
+        </div></li>
+      </ol>
+    </section>
   </div>
 
-  <section class="sec" id="stability">
+  <section class="sec home-story home-stability" id="stability" aria-labelledby="stability-heading">
     <div class="page">
-      <div class="card card-paper on-paper hss" data-rv>
+      <div class="card hss" data-rv>
         <div class="hss-top">
           <span class="chip">Human System Stability™</span>
-          <h2 class="h2">The missing frontier in medicine.</h2>
+          <h2 class="h2" id="stability-heading">The missing frontier in medicine.</h2>
           <p class="lead">Medicine has quality care. It has patient safety, medical knowledge and clinical skill. What lets all four work is the state of the human system doing the work.</p>
         </div>
         <div class="hss-fig" role="img" aria-label="Four columns, labelled quality care, patient safety, medical knowledge and clinical skill, stand on one base labelled Human System Stability.">
@@ -1039,12 +1065,12 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec home-story home-idea" aria-labelledby="idea-heading">
     <div class="page">
-      <div class="card idea glow sd">
+      <div class="idea" data-rv>
         <div>
           <span class="chip">The idea</span>
-          <h2>Burnout is not the problem. <em>It is a signal.</em></h2>
+          <h2 id="idea-heading">Burnout is a signal.</h2>
         </div>
         <div>
           <p class="lead">People leave demanding work when their biology can no longer carry it. Change what the body can carry, and the work becomes possible again.</p>
@@ -1059,25 +1085,26 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
     </div>
   </section>
 
-  <section class="sec" id="results">
+  <section class="sec home-story home-outcomes" id="results" aria-labelledby="results-heading">
     <div class="page">
       <div class="sec-head">
         <span class="chip" data-rv>Outcomes, October 2021 to January 2026</span>
-        <h2 class="h2" data-rv>What changes, by the numbers.</h2>
+        <h2 class="h2" id="results-heading" data-rv>What changes, by the numbers.</h2>
       </div>
-      <div class="grid">
+      <div class="grid outcome-grid">
         <div class="card stat c-4" data-rv><span class="sr">100%</span><div class="num" aria-hidden="true">100%</div><p>report less stress within the first two weeks</p></div>
         <div class="card stat c-4" data-rv><span class="sr">2.8×</span><div class="num" aria-hidden="true">2.8×</div><p>decision accuracy in high-stress situations</p></div>
         <div class="card stat c-4" data-rv><span class="sr">98%</span><div class="num" aria-hidden="true">98%</div><p>report no high-grade burnout symptoms at 90 days</p></div>
-        <div class="card card-dash slotc" data-rv><span class="tag">To add</span><strong>How these were measured</strong><p>Sample size and method for each figure. Confirm with Vital Works, then set it beside the numbers. The figures above are aggregates reported by Vital Works for Academy participants.</p></div>
+        <div class="card card-dash slotc" data-rv><span class="tag">To add</span><strong>How these were measured</strong><p>Sample size and method for each figure. Confirm with Vital Works, then set it beside the numbers.</p></div>
       </div>
+      <p class="outcome-source" data-rv>The figures above are aggregates reported by Vital Works for Academy participants.</p>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec home-story home-audience" aria-labelledby="audience-heading">
     <div class="page">
       <div class="rail-head">
-        <h2 class="h2" data-rv>Built for people whose work doesn’t pause.</h2>
+        <h2 class="h2" id="audience-heading" data-rv>Built for people whose work doesn’t pause.</h2>
         <div class="rail-btns"><button class="rbtn" type="button" data-rail="-1" aria-label="Previous"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="rbtn" type="button" data-rail="1" aria-label="Next"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       </div>
       <ul class="rail" id="rail" tabindex="0" aria-label="Who the Academy is for">
@@ -1092,10 +1119,10 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
     </div>
   </section>
 
-  <section class="sec" id="ways">
+  <section class="sec home-story home-ways" id="ways" aria-labelledby="ways-heading">
     <div class="page">
       <div class="sec-head">
-        <h2 class="h2" data-rv>Three ways in.</h2>
+        <h2 class="h2" id="ways-heading" data-rv>Three ways in.</h2>
         <div class="seg" role="tablist" aria-label="Ways to take part" data-seg="ways" style="--n:3" data-rv>
           <i class="seg-thumb" aria-hidden="true"></i>
           <button type="button" role="tab" id="way-t0" aria-controls="way-0" aria-selected="true">For you</button>
@@ -1123,16 +1150,16 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec home-story home-people" aria-label="Participant perspective and founder">
     <div class="page grid home-profiles">
       <figure class="card quote glow c-5" data-rv>
         <span class="chip">In their words</span>
-        <blockquote><p>“It’s been nothing short of life-changing.”</p></blockquote>
+        <blockquote><p>“It’s been nothing short of life‑changing.”</p></blockquote>
         <figcaption><footer>Dr. Tom <span class="chip">Neurosurgeon</span></footer></figcaption>
       </figure>
       <div class="card founder glow c-7" data-rv>
         <picture class="founder-photo">
-          <img src="vw-portrait-1280.webp" srcset="vw-portrait-640.webp 640w, vw-portrait-1280.webp 1280w, vw-portrait-2500.webp 2500w" sizes="(max-width: 489px) 30vw, (max-width: 759px) 34vw, 240px" alt="Dr. Tami Berry" width="2500" height="3750" loading="lazy" decoding="async">
+          <img src="vw-portrait-1280.webp" srcset="vw-portrait-640.webp 640w, vw-portrait-1280.webp 1280w, vw-portrait-2500.webp 2500w" sizes="(max-width: 540px) 86vw, (max-width: 760px) 42vw, 260px" alt="Dr. Tami Berry" width="2500" height="3750" loading="lazy" decoding="async">
         </picture>
         <div>
           <h3 class="h3">Created by a surgeon who saw what the work costs.</h3>
@@ -1143,12 +1170,12 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec home-story home-paper" aria-labelledby="whitepaper-heading">
     <div class="page">
-      <div class="card wp glow sd">
+      <div class="card wp" data-rv>
         <div>
           <span class="chip">The SMA Method™ white paper</span>
-          <h2 class="h2">If the problem is biological, the solution must be too.</h2>
+          <h2 class="h2" id="whitepaper-heading">Dr. Berry’s case for a biological approach to burnout.</h2>
           <p class="lead">Dr. Berry’s case for treating burnout as physiology, with a three-phase model for restoring clarity, capacity and leadership.</p>
         </div>
         <form class="form" data-news="paper" novalidate>
@@ -1165,17 +1192,15 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 </main>
 
 <!-- ================= THE ACADEMY ================= -->
-<main class="view" data-view="academy" hidden>
+<main class="view inner-view" data-view="academy" hidden>
   <div class="page">
 
-    <header class="phead">
-      <p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>The Academy</p>
+    <header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>The Academy</p>
       <h1 data-words>Train the system that <em>carries the work.</em></h1>
       <p class="lead">Stress Mastery Academy is an eight-week program created by a physician. You learn the science, watch your own physiology on a biometric device and practice tools that hold up in the middle of a shift.</p>
-      <div class="acts"><a class="btn" href="https://drtamiberry.mykajabi.com/offers/LpyAbYv9/checkout" target="_blank" rel="noopener" data-mag>Enroll in the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="btn btn-ghost" type="button" data-flow-open>Find your starting point</button></div>
-    </header>
+      <div class="acts"><a class="btn" href="https://drtamiberry.mykajabi.com/offers/LpyAbYv9/checkout" target="_blank" rel="noopener" data-mag>Enroll in the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="btn btn-ghost" type="button" data-flow-open>Find your starting point</button></div></div><div class="inner-visual" data-inner-visual="academy" aria-hidden="true"><canvas data-inner-signal="academy"></canvas></div></header>
 
-    <dl class="tiles">
+    <dl class="tiles academy-facts" aria-label="Academy details">
       <div class="card tile" data-rv><dt>Length</dt><dd>8 weeks</dd></div>
       <div class="card tile" data-rv><dt>Format</dt><dd>Self-paced, virtual</dd></div>
       <div class="card tile" data-rv><dt>Included</dt><dd>Biometric device</dd></div>
@@ -1187,7 +1212,7 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
         <span class="chip" data-rv>The SMA Method™</span>
         <h2 class="h2" data-rv>Three phases, in this order.</h2>
       </div>
-      <ol class="flowsteps">
+      <ol class="flowsteps academy-method">
         <li class="card fstep glow" data-rv><div><h3 class="h3">Stabilize</h3><p>Bring the nervous system back to steady. Clear thinking starts there.</p></div></li>
         <li class="card fstep glow" data-rv><div><h3 class="h3">Expand</h3><p>Build the capacity to carry more load before the system tips.</p></div></li>
         <li class="card fstep glow" data-rv><div><h3 class="h3">Lead</h3><p>Decide, respond and lead from a regulated state, consistently.</p></div></li>
@@ -1214,7 +1239,7 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
       <div class="sec-head">
         <h2 class="h2" data-rv>Everything in your enrollment.</h2>
       </div>
-      <div class="grid">
+      <div class="grid academy-includes">
         <div class="card incl glow c-3" data-rv><div class="incl-viz"><div class="weeks" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i></div></div><h3 class="h3">Eight weeks of lessons</h3><p>On demand and self-paced, created by a physician.</p></div>
         <div class="card incl glow c-3" data-rv><div class="incl-viz"><div class="dial" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i><i style="--n:16"></i><i style="--n:17"></i><i style="--n:18"></i><i style="--n:19"></i><i style="--n:20"></i><i style="--n:21"></i><i style="--n:22"></i><i style="--n:23"></i><b>Live</b></div></div><h3 class="h3">A biometric device</h3><p>Included with enrollment. It gives you real-time feedback on your own physiology.</p></div>
         <div class="card incl glow c-3" data-rv><div class="incl-viz"><div class="breath" aria-hidden="true"><i></i></div></div><h3 class="h3">Practical regulation tools</h3><p>Techniques sized for a working day, including the middle of a shift.</p></div>
@@ -1223,7 +1248,7 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
     </section>
 
     <section class="sec" style="padding-top:0">
-      <div class="grid">
+      <div class="grid academy-stories">
         <figure class="card quote glow c-6" data-rv>
           <span class="chip">In their words</span>
           <blockquote><p>“It’s been nothing short of life-changing.”</p></blockquote>
@@ -1261,15 +1286,13 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 </main>
 
 <!-- ================= FOR TEAMS ================= -->
-<main class="view" data-view="teams" hidden>
+<main class="view inner-view" data-view="teams" hidden>
   <div class="page">
 
-    <header class="phead">
-      <p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>For teams</p>
+    <header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>For teams</p>
       <h1 data-words>One unit. <em>Many nervous systems.</em></h1>
       <p class="lead">Vital Works brings Stress Mastery Academy to teams, departments and whole organizations whose people work under sustained pressure. It was built for healthcare first.</p>
-      <div class="acts"><button class="btn" type="button" data-inq-open="team" data-mag>Book a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-ghost" href="#library">Read the evidence</a></div>
-    </header>
+      <div class="acts"><button class="btn" type="button" data-inq-open="team" data-mag>Book a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-ghost" href="#library">Read the evidence</a></div></div><div class="inner-visual" data-inner-visual="teams" aria-hidden="true"><canvas data-inner-signal="teams"></canvas></div></header>
 
     <figure class="card unit" data-rv>
       <div class="unit-top">
@@ -1289,7 +1312,7 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
         <span class="chip" data-rv>The case for acting</span>
         <h2 class="h2" data-rv>The cost of burnout is already being paid.</h2>
       </div>
-      <div class="grid">
+      <div class="grid team-case">
         <div class="card card-paper on-paper stat c-4" data-rv><div class="num word" data-nocount>Over half</div><p>of U.S. physicians report symptoms of burnout.<span class="src">JAMA Network Open</span></p></div>
         <div class="card card-paper on-paper stat c-4" data-rv><div class="num" data-nocount>1 in 3</div><p>physicians plan to cut their clinical hours. One in five intend to leave practice.<span class="src">Mayo Clinic Proceedings</span></p></div>
         <div class="card card-paper on-paper stat c-4" data-rv><div class="num">2×</div><p>More than twice the odds of reporting a major medical error when a physician is burned out.<span class="src">Mayo Clinic Proceedings</span></p></div>
@@ -1302,7 +1325,7 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
         <h2 class="h2" data-rv>From first call to first cohort.</h2>
         <p class="lead" data-rv>Built for physicians, nurses, NPs and PAs, and the people who lead them.</p>
       </div>
-      <ol class="flowsteps">
+      <ol class="flowsteps team-steps">
         <li class="card fstep glow" data-rv><div><h3 class="h3">Tell us about your people</h3><p>A two-minute request: who you are, how many people and where they work.</p></div></li>
         <li class="card fstep glow" data-rv><div><h3 class="h3">Pick a time to talk</h3><p>Right after you send it, choose a 20-minute call with the Vital Works team.</p></div></li>
         <li class="card fstep glow" data-rv><div><h3 class="h3">Get a plan that fits</h3><p>Enrollment sized to your team, department or system.</p></div></li>
@@ -1325,22 +1348,20 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 </main>
 
 <!-- ================= SPONSORS ================= -->
-<main class="view" data-view="sponsors" hidden>
+<main class="view inner-view" data-view="sponsors" hidden>
   <div class="page">
 
-    <header class="phead">
-      <p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>Sponsors and partners</p>
+    <header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>Sponsors and partners</p>
       <h1 data-words>Step in for the people who <em>always step in for us.</em></h1>
       <p class="lead">Sponsors and partners fund Stress Mastery Academy for essential workers who would not otherwise have access to it.</p>
-      <div class="acts"><button class="btn" type="button" data-inq-open="sponsor" data-mag>Start a sponsor inquiry <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-    </header>
+      <div class="acts"><button class="btn" type="button" data-inq-open="sponsor" data-mag>Start a sponsor inquiry <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div><div class="inner-visual" data-inner-visual="sponsors" aria-hidden="true"><canvas data-inner-signal="sponsors"></canvas></div></header>
 
-    <div class="grid">
+    <div class="grid sponsor-briefs">
       <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Healthcare professionals</h3><p>Tools to steady performance, protect capacity and lower the physical cost of high-stakes work.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_7b84d20aeace4ccc91caf0d0124dcc23.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#teams">For teams</a></div></div></div>
-      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">First responders</h3><p>Training that steadies the baseline of people who face traumatic events again and again.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_24efeb8dee1145a6905a455544077197.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#first-responders">Their own page</a></div></div></div>
-      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Police</h3><p>More nervous system capacity for critical decisions made under pressure.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_16988e25329042488280e713cf83787f.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#police">Their own page</a></div></div></div>
-      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Teachers</h3><p>The internal capacity to stay regulated and effective in a demanding classroom.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_c4dd67302e9a475c870ba0cfb63ead5d.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#teachers">Their own page</a></div></div></div>
-      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Veterans and military</h3><p>Science-based training to steady the nervous system, work through chronic stress load and sustain readiness.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_87e2fc14865e46dcbd0ccbe408d03fd6.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#veterans">Their own page</a></div></div></div>
+      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">First responders</h3><p>Training that steadies the baseline of people who face traumatic events again and again.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_24efeb8dee1145a6905a455544077197.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#first-responders">See the program</a></div></div></div>
+      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Police</h3><p>More nervous system capacity for critical decisions made under pressure.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_16988e25329042488280e713cf83787f.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#police">See the program</a></div></div></div>
+      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Teachers</h3><p>The internal capacity to stay regulated and effective in a demanding classroom.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_c4dd67302e9a475c870ba0cfb63ead5d.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#teachers">See the program</a></div></div></div>
+      <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Veterans and military</h3><p>Science-based training to steady the nervous system, work through chronic stress load and sustain readiness.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_87e2fc14865e46dcbd0ccbe408d03fd6.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#veterans">See the program</a></div></div></div>
       <div class="card card-mint on-mint group c-4 w6" data-rv><span class="chip">Five groups, one program</span><div><h3 class="h3">Put this in the hands of people who serve.</h3><p>Tell the team who you want to support. Two minutes.</p><p style="margin-top:16px"><button class="btn btn-dark btn-sm" type="button" data-inq-open="sponsor">Start a sponsor inquiry <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></p></div></div>
     </div>
 
@@ -1361,16 +1382,14 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 </main>
 
 <!-- ================= LIBRARY ================= -->
-<main class="view" data-view="library" hidden>
+<main class="view inner-view" data-view="library" hidden>
   <div class="page">
 
-    <header class="phead">
-      <p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>Library</p>
+    <header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>Library</p>
       <h1 data-words>Read the science <em>behind the method.</em></h1>
-      <p class="lead">The white paper, the research it draws on, and articles and tools from Vital Works.</p>
-    </header>
+      <p class="lead">The white paper, the research it draws on, and articles and tools from Vital Works.</p></div><div class="inner-visual" data-inner-visual="library" aria-hidden="true"><canvas data-inner-signal="library"></canvas><div class="inner-pages"><i></i><i></i><i></i></div></div></header>
 
-    <div class="card wp glow sd">
+    <div class="card wp glow sd library-paper">
       <div>
         <span class="chip">White paper, by Dr. Tami Berry</span>
         <h2 class="h2">Burnout is not the problem. It’s a signal.</h2>
@@ -1400,7 +1419,7 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
         <button class="fchip" type="button" data-filter="podcast" aria-pressed="false">Podcast</button>
         <button class="fchip" type="button" data-filter="tool" aria-pressed="false">Tools and guides</button>
       </div>
-      <div class="grid" id="lib">
+      <div class="grid library-index" id="lib">
         <a class="card res glow c-4 w6" data-kind="article" href="https://www.vitalworks.co/resource-library" target="_blank" rel="noopener"><div class="res-top"><span class="res-k"><span class="tag">Article</span>Oct 12, 2025</span><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3 class="h3">The Neurobiology of Decision-Making in High-Stakes Environments</h3><p>How a chronic stress response affects cognitive clarity during critical care.</p></div></a>
         <a class="card res glow c-4 w6" data-kind="article" href="https://www.vitalworks.co/resource-library" target="_blank" rel="noopener"><div class="res-top"><span class="res-k"><span class="tag">Article</span>Oct 28, 2025</span><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3 class="h3">Beyond Burnout: The Rise of Moral Injury in Modern Medicine</h3></div></a>
         <a class="card res glow c-4 w6" data-kind="article" href="https://www.vitalworks.co/resource-library" target="_blank" rel="noopener"><div class="res-top"><span class="res-k"><span class="tag">Article</span>Nov 5, 2025</span><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3 class="h3">Biometric Monitoring: A New Stethoscope for the Clinician</h3><p>Real-time heart rate variability data as a way to monitor physiological state.</p></div></a>
@@ -1435,29 +1454,28 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 </main>
 
 <!-- ================= ABOUT ================= -->
-<main class="view" data-view="about" hidden>
+<main class="view inner-view" data-view="about" hidden>
   <div class="page">
 
-    <header class="phead">
-      <p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>About</p>
+    <header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>About</p>
       <h1 data-words>A problem hiding <em>in plain sight.</em></h1>
-      <p class="lead">Vital Works exists to make nervous system stability something people can learn, measure and keep, in the places where performance matters most.</p>
-    </header>
+      <p class="lead">Vital Works exists to make nervous system stability something people can learn, measure and keep, in the places where performance matters most.</p></div><figure class="inner-portrait"><img src="vw-portrait-1280.webp"
+  srcset="vw-portrait-640.webp 640w, vw-portrait-1280.webp 1280w, vw-portrait-2500.webp 2500w"
+  sizes="(max-width: 719px) 90vw, 440px" alt="Dr. Tami Berry" width="2500" height="3750" decoding="async"></figure></header>
 
-    <div class="card story" data-rv>
-      <div class="story-ph"><img data-img="portrait" alt="Dr. Tami Berry" width="1384" height="1532"></div>
+    <article class="card story" data-rv>
+      <h2 class="h2">From the operating room</h2>
       <div class="prose">
-        <span class="chip" style="justify-self:start">From the operating room</span>
         <p>Dr. Tami Berry worked as a surgeon. In practice she watched what a long run of high-stakes decisions does to clinicians, and how often it leaves them physiologically depleted.</p>
         <p>She went back to the science: neuroscience, autonomic nervous system regulation and stress physiology. One finding shaped everything after it. Whether the nervous system can stay regulated and resourced under stress matters more than the stress.</p>
         <p>Stress Mastery Academy came out of that work. It combines neuroscience, biometric feedback and nervous system regulation techniques, and it is how Vital Works reaches clinicians, care teams, leaders and essential workers.</p>
         <p>Dr. Berry also coaches privately. <a class="link plain" href="https://nightripperr.github.io/drtamiberry/" target="_blank" rel="noopener">Visit drtamiberry.com</a></p>
       </div>
-    </div>
+    </article>
 
     <section class="sec">
       <div class="sec-head"><h2 class="h2" data-rv>The team.</h2></div>
-      <div class="grid">
+      <div class="grid about-team">
         <div class="card person glow c-4" data-rv><div class="ava lg"><img data-img="face" alt="Dr. Tami Berry" width="1280" height="792"></div><span class="role">Founder and CEO</span><h3 class="h3">Dr. Tami Berry, MD</h3><p>Former surgeon. Works on stress physiology and nervous system regulation. Creator of Stress Mastery Academy.</p></div>
         <div class="card person glow c-4" data-rv><div class="ava lg"><b aria-hidden="true">LV</b></div><span class="role">Head of People and Operations</span><h3 class="h3">Lindsey Voigt, SPHR</h3><p>Leads operations and partnerships and widens access to the Academy. About twenty years building teams in technology and health tech.</p><span class="todo-in" style="justify-self:start">Photo to add</span></div>
         <div class="card person glow c-4" data-rv><div class="ava lg"><b aria-hidden="true">KL</b></div><span class="role">Vice President of Sales</span><h3 class="h3">Kari Laabs</h3><p>Leads individual and corporate enrollments and works with community sponsors to fund access for essential workers.</p><span class="todo-in" style="justify-self:start">Photo to add</span></div>
@@ -1473,24 +1491,23 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 </main>
 
 <!-- ================= CONTACT ================= -->
-<main class="view" data-view="contact" hidden>
+<main class="view inner-view" data-view="contact" hidden>
   <div class="page">
 
-    <header class="phead">
-      <p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>Contact</p>
+    <header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>Contact</p>
       <h1 data-words>Get in <em>touch.</em></h1>
       <p class="lead">For a team or a sponsorship, the short request is the fastest way in. For anything else, write here.</p>
-      <div class="acts"><button class="btn" type="button" data-inq-open="team" data-mag>Book a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn btn-ghost" type="button" data-inq-open="sponsor">Start a sponsor inquiry</button></div>
-    </header>
+      <div class="acts"><button class="btn" type="button" data-inq-open="team" data-mag>Book a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn btn-ghost" type="button" data-inq-open="sponsor">Start a sponsor inquiry</button></div></div><div class="inner-visual" data-inner-visual="contact" aria-hidden="true"><canvas data-inner-signal="contact"></canvas></div></header>
 
-    <div class="grid" style="padding-bottom:clamp(36px,5vw,64px)">
-      <dl class="grid c-5" style="align-content:start">
+    <div class="grid contact-layout">
+      <dl class="grid c-5 contact-details">
         <div class="card tile" data-rv><dt>General</dt><dd><a href="mailto:Info@vitalworks.co">Info@vitalworks.co</a><button class="copy" type="button" data-copy="Info@vitalworks.co">Copy</button></dd></div>
         <div class="card tile" data-rv><dt>Support for participants</dt><dd><a href="mailto:Support@vitalworks.co">Support@vitalworks.co</a><button class="copy" type="button" data-copy="Support@vitalworks.co">Copy</button></dd></div>
         <div class="card tile" data-rv><dt>Phone</dt><dd><a href="tel:+16124171105">(612) 417-1105</a></dd></div>
         <div class="card tile" data-rv><dt>Office</dt><dd>16 N. Bryn Mawr Ave, Unit 11<br>Bryn Mawr, PA 19010</dd></div>
       </dl>
-      <form class="card c-7" data-contact-form novalidate data-rv>
+      <form class="card c-7 contact-form" data-contact-form novalidate data-rv aria-labelledby="contact-heading">
+        <h2 class="h2" id="contact-heading">Send a message</h2>
         <div class="fld2">
           <div class="fld"><label for="ct-name">Your name</label><input class="inp" id="ct-name" name="name" autocomplete="name" aria-describedby="ct-name-err"><span class="fld-err" id="ct-name-err"></span></div>
           <div class="fld"><label for="ct-email">Email address</label><input class="inp" id="ct-email" name="email" type="email" autocomplete="email" aria-describedby="ct-email-err"><span class="fld-err" id="ct-email-err"></span></div>
@@ -1507,19 +1524,17 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 </main>
 
 <!-- ================= ONE PAGE PER GROUP (first responders, police, teachers, veterans, mothers). Each has its own link to share, and speaks only to that group. ================= -->
-<main class="view" data-view="group" hidden>
+<main class="view inner-view" data-view="group" hidden>
   <div class="page" id="group-body"></div>
 </main>
 
 <!-- ================= NOT FOUND ================= -->
-<main class="view" data-view="notfound" hidden>
+<main class="view inner-view" data-view="notfound" hidden>
   <div class="page">
-    <header class="phead" style="min-height:70svh;align-content:center">
-      <p class="chip">Page not found</p>
+    <header class="phead inner-phead"><div class="inner-copy"><p class="chip">Page not found</p>
       <h1>That page <em>isn’t here.</em></h1>
       <p class="lead">The link may be old. Everything on the site is one step from here.</p>
-      <div class="acts"><a class="btn" href="#home">Back to the start <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="btn btn-ghost" type="button" data-flow-open>Find your starting point</button></div>
-    </header>
+      <div class="acts"><a class="btn" href="#home">Back to the start <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="btn btn-ghost" type="button" data-flow-open>Find your starting point</button></div></div></header>
   </div>
 </main>
 
@@ -1721,12 +1736,13 @@ let groupKey = null, groupShown = null;
 function renderGroup() {
   const key = GROUPS[groupKey] ? groupKey : 'police', g = GROUPS[key];
   groupShown = groupKey;
+  $('#group-body').dataset.audience = key;
   $('#group-body').innerHTML =
-    '<header class="phead"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>For ' + esc(g.who) + '</p>' +
+    '<header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>For ' + esc(g.who) + '</p>' +
     '<h1>' + g.h + '</h1><p class="lead">' + esc(g.lead) + '</p>' +
     '<div class="acts"><a class="btn" href="#academy" data-mag>See the Academy ' + ARR + '</a><button class="btn btn-ghost" type="button" data-inq-open="sponsor">Sponsor seats for ' + esc(g.who) + '</button></div>' +
-    '<p class="chip g-url" data-note><i class="pulse"></i>This page has its own link to share: vitalworks.co/' + key + '</p></header>' +
-    '<section class="sec" style="padding-top:clamp(20px,3vw,40px)"><div class="sec-head"><h2 class="h2">What the work asks.</h2></div><div class="grid">' +
+    '<p class="chip g-url" data-note><i class="pulse"></i>This page has its own link to share: vitalworks.co/' + key + '</p></div><div class="inner-visual" aria-hidden="true"><canvas data-inner-signal="' + key + '"></canvas></div></header>' +
+    '<section class="sec" style="padding-top:clamp(20px,3vw,40px)"><div class="sec-head"><h2 class="h2">What the work asks.</h2></div><div class="grid audience-asks">' +
     g.asks.map(a => '<div class="card ask glow c-4"><h3 class="h3">' + esc(a[0]) + '</h3><p>' + esc(a[1]) + '</p></div>').join('') + '</div></section>' +
     '<section class="sec" style="padding-top:0"><div class="card card-paper on-paper gets"><div><span class="chip">Stress Mastery Academy</span><h2 class="h2">What ' + esc(g.who) + ' get.</h2></div>' +
     '<div><ul class="ticks"><li>Eight weeks of on-demand lessons</li><li>A biometric device, included</li><li>Short tools that fit inside a real day</li><li>Live sessions with Dr. Berry every two weeks</li></ul>' +
@@ -1734,7 +1750,7 @@ function renderGroup() {
     '<div class="grid" style="margin-bottom:clamp(12px,1.4vw,18px)"><div class="card card-dash slotc c-6"><span class="tag">To add</span><strong>A story from this group</strong><p>One person, in their own words, with their approval.</p></div>' +
     '<div class="card card-dash slotc c-6"><span class="tag">To add</span><strong>What changed for this group</strong><p>Results for ' + esc(g.who) + ', once Vital Works confirms them.</p></div></div>' +
     '<div class="sec-head paths-h"><h2 class="h2">Three ways in.</h2></div>' +
-    '<div class="grid">' +
+    '<div class="grid audience-paths">' +
     '<div class="card path glow c-4"><span class="chip">For you</span><div><h3 class="h3">Enroll yourself.</h3><p>Eight weeks at your own pace, with a biometric device included.</p></div><a class="link" href="#academy">See the Academy</a></div>' +
     '<div class="card path glow c-4"><span class="chip">For a team</span><div><h3 class="h3">Bring it to your people.</h3><p>Vital Works plans enrollment around a unit, a department or a whole organization.</p></div><button class="link" type="button" data-inq-open="team">Book a consultation</button></div>' +
     '<div class="card card-mint on-mint path c-4"><span class="chip">For sponsors</span><div><h3 class="h3">Fund seats for ' + esc(g.who) + '.</h3><p>Sponsors and partners fund the seats. Vital Works delivers the program.</p></div><button class="btn btn-dark btn-sm" type="button" data-inq-open="sponsor">Start a sponsor inquiry ' + ARR + '</button></div>' +
@@ -1758,7 +1774,7 @@ const META = {
 const RESERVED = /^(settings|sidebar|customize|upgrade|downloads|comment-.*)$/;
 const MORE = ['sponsors', 'library', 'about', 'contact'];
 const navLinks = $('#nav-links'), ind = $('.nav-ind'), moreBtn = $('[data-more-open]');
-let current = 'home', lastPt = null;
+let current = 'home';
 
 function moveInd(a) {
   if (!a || !a.offsetWidth) { ind.style.opacity = 0; return; }
@@ -1795,24 +1811,26 @@ function show(view, anchor) {
   if (view === 'home') requestAnimationFrame(measureChars);
   blip(520);
 }
-/* The next page opens in a widening circle from wherever the visitor clicked, while the old page dims and steps back. */
+/* Keep the navigation in place while the page content changes. */
 function swap(view, anchor) {
   const run = () => show(view, anchor);
-  if (RM || !d.startViewTransition) { run(); if (!RM) { const v = views[names.indexOf(view)]; void v.offsetWidth; v.classList.add('enter'); } return; }
+  const still = RM || root.dataset.vwMotion === 'paused';
+  if (still || !d.startViewTransition) {
+    run();
+    if (!still) d.querySelector('.view:not([hidden])')?.classList.add('enter');
+    return;
+  }
+  swap.pending?.skipTransition?.();
   try {
-    const p = lastPt || { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    const r = Math.hypot(Math.max(p.x, window.innerWidth - p.x), Math.max(p.y, window.innerHeight - p.y));
-    /* a page change that begins while the last one is still moving starts from a clean slate, and nothing is left running once a change has finished */
-    (swap.moves || []).forEach(a => { try { a.cancel(); } catch (e) {} });
-    const tr = d.startViewTransition(run), moves = swap.moves = [];
-    tr.ready.then(() => {
-      const o = { duration: 820, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' };
-      moves.push(root.animate({ clipPath: ['circle(0px at ' + p.x + 'px ' + p.y + 'px)', 'circle(' + Math.ceil(r) + 'px at ' + p.x + 'px ' + p.y + 'px)'] }, Object.assign({ pseudoElement: '::view-transition-new(root)' }, o)));
-      moves.push(root.animate({ filter: ['brightness(1)', 'brightness(.4)'], transform: ['scale(1)', 'scale(.965)'] }, Object.assign({ pseudoElement: '::view-transition-old(root)' }, o)));
-    }).catch(() => {});
-    const clear = () => moves.forEach(a => { try { a.cancel(); } catch (e) {} });
-    tr.finished.then(clear, clear);
-  } catch (e) { run(); }
+    const transition = d.startViewTransition(run);
+    swap.pending = transition;
+    // Skipping an in-progress transition rejects its ready promise.
+    transition.ready.catch(() => {});
+    const release = () => { if (swap.pending === transition) swap.pending = null; };
+    transition.finished.then(release, release);
+  } catch {
+    run();
+  }
 }
 function go() {
   const { view, anchor } = parseHash();
@@ -1825,7 +1843,6 @@ function go() {
   swap(view, anchor);
 }
 addEventListener('hashchange', go);
-addEventListener('pointerdown', e => { lastPt = { x: e.clientX, y: e.clientY }; }, true);
 
 /* ---------- sheets ---------- */
 const scrim = $('#scrim'), sheet = $('#sheet'), more = $('#more'), shBody = $('#sh-body'), shBar = $$('#sh-bar i'), qBack = $('[data-q-back]');
@@ -2477,7 +2494,7 @@ function initGL() {
   const U = {}; ['uMix', 'uTime', 'uChaos', 'uAspect', 'uScale', 'uBreath', 'uWave', 'uPush', 'uPx', 'uOffset', 'uRot', 'uPointer', 'uAlpha', 'uSweep', 'uStretch'].forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
   return { gl, bufs, U, on: true, px: -9999, py: -9999, push: 0, mx: 0, my: 0, w: 0, h: 0 };
 }
-G = initGL();
+G = glc.hidden ? null : initGL();
 if (!G) root.classList.add('no-gl');
 else {
   glc.addEventListener('webglcontextlost', e => { e.preventDefault(); G = null; root.classList.add('no-gl'); });
@@ -3029,15 +3046,7 @@ window.VW = {
   var G = window.G2; if (!G) return;
   var $ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
   var add = function (sel, cls) { $(sel).forEach(function (el) { if (!el.classList.contains(cls)) el.classList.add(cls); }); };
-  /* the decode is the button on this site. Two kinds of button step out of line, each for a reason. */
-  G.kind = function (b) {
-    if (!b.classList.contains('btn') || b.closest('#consent')) return '';
-    if (b.closest('#masterclass')) return 'tk';                                                              /* the live masterclass runs a ticker */
-    if (b.matches('[data-flow-open], [data-glass-action]')) return '';
-    if (b.closest('.pillf')) return 'bs';
-    return 'dc';
-  };
-  G.second = function (b, t) { return b.hasAttribute('data-flow-open') ? (/^Your next step/i.test(t) ? 'Pick it back up' : 'Let’s begin') : t; };
+  G.kind = function (b) { return b.classList.contains('hold') ? 'dc' : ''; };
   G.apply = function () {
     /* links stay as words. The ones in the page are underlined by hand; the quiet ones when you reach for them. */
     $('.link').forEach(function (el) { if (!el.closest('.toast')) G.scribble(el, !el.classList.contains('who-go')); });
@@ -3138,6 +3147,428 @@ window.VW = {
   if ('ResizeObserver' in window) new ResizeObserver(function () { dress(); }).observe(document.documentElement); else addEventListener('resize', ask);
   addEventListener('load', ask);
 })();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('vw-home-signal');
+  const hero = document.getElementById('hero');
+  const toggle = hero?.querySelector('[data-signal-toggle]');
+  if (!canvas || !hero || !toggle) return;
+
+  const label = toggle.querySelector('[data-motion-label]');
+  const ctx = canvas.getContext('2d');
+  if (!ctx || !label) return;
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  const tiles = document.querySelectorAll('#academy-tour [data-signal-tile]');
+  const target = { x: 0, y: 0 };
+  const pointer = { x: 0, y: 0 };
+  const paths = Array.from({ length: 15 }, () => new Path2D());
+  const waveform = [
+    [-65, 0], [-47, 0], [-39, -4], [-34, -5], [-28, 0], [-15, 0], [-10, 5],
+    [-4, -23], [1, 16], [5, -3], [9, 2], [18, 0], [26, -5], [35, -8], [44, -2], [50, 0], [64, 0]
+  ];
+  const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+
+  let running = !reduced.matches;
+  let inView = true;
+  let requestedFrame = 0;
+  let previous = 0;
+  let lastPaint = 0;
+  let phase = 1.3;
+  let width = 0;
+  let height = 0;
+  let ratio = 1;
+
+  function updateMotion() {
+    root.dataset.vwMotion = running ? 'running' : 'paused';
+    toggle.setAttribute('aria-pressed', String(running));
+    label.textContent = running ? 'Pause motion' : 'Play motion';
+    document.dispatchEvent(new CustomEvent('vw:motion', { detail: running }));
+    if (!running) {
+      cancelAnimationFrame(requestedFrame);
+      requestedFrame = 0;
+    }
+    previous = 0;
+    requestFrame();
+  }
+
+  function requestFrame() {
+    if (running && inView && width && height && !document.hidden && !requestedFrame) {
+      requestedFrame = requestAnimationFrame(frame);
+    }
+  }
+
+  function frame(timestamp) {
+    requestedFrame = 0;
+    if (!running || !inView || document.hidden) return;
+    if (previous) phase += Math.min(timestamp - previous, 48) * .001;
+    previous = timestamp;
+    if (timestamp - lastPaint >= 24) {
+      pointer.x += (target.x - pointer.x) * .075;
+      pointer.y += (target.y - pointer.y) * .075;
+      paint();
+      lastPaint = timestamp;
+    }
+    requestFrame();
+  }
+
+  function sizeCanvas() {
+    const nextWidth = canvas.clientWidth;
+    const nextHeight = canvas.clientHeight;
+    const nextRatio = Math.min(window.devicePixelRatio || 1, nextWidth < 650 ? 1.5 : 1.75);
+    if (width === nextWidth && height === nextHeight && ratio === nextRatio) return;
+    width = nextWidth;
+    height = nextHeight;
+    ratio = nextRatio;
+    if (!width || !height) return;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    paint();
+    requestFrame();
+  }
+
+  function drawRibbon(scene, layer) {
+    const { xStart, xEnd, mobile, horizon, range, breathe } = scene;
+    const layers = layer ? 13 : 23;
+    const spacing = mobile ? 7 : 8.6;
+    for (let i = 0; i < paths.length; i++) paths[i] = new Path2D();
+    for (let x = xStart; x <= xEnd; x += spacing) {
+      const along = (x - xStart) / range;
+      const envelope = Math.pow(Math.sin(Math.PI * along), .76);
+      const stripMiddle = horizon + pointer.y * 8 + range * (layer ? .087 : 0);
+      const orbital = Math.sin(along * (layer ? 8 : 6.6) - phase * .78 + layer * 2.6) * (mobile ? 15 : 34) * envelope;
+      const lateral = Math.sin(along * 20 + phase * 1.04) * (mobile ? 2.6 : 5) * envelope;
+      const signalReach = .4 + .6 * along;
+      for (let row = 0; row < layers; row++) {
+        const depth = row / (layers - 1) - .5;
+        const pitch = (mobile ? 80 : 169) * (.53 + .78 * envelope) * (layer ? .62 : 1);
+        const curvature = Math.cos(along * 5.2 + depth * 3 - phase * .96) * depth * (mobile ? 27 : 54) * envelope;
+        const shiftX = depth * (mobile ? 27 : 56) * envelope * Math.sin(along * 4 - phase * .53) + pointer.x * (mobile ? 3 : 10);
+        const drawX = x + shiftX;
+        const drawY = stripMiddle + orbital + lateral + pitch * depth + curvature;
+        const falloff = envelope * (1 - Math.abs(depth) * .72);
+        const sweep = Math.exp(-Math.pow((along - breathe) / .11, 2)) * .38;
+        const variation = .7 + .25 * Math.sin(along * 20 - depth * 10 + phase * .9);
+        const light = falloff * signalReach * variation * (layer ? .43 : .74) + sweep * falloff;
+        const band = Math.min(paths.length - 1, Math.round(light * (paths.length - 1)));
+        if (!band) continue;
+        const radius = (mobile ? .56 : .63) + falloff * (layer ? .64 : 1.03) + sweep * .48;
+        const path = paths[band];
+        path.moveTo(drawX + radius, drawY);
+        path.arc(drawX, drawY, radius, 0, Math.PI * 2);
+      }
+    }
+    for (let i = 1; i < paths.length; i++) {
+      const strength = i / (paths.length - 1);
+      ctx.fillStyle = `rgba(${layer ? '100, 155, 237' : '169, 207, 255'}, ${strength * .72})`;
+      ctx.fill(paths[i]);
+    }
+  }
+
+  function drawTrace(scene) {
+    const { xStart, xEnd, mobile, horizon, range, breathe } = scene;
+    const left = xStart + range * .045;
+    const right = xEnd - range * .028;
+    const center = xStart + range * .64 + Math.sin(phase * .3) * (mobile ? 7 : 16);
+    const level = horizon - (mobile ? 12 : 21) + pointer.y * 5;
+    const headX = left + (right - left) * breathe;
+    const xScale = mobile ? .63 : 1.1;
+    const yScale = mobile ? .8 : 1.5;
+
+    const path = new Path2D();
+    path.moveTo(left, level);
+    for (const [x, y] of waveform) path.lineTo(center + x * xScale, level + y * yScale);
+    path.lineTo(right, level);
+
+    const guide = ctx.createLinearGradient(left, 0, right, 0);
+    guide.addColorStop(0, '#a8caff00');
+    guide.addColorStop(.25, '#a8caff26');
+    guide.addColorStop(.68, '#cae4ff59');
+    guide.addColorStop(1, '#a8caff05');
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = guide;
+    ctx.lineWidth = mobile ? .95 : 1.3;
+    ctx.stroke(path);
+
+    const arc = (right - left) * (mobile ? .20 : .14);
+    const tint = ctx.createLinearGradient(headX - arc * 1.8, 0, headX + arc, 0);
+    tint.addColorStop(0, '#8eafff00');
+    tint.addColorStop(.4, '#9fcbff60');
+    tint.addColorStop(.64, '#e7f4fff0');
+    tint.addColorStop(.69, '#b8d7ffbf');
+    tint.addColorStop(1, '#739ce300');
+    ctx.strokeStyle = tint;
+    ctx.shadowBlur = mobile ? 4 : 13;
+    ctx.shadowColor = '#9dc6ff';
+    ctx.lineWidth = mobile ? 1.1 : 1.65;
+    ctx.stroke(path);
+    ctx.shadowBlur = 0;
+  }
+
+  function paint() {
+    if (!width || !height) return;
+    ctx.clearRect(0, 0, width, height);
+    const mobile = width < 665;
+    const xStart = width * (mobile ? .04 : .37);
+    const xEnd = width * 1.02;
+    const scene = {
+      xStart,
+      xEnd,
+      mobile,
+      range: xEnd - xStart,
+      horizon: height * (mobile ? .69 : .54),
+      breathe: (phase * .19 + .31) % 1
+    };
+    drawRibbon(scene, 1);
+    drawRibbon(scene, 0);
+    drawTrace(scene);
+  }
+
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    running = !running;
+    updateMotion();
+  });
+  reduced.addEventListener('change', event => {
+    running = !event.matches;
+    updateMotion();
+  });
+  document.addEventListener('visibilitychange', () => {
+    previous = 0;
+    requestFrame();
+  });
+
+  hero.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !running) return;
+    const rect = hero.getBoundingClientRect();
+    target.x = clamp((event.clientX - rect.left) / rect.width * 2 - 1, -1, 1);
+    target.y = clamp((event.clientY - rect.top) / rect.height * 2 - 1, -1, 1);
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => { target.x = 0; target.y = 0; });
+
+  if ('IntersectionObserver' in window) {
+    const watchScene = new IntersectionObserver(entries => {
+      inView = entries[0].isIntersecting;
+      previous = 0;
+      requestFrame();
+    });
+    watchScene.observe(hero);
+    const watchTiles = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.toggleAttribute('data-signal-active', entry.isIntersecting);
+    }, { threshold: .12 });
+    for (const tile of tiles) watchTiles.observe(tile);
+  } else {
+    for (const tile of tiles) tile.setAttribute('data-signal-active', '');
+  }
+
+  if ('ResizeObserver' in window) new ResizeObserver(sizeCanvas).observe(canvas);
+  else window.addEventListener('resize', sizeCanvas);
+
+  sizeCanvas();
+  updateMotion();
+})();
+
+/* Each interior route has a distinct, illustrative signal. No live readings enter this canvas. */
+(() => {
+  const reduction = matchMedia('(prefers-reduced-motion: reduce)');
+  const active = new Set();
+  const graphics = new Map();
+  const tau = Math.PI * 2;
+  let frame = 0;
+  let last = 0;
+  let elapsed = 0;
+  let motion = document.documentElement.dataset.vwMotion !== 'paused' && !reduction.matches;
+
+  function rgb(value) {
+    const hex = /^#([a-f\d]{6})$/i.exec(value.trim());
+    if (!hex) return '162,200,249';
+    return hex[1].match(/../g).map(channel => Number.parseInt(channel, 16)).join(',');
+  }
+
+  function color(field, alpha) {
+    return `rgba(${field.color},${alpha})`;
+  }
+
+  function mark(field, x, y, radius, alpha) {
+    const context = field.context;
+    context.beginPath();
+    context.arc(x, y, radius, 0, tau);
+    context.fillStyle = color(field, alpha);
+    context.fill();
+  }
+
+  function background(field, motionTime, weight) {
+    const { width, height } = field;
+    const pitch = Math.max(9, Math.min(width, height) / 23);
+    const radius = Math.min(width, height) / 235 + .35;
+    for (let row = -7; row <= 8; row++) {
+      for (let x = width * .07; x < width * .95; x += pitch) {
+        const across = x / width;
+        const edge = Math.sin(across * Math.PI);
+        const swell = Math.exp(-(((across - .59) / .32) ** 2));
+        const wave = Math.sin(across * 12 - motionTime * .83 + row * .27);
+        const y = height * .53 + row * pitch * .57 + wave * (.1 + swell) * height * .046;
+        if (y > height * .09 && y < height * .91) {
+          mark(field, x, y, radius * (.58 + swell * .41), edge * (.055 + .15 * swell) * weight);
+        }
+      }
+    }
+  }
+
+  function line(field, yAt, head, start = .065, end = .94, intensity = 1) {
+    const { context, width, height } = field;
+    const length = Math.max(28, Math.ceil(width / 2));
+    const gradient = context.createLinearGradient(start * width, 0, end * width, 0);
+    gradient.addColorStop(0, color(field, .025));
+    gradient.addColorStop(.17, color(field, .28 * intensity));
+    gradient.addColorStop(Math.max(.18, Math.min(.83, head - .14)), color(field, .42 * intensity));
+    gradient.addColorStop(Math.max(.22, Math.min(.88, head)), color(field, .92 * intensity));
+    gradient.addColorStop(.94, color(field, .30 * intensity));
+    gradient.addColorStop(1, color(field, .025));
+    context.beginPath();
+    for (let index = 0; index <= length; index++) {
+      const x = start + (end - start) * index / length;
+      const y = yAt(x);
+      if (index === 0) context.moveTo(x * width, y * height);
+      else context.lineTo(x * width, y * height);
+    }
+    context.lineWidth = Math.max(1, width / 408);
+    context.strokeStyle = gradient;
+    context.stroke();
+    const x = start + (end - start) * head;
+    const y = yAt(x);
+    mark(field, x * width, y * height, Math.max(4, width / 85), .11 * intensity);
+    mark(field, x * width, y * height, Math.max(1.35, width / 210), .94 * intensity);
+  }
+
+  function beat(x, center) {
+    const delta = x - center;
+    const bell = (offset, width) => Math.exp(-(((delta - offset) / width) ** 2));
+    return -.035 * bell(-.075, .029) + .073 * bell(-.024, .012) - .24 * bell(0, .011)
+      + .14 * bell(.025, .012) - .058 * bell(.082, .031);
+  }
+
+  function paint(field, time) {
+    const { canvas, context, kind } = field;
+    const { width, height } = canvas.getBoundingClientRect();
+    if (width < 2 || height < 2) return;
+    const scale = Math.min(devicePixelRatio || 1, 1.65);
+    const fullWidth = Math.round(width * scale);
+    const fullHeight = Math.round(height * scale);
+    if (canvas.width !== fullWidth || canvas.height !== fullHeight) {
+      canvas.width = fullWidth;
+      canvas.height = fullHeight;
+    }
+    field.width = width;
+    field.height = height;
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    context.clearRect(0, 0, width, height);
+    const position = time ? .16 + ((time * .21) % 1) * .67 : .54;
+    background(field, time, kind === 'library' ? .63 : 1);
+
+    if (kind === 'teams' || kind === 'contact') {
+      const lanes = kind === 'teams' ? 5 : 3;
+      for (let lane = 0; lane < lanes; lane++) {
+        const anchor = .48 + (lane - (lanes - 1) * .5) * .088;
+        const curve = x => anchor + .082 * Math.sin(x * 8 - time * 1.15 + lane * .32) * Math.sin(x * Math.PI);
+        line(field, curve, Math.max(.15, position - lane * .038), .1 + lane * .036, .92, .65 - lane * .07);
+      }
+    } else if (kind === 'sponsors') {
+      for (let ray = 0; ray < 5; ray++) {
+        const current = (ray - 2) * .089;
+        line(field, x => .5 + current * ((1 - x) ** 1.22) * 1.7 + Math.sin((x + ray *.03) * 6) * .025,
+          Math.max(.16, position - ray * .053), .11 + ray * .022, .9, .62);
+      }
+    } else if (kind === 'library') {
+      line(field, x => .66 + Math.sin(x * 9 - time * .82) * .068, position, .07, .94, .56);
+    } else {
+      const center = kind === 'academy' ? .55 : .60 + .026 * Math.sin(kind.length);
+      const curve = x => .56 + beat(x, center) * (kind === 'academy' ? 1 : .67);
+      line(field, curve, position, .067, .944);
+    }
+  }
+
+  function animate(now) {
+    frame = 0;
+    if (!motion || !active.size || document.hidden) return;
+    if (!last) last = now;
+    if (now - last >= 30) {
+      elapsed += Math.min(now - last, 84) / 1000;
+      last = now;
+      for (const field of active) paint(field, elapsed);
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  function requestAnimation() {
+    if (!motion || !active.size || frame || document.hidden) return;
+    last = 0;
+    frame = requestAnimationFrame(animate);
+  }
+
+  const viewport = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const field = graphics.get(entry.target);
+      if (!field) continue;
+      if (entry.isIntersecting) {
+        active.add(field);
+        paint(field, motion ? elapsed : 0);
+      } else active.delete(field);
+    }
+    requestAnimation();
+  }, { rootMargin: '75px 0px' });
+  const resize = new ResizeObserver(entries => {
+    for (const entry of entries) {
+      const field = graphics.get(entry.target);
+      if (field) paint(field, motion ? elapsed : 0);
+    }
+  });
+
+  function attach() {
+    for (const [canvas, field] of graphics) {
+      if (canvas.isConnected) continue;
+      viewport.unobserve(canvas);
+      resize.unobserve(canvas);
+      active.delete(field);
+      graphics.delete(canvas);
+    }
+    for (const canvas of document.querySelectorAll('canvas[data-inner-signal]')) {
+      if (graphics.has(canvas)) continue;
+      const context = canvas.getContext('2d');
+      if (!context) continue;
+      graphics.set(canvas, {
+        canvas, context, kind: canvas.dataset.innerSignal,
+        color: rgb(getComputedStyle(canvas).getPropertyValue('--inner-signal'))
+      });
+      viewport.observe(canvas);
+      resize.observe(canvas);
+    }
+  }
+
+  function setMotion(running) {
+    motion = running && !reduction.matches;
+    if (motion) requestAnimation();
+    else {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      for (const field of active) paint(field, 0);
+    }
+  }
+
+  attach();
+  const audiences = document.getElementById('group-body');
+  if (audiences) new MutationObserver(attach).observe(audiences, { childList: true });
+  document.addEventListener('vw:motion', event => setMotion(Boolean(event.detail)));
+  reduction.addEventListener('change', () => setMotion(document.documentElement.dataset.vwMotion !== 'paused'));
+  document.addEventListener('visibilitychange', requestAnimation);
+})();
+
 </script>
 </body>
 </html>
