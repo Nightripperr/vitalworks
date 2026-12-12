@@ -904,18 +904,7 @@ html:root .hss-live path{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;anim
 .sec,.foot{position:relative}
 .sec.deep::before{content:"";position:absolute;z-index:-1;left:50%;top:calc(-1*var(--up,0px));bottom:var(--down,0px);width:var(--wide,100vw);translate:-50% 0;background:rgba(3,9,22,.4);pointer-events:none}
 .seam{--bh:40px;position:absolute;left:50%;top:calc(-.65*var(--bh) - var(--up,0px));z-index:1;display:flex;width:min(100% - 2*var(--gut),1240px);height:var(--bh);translate:-50% 0;pointer-events:none}
-.seam b{flex:var(--at,.2) 1 0;height:1px;margin-top:calc(.65*var(--bh) - .5px);background:linear-gradient(90deg,rgba(143,194,255,0),var(--line-2) 14%);transform-origin:0 50%}
-.seam svg+b{flex-grow:calc(1 - var(--at,.2));background:linear-gradient(90deg,var(--line-2) 86%,rgba(143,194,255,0))}
-.seam svg{flex:none;width:calc(1.6*var(--bh));height:var(--bh);overflow:visible;fill:none;stroke:var(--mint);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(143,194,255,.45))}
-.seam path{stroke-dasharray:1;stroke-dashoffset:0}
 @media(max-width:700px){.seam{--bh:32px}}
-@media(prefers-reduced-motion:no-preference){
-  .js .seam b{transform:scaleX(0);transition:transform .7s var(--ease)}
-  .js .seam path{stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease) .45s}
-  .js .seam svg+b{transition-delay:1.05s}
-  .js .seam.on b{transform:none}
-  .js .seam.on path{stroke-dashoffset:0}
-}
 
 /* draft notes on this site: the dashed cards, and any row that holds nothing else */
 html:not(.notes) .card-dash.slotc{display:none}
@@ -932,7 +921,7 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 .path p{margin-top:8px;color:var(--muted)}
 </style>
 <meta name="studio-revision" content="studio-vw-v1">
-<link rel="stylesheet" href="vw-studio-polish.css">
+<link rel="stylesheet" href="vw-studio-polish.css?v=studio-vw-v2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -975,8 +964,8 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
       <h1 data-words data-chars aria-label="Build the capacity to meet extraordinary demands.">Build the <em>capacity</em> to meet extraordinary demands.</h1>
       <p class="hero-sub">An eight-week program that trains your nervous system to carry more. Created by a former surgeon for people whose work doesn’t pause.</p>
       <div class="hero-cta">
-        <a class="btn" href="#academy" data-mag>See the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <button class="btn btn-ghost" type="button" data-flow-open>Find your starting point</button>
+        <a class="btn" href="#academy" data-glass-action>See the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="btn" type="button" data-flow-open>Find your starting point <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
       <ul class="hero-facts">
         <li class="chip"><i class="pulse" id="field-dot"></i><span id="field-state">Steady</span></li>
@@ -1644,7 +1633,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   del(k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
-const studioPreview = window.self !== window.top && new URLSearchParams(location.search).get('v') === 'studio-vw-v1';
+const studioPreview = window.self !== window.top && new URLSearchParams(location.search).get('v')?.startsWith('studio-vw-v');
 let consent = store.get('vw_consent'), consentAsked = false, booted = false, demo = false;
 const track = (event, data) => { if (demo || consent !== 'yes') return; (window.dataLayer = window.dataLayer || []).push(Object.assign({ event }, data || {})); };
 const IMG = window.VW_IMG || {};
@@ -3044,7 +3033,7 @@ window.VW = {
   G.kind = function (b) {
     if (!b.classList.contains('btn') || b.closest('#consent')) return '';
     if (b.closest('#masterclass')) return 'tk';                                                              /* the live masterclass runs a ticker */
-    if (b.hasAttribute('data-flow-open')) return '';
+    if (b.matches('[data-flow-open], [data-glass-action]')) return '';
     if (b.closest('.pillf')) return 'bs';
     return 'dc';
   };
@@ -3078,7 +3067,7 @@ window.VW = {
 })();
 /* sections: a seam of the rhythm line wherever one section meets the next, its beat a little further along every time, and every second section a tone deeper */
 (function () {
-  var BEAT = '<b></b><svg viewBox="0 0 64 40" aria-hidden="true"><path pathLength="1" d="M0 26H8q4-5 8 0H21l2 3 4-22 4 26 3-7H42q6-8 12 0H64"/></svg><b></b>';
+  var BEAT = '<svg aria-hidden="true" preserveAspectRatio="none"><path class="seam-track" pathLength="100"/><path class="seam-trail" pathLength="100"/><path class="seam-head" pathLength="100"/></svg>';
   var AT = [.16, .33, .5, .67, .84];
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (l) {
     l.forEach(function (e) {
@@ -3087,10 +3076,24 @@ window.VW = {
     });
   }, { rootMargin: '0px 0px -6% 0px' }) : null;
   function seam(el, k) {
-    if (el.querySelector(':scope > .seam')) return;
-    var s = document.createElement('i'); s.className = 'seam'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--at', AT[k % AT.length]); s.innerHTML = BEAT;
-    el.insertBefore(s, el.firstChild);
-    if (io) io.observe(s); else s.classList.add('on', 'in-frame');
+    var seam = el.querySelector(':scope > .seam');
+    if (!seam) {
+      seam = document.createElement('i');
+      seam.className = 'seam';
+      seam.setAttribute('aria-hidden', 'true');
+      seam.innerHTML = BEAT;
+      seam.firstElementChild.setAttribute('viewBox', '0 0 640 40');
+      el.insertBefore(seam, el.firstChild);
+      if (io) io.observe(seam); else seam.classList.add('on', 'in-frame');
+    }
+    var width = seam.clientWidth;
+    if (width < 80 || width === seam.traceWidth) return;
+    seam.traceWidth = width;
+    var start = Math.round(Math.min(width - 68, Math.max(12, width * AT[k % AT.length] - 25)));
+    var trace = 'M0 26H' + start + 'q5-7 10 0h6l4 4 5-24 5 29 5-9h7q7-12 16 0H' + width;
+    var svg = seam.firstElementChild;
+    svg.setAttribute('viewBox', '0 0 ' + width + ' 40');
+    Array.from(svg.children).forEach(function (path) { path.setAttribute('d', trace); });
   }
   /* the empty room above (end 0) or below (end 1) what a section shows, measured from its laid-out position so a waiting fade-in does not skew it */
   function room(sec, end) {

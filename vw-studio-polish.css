@@ -154,19 +154,31 @@ h1, h2, h3 { font-weight: 440; letter-spacing: -.022em; }
   .idea > div + div { border-inline-start: 1px solid var(--line-2); padding-inline-start: clamp(20px, 3vw, 42px); }
 }
 
-@property --trace-drift { syntax: "<number>"; inherits: true; initial-value: 0; }
-.seam b { flex-grow: calc(var(--at, .2) + var(--trace-drift)); }
-.seam svg + b { flex-grow: calc(1 - var(--at, .2) - var(--trace-drift)); }
+/* The monitor's sweep follows the same path as the baseline and heartbeat. */
+.seam svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.seam path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.seam-track { stroke: #87afd9; stroke-width: 1.15px; opacity: .40; }
+.seam-trail { stroke: #a8d8ff; stroke-width: 1.6px; stroke-dasharray: 21 142; stroke-dashoffset: 23; }
+.seam-head { stroke: #f0f8ff; stroke-width: 2px; stroke-dasharray: 4 142; stroke-dashoffset: 6;
+  filter: drop-shadow(0 0 3px #a2ccff) drop-shadow(0 0 6px #6ca5eb); }
+.seam-trail, .seam-head { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .seam.on { animation: trace-drift 9.4s ease-in-out infinite both paused; }
-  .seam.on.in-frame { animation-play-state: running; }
-  .seam.on svg { transform-origin: 50% 65%; animation: trace-height 2.8s ease-in-out infinite paused; }
-  .seam.on.in-frame svg { animation-play-state: running; }
-  .hss-base.live svg { animation: stability-trace 4.8s ease-in-out infinite; }
+  .seam.on .seam-trail { animation: monitor-trail 3.5s linear infinite paused; }
+  .seam.on .seam-head { animation: monitor-head 3.5s linear infinite paused; }
+  .seam.on.in-frame :is(.seam-trail, .seam-head) { animation-play-state: running; }
 }
-@keyframes trace-drift { 0%, 100% { --trace-drift: -.055; } 50% { --trace-drift: .065; } }
-@keyframes trace-height { 0%, 62%, 100% { transform: scaleY(.8); } 35% { transform: scaleY(1.16); } }
-@keyframes stability-trace { 0%, 100% { transform: translateX(-3px) scaleY(.84); } 50% { transform: translateX(3px) scaleY(1.04); } }
+@keyframes monitor-trail {
+  0% { stroke-dashoffset: 23; opacity: 0; }
+  5% { opacity: .7; }
+  70% { opacity: .7; }
+  82%, 100% { stroke-dashoffset: -102; opacity: 0; }
+}
+@keyframes monitor-head {
+  0% { stroke-dashoffset: 6; opacity: 0; }
+  5% { opacity: 1; }
+  72% { opacity: 1; }
+  82%, 100% { stroke-dashoffset: -119; opacity: 0; }
+}
 
 #results .stat {
   min-height: 0;
@@ -256,26 +268,104 @@ h1, h2, h3 { font-weight: 440; letter-spacing: -.022em; }
   .home-profiles .founder { grid-template-columns: minmax(90px, 33%) minmax(0, 1fr); }
 }
 
-/* Use the existing glass engine's quiet variant for the starting-point controls. */
-html:root .btn.lg[data-flow-open] {
-  --q-ink: #f4f8ff;
-  --q-line: rgba(234, 242, 254, .34);
-  --q-bd: blur(12px) saturate(1.05);
+/* Shared glass for the two hero actions, navigation, and quiz entry. */
+.hero-cta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 455px);
+  gap: 10px;
+}
+html:root .btn.lg:is([data-flow-open], [data-glass-action]) {
+  --action-ink: #f4f8ff;
+  --action-rim: rgba(232, 243, 255, .38);
+  --action-edge: rgba(231, 243, 255, .80);
+  --action-fill: rgba(221, 233, 252, .105);
+  --q-ink: var(--action-ink);
+  --q-bd: blur(14px) saturate(1.08);
   min-height: 44px;
   gap: 9px;
-  font-weight: 630;
+  border-radius: 999px;
+  font: 620 .9rem/1.15 var(--f-body);
 }
-html:root .btn.lg[data-flow-open]::before {
-  background: radial-gradient(95px 55px at var(--lx, 26%) var(--ly, 0%), rgba(255, 255, 255, .23), transparent 68%),
-    linear-gradient(155deg, rgba(244, 249, 255, .1), rgba(224, 235, 250, .025));
-  box-shadow: inset 0 1px 1px #ffffff61, inset 0 0 0 1px var(--q-line),
-    inset 0 -6px 11px -8px #d3e0f2bc, 0 9px 22px -12px #01071399;
+html:root .hero-cta > .btn.lg { min-height: 50px; width: 100%; }
+html:root .btn.lg:is([data-flow-open], [data-glass-action])::before {
+  background:
+    radial-gradient(105px 75px at var(--lx, 18%) var(--ly, -20%), rgba(255, 255, 255, .4), transparent 66%),
+    linear-gradient(155deg, var(--action-fill), rgba(228, 239, 255, .023) 70%);
+  box-shadow: inset 0 1px 1px var(--action-edge), inset 0 0 0 1px var(--action-rim),
+    inset 0 -8px 13px -9px #bfd6f3bd, 0 10px 22px -13px #010715de;
+  transition: box-shadow .4s var(--ease), background-color .4s;
 }
-html:root .btn.lg[data-flow-open]:is(:hover, :focus-visible)::before {
-  box-shadow: inset 0 1px 1px #ffffffab, inset 0 0 0 1px #eaf2febf,
-    inset 0 -6px 11px -8px #d8e5f9, 0 10px 22px -12px #e6edfc65;
+html:root .btn.lg:is([data-flow-open], [data-glass-action])::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(112deg, transparent 30%, rgba(255, 255, 255, .19) 49%, transparent 70%) -125% 0 / 55% 100% no-repeat;
+  opacity: 0;
 }
-.on-paper .btn.lg[data-flow-open] { --q-ink: #142641; --q-line: #455c7a61; }
+html:root .btn.lg:is([data-flow-open], [data-glass-action]):is(:hover, :focus-visible)::before {
+  background-color: rgba(212, 229, 252, .08);
+  box-shadow: inset 0 1px 1px #fff, inset 0 0 0 1px var(--action-edge),
+    inset 0 -8px 15px -10px #e4efff, 0 12px 25px -14px #b2d2ffb7;
+}
+html:root .on-paper .btn.lg[data-flow-open] {
+  --action-ink: #142641;
+  --action-rim: #455c7a61;
+  --action-fill: #f5f9fff0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:root .btn.lg:is([data-flow-open], [data-glass-action]):is(:hover, :focus-visible)::after {
+    animation: action-glint 1s var(--ease) both;
+  }
+}
+@keyframes action-glint {
+  from { opacity: 0; background-position: -125% 0; }
+  30% { opacity: 1; }
+  to { opacity: 0; background-position: 225% 0; }
+}
+
+.hero > .chip { min-height: 38.4px; padding-inline: 15.6px; font-size: .975rem; }
+.hero-facts .chip {
+  min-height: 40px;
+  padding-inline: 16.25px;
+  border-color: rgba(212, 233, 255, .22);
+  font-size: 1.015625rem;
+  background: linear-gradient(155deg, rgba(161, 195, 238, .15), rgba(9, 20, 43, .54));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .11);
+}
+.stepno b { width: 36px; height: 36px; font-size: .975rem; font-weight: 600; }
+
+/* Keep the selected way attached to the existing sliding tab indicator. */
+html:root .seg[data-seg="ways"] {
+  --g-tint: rgba(203, 222, 251, .045);
+  --g-line: rgba(215, 229, 251, .21);
+  border: 1px solid var(--g-line);
+  padding: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 9px 26px -17px #050a169c;
+}
+.seg[data-seg="ways"] button {
+  min-height: 44px;
+  padding-inline: clamp(.65rem, 2.8vw, 1.65rem);
+  color: #bed0e8;
+  font-size: .94rem;
+  font-weight: 570;
+  letter-spacing: -.014em;
+}
+.seg[data-seg="ways"] button:hover, .seg[data-seg="ways"] button[aria-selected="true"] { color: #f2f8ff; }
+.seg[data-seg="ways"] .seg-thumb {
+  background: radial-gradient(ellipse at 22% -35%, #dcecff71, transparent 70%),
+    linear-gradient(158deg, #aac5e742, #6e96ce17 67%, #b5d4fa2b);
+  box-shadow: inset 0 1px 1px #f7faff95, inset 0 0 0 1px #c2dbfa62, 0 8px 17px -10px #98bff2b3;
+}
+@media (max-width: 479px) {
+  .hero-cta { grid-template-columns: minmax(0, 1fr); width: min(100%, 280px); }
+  .hero-facts .chip { padding-inline: 13px; }
+  .seg[data-seg="ways"] button { font-size: .88rem; padding-inline: .4rem; }
+}
+
 html:root .nav, html:root .tabbar { --g-tint: rgba(15, 24, 39, .60); --g-line: rgba(232, 242, 255, .22); }
 html:root .nav.lg-dense, html:root .tabbar.lg-dense { --g-tint: rgba(11, 19, 34, .90); }
 html:root .tab-go b {
@@ -285,6 +375,6 @@ html:root .tab-go b {
     inset 0 -6px 10px -8px #dfecff, 0 0 0 5px #0a1730, 0 9px 23px -8px #b6d3f477;
 }
 @media (forced-colors: active) {
-  html:root .btn.lg[data-flow-open] { outline: 1px solid ButtonText; }
-  html:root .btn.lg[data-flow-open]:focus-visible { outline: 2px solid Highlight; }
+  html:root .btn.lg:is([data-flow-open], [data-glass-action]) { outline: 1px solid ButtonText; }
+  html:root .btn.lg:is([data-flow-open], [data-glass-action]):focus-visible { outline: 2px solid Highlight; }
 }
