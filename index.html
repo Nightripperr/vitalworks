@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-vw-studio>
+<html lang="en" data-vw-studio data-vw-interactive>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -923,6 +923,7 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 <meta name="studio-revision" content="studio-vw-v1">
 <link rel="stylesheet" href="vw-studio-polish.css?v=studio-vw-v2">
 <link rel="stylesheet" href="vw-studio-signature.css?v=studio-vw-v3">
+<link rel="stylesheet" href="vw-studio-interactive.css?v=studio-vw-v4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -948,7 +949,7 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
   <a class="tab" href="#academy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5.2 7.500 4.900 4 5v13c3.500-.1 6 .2 8 1.500 2-1.300 4.500-1.600 8-1.500V5c-3.500-.1-6 .2-8 1.500zm0 0v13"/></svg>Academy</a>
   <button class="tab tab-go" type="button" data-flow-open aria-label="Start: find your starting point"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.500"/></svg></b>Start</button>
   <a class="tab" href="#teams"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.500 19c.6-3 2.700-4.500 5.500-4.500s4.900 1.500 5.500 4.500"/><circle cx="17" cy="8" r="2.400"/><path d="M17 13.800c2.200.3 3.400 1.700 3.800 4.400"/></svg>Teams</a>
-  <button class="tab" type="button" data-more-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>More</button>
+  <button class="tab" type="button" data-more-open aria-controls="more" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>More</button>
 </nav>
 
 <div id="main">
@@ -959,16 +960,25 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
   <div class="stage signal-stage" id="stage">
     <div class="gl-wrap" hidden><canvas id="gl" aria-hidden="true" hidden></canvas></div>
 
-    <section class="hero signal-hero" id="hero" aria-labelledby="signal-heading">
+    <section class="hero signal-hero signal-masthead" id="hero" aria-labelledby="signal-heading">
       <canvas id="field" aria-hidden="true" hidden></canvas>
-      <canvas id="vw-home-signal" class="hero-signal" aria-hidden="true"></canvas>
-      <div class="signal-hero-copy">
-        <p class="signal-program">Stress Mastery Academy™</p>
-        <h1 id="signal-heading">Train for the moments<br class="signal-title-break"> that ask the <em>most of you.</em></h1>
-        <p class="hero-sub">An eight-week, physician-created program for people whose work carries sustained pressure. Learn how to recognize your stress response and practice responding to it.</p>
-        <div class="hero-cta">
-          <a class="btn" href="#academy" data-glass-action>Explore the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <button class="btn" type="button" data-flow-open data-brand-action="secondary">Find your starting point <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="masthead-monitor">
+        <div class="masthead-monitor-label" aria-hidden="true"><i></i><span>Interactive signal<small>Move or scroll</small></span></div>
+        <canvas id="vw-home-signal" class="masthead-trace" aria-hidden="true"></canvas>
+        <button type="button" class="signal-motion-toggle" data-signal-toggle aria-controls="vw-home-signal vw-signal-echo academy-tour" hidden>
+          <span class="signal-motion-icon" aria-hidden="true"></span><span data-motion-label>Pause motion</span>
+        </button>
+      </div>
+      <div class="masthead-body">
+        <canvas class="masthead-field" data-signal-field aria-hidden="true"></canvas>
+        <div class="signal-hero-copy">
+          <p class="signal-program">Stress Mastery Academy™</p>
+          <h1 id="signal-heading">Train for the moments<br class="signal-title-break"> that ask the <em>most of you.</em></h1>
+          <p class="hero-sub">An eight-week, physician-created program for people whose work carries sustained pressure. Learn how to recognize your stress response and practice responding to it.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#academy" data-glass-action>Explore the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <button class="btn" type="button" data-flow-open data-brand-action="secondary">Find your starting point <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
         </div>
       </div>
       <div class="signal-hero-footer">
@@ -978,51 +988,97 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
           <li><strong>Live sessions</strong><span>Every two weeks</span></li>
           <li><strong>Built for</strong><span>Healthcare first</span></li>
         </ul>
-        <button type="button" class="signal-motion-toggle" data-signal-toggle aria-controls="vw-home-signal academy-tour" hidden>
-          <span class="signal-motion-icon" aria-hidden="true"></span><span data-motion-label>Pause motion</span>
-        </button>
       </div>
       <span hidden><i id="field-dot"></i><span id="field-state">Steady</span></span>
       <p id="field-hint" hidden>Illustrative rhythm.</p>
     </section>
+    <div class="masthead-echo" aria-hidden="true"><canvas id="vw-signal-echo"></canvas></div>
 
-    <section class="signal-tour" id="academy-tour" aria-labelledby="academy-tour-title">
+    <section class="signal-tour academy-lab" id="academy-tour" aria-labelledby="academy-tour-title">
       <header class="signal-tour-head">
         <div>
           <p class="signal-program">Inside the Academy</p>
-          <h2 id="academy-tour-title">Learn it. See it. <em>Practice it.</em></h2>
+          <h2 id="academy-tour-title">Learn it. See it. Practice it.</h2>
         </div>
         <p>Build on what you learn each week, with feedback from your own body and support from Dr. Tami Berry.</p>
       </header>
       <ol class="beats signal-beats" id="beats" aria-label="The Academy experience">
-        <li class="beat signal-beat" data-signal-tile="learn"><div class="beat-card">
-          <div class="beat-display beat-timeline" aria-hidden="true">
-            <div><i style="--i:0;--height:18px"></i><i style="--i:1;--height:24px"></i><i style="--i:2;--height:31px"></i><i style="--i:3;--height:36px"></i><i style="--i:4;--height:45px"></i><i style="--i:5;--height:50px"></i><i style="--i:6;--height:56px"></i><i style="--i:7;--height:64px"></i></div>
+        <li class="beat signal-beat academy-step academy-learn" data-signal-tile="learn">
+          <div class="beat-card">
+            <div class="academy-step-copy">
+              <span class="stepno"><b>01</b>Learn</span>
+              <h3>Eight weeks of lessons</h3>
+              <p>Learn what stress does in the body and how your own system responds, with on-demand teaching from a physician.</p>
+            </div>
+            <div class="academy-lesson" aria-label="Lesson topic preview">
+              <div class="academy-lesson-head">
+                <span>Topic preview</span>
+                <div class="academy-switch" role="group" aria-label="Lesson topics" data-tour-group="lesson" hidden>
+                  <button type="button" class="academy-choice" data-lesson="0" aria-pressed="true" aria-controls="academy-lesson-copy">Recognize</button>
+                  <button type="button" class="academy-choice" data-lesson="1" aria-pressed="false" aria-controls="academy-lesson-copy">Respond</button>
+                </div>
+              </div>
+              <div class="academy-lesson-copy" id="academy-lesson-copy" aria-live="polite">
+                <strong>Notice your early cues.</strong>
+                <span>What changes first when a routine moment becomes demanding?</span>
+              </div>
+            </div>
           </div>
-          <span class="stepno"><b>1</b>Learn</span>
-          <h3>Eight weeks of lessons</h3>
-          <p>Learn what stress does in the body and how your own system responds, with on-demand teaching from a physician.</p>
-        </div></li>
-        <li class="beat signal-beat" data-signal-tile="see"><div class="beat-card">
-          <div class="beat-display beat-reading" aria-hidden="true">
-            <div><i style="--i:0;--height:10px"></i><i style="--i:1;--height:12px"></i><i style="--i:2;--height:15px"></i><i style="--i:3;--height:9px"></i><i style="--i:4;--height:13px"></i><i style="--i:5;--height:21px"></i><i style="--i:6;--height:45px"></i><i style="--i:7;--height:64px"></i><i style="--i:8;--height:39px"></i><i style="--i:9;--height:15px"></i><i style="--i:10;--height:12px"></i><i style="--i:11;--height:28px"></i><i style="--i:12;--height:32px"></i><i style="--i:13;--height:17px"></i><i style="--i:14;--height:11px"></i><i style="--i:15;--height:13px"></i><i style="--i:16;--height:10px"></i></div>
+        </li>
+        <li class="beat signal-beat academy-step academy-see" data-signal-tile="see">
+          <div class="beat-card">
+            <div class="academy-step-copy">
+              <span class="stepno"><b>02</b>See</span>
+              <h3>Your stress response, in real time</h3>
+              <p>The included biometric device helps you see how your body responds as you practice.</p>
+            </div>
+            <div class="academy-reading" data-reading-state="before">
+              <div class="academy-reading-light" aria-hidden="true"></div>
+              <div class="academy-reading-copy">
+                <span>Example check-in</span>
+                <strong id="academy-reading-note" aria-live="polite">Notice where you’re starting.</strong>
+              </div>
+              <div class="academy-switch" role="group" aria-label="Example comparison" data-tour-group="reading" hidden>
+                <button type="button" class="academy-choice" data-reading="before" aria-pressed="true" aria-controls="academy-reading-note">Before</button>
+                <button type="button" class="academy-choice" data-reading="after" aria-pressed="false" aria-controls="academy-reading-note">After a pause</button>
+              </div>
+            </div>
           </div>
-          <span class="stepno"><b>2</b>See</span>
-          <h3>Your stress response, in real time</h3>
-          <p>The included biometric device helps you see how your body responds as you practice.</p>
-        </div></li>
-        <li class="beat signal-beat" data-signal-tile="practice"><div class="beat-card">
-          <div class="beat-display beat-practice" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-          <span class="stepno"><b>3</b>Practice</span>
-          <h3>Tools that fit inside a shift</h3>
-          <p>Try short techniques during the workday, when the pressure is real and time is limited.</p>
-        </div></li>
-        <li class="beat signal-beat" data-signal-tile="expand"><div class="beat-card">
-          <div class="beat-display beat-network" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <span class="stepno"><b>4</b>Expand</span>
-          <h3>Live sessions every two weeks</h3>
-          <p>Join Dr. Tami Berry’s Capacity Expansion Sessions to build on your practice across the program.</p>
-        </div></li>
+        </li>
+        <li class="beat signal-beat academy-step academy-practice" data-signal-tile="practice">
+          <div class="beat-card">
+            <div class="academy-step-copy">
+              <span class="stepno"><b>03</b>Practice</span>
+              <h3>Tools that fit inside a shift</h3>
+              <p>Try short techniques during the workday, when the pressure is real and time is limited.</p>
+            </div>
+            <div class="academy-practice-demo" data-practice-phase="idle" hidden>
+              <div class="academy-practice-ring" aria-hidden="true"><span>8 sec</span></div>
+              <div>
+                <div class="academy-practice-status" aria-live="polite" id="academy-practice-status">A brief practice preview</div>
+                <button type="button" class="academy-choice academy-practice-action" data-practice-action aria-controls="academy-practice-status">Try an eight-second pause</button>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="beat signal-beat academy-step academy-expand" data-signal-tile="expand">
+          <div class="beat-card">
+            <div class="academy-step-copy">
+              <span class="stepno"><b>04</b>Expand</span>
+              <h3>Live sessions every two weeks</h3>
+              <p>Join Dr. Tami Berry’s Capacity Expansion Sessions to build on your practice across the program.</p>
+            </div>
+            <div class="academy-cadence">
+              <div class="academy-cadence-line" data-tour-group="calendar" role="group" aria-label="Illustrative Academy schedule" hidden>
+                <button type="button" class="academy-choice" data-week="0" aria-pressed="true" aria-controls="academy-week-detail"><span>Weeks</span><strong>1–2</strong></button>
+                <button type="button" class="academy-choice" data-week="1" aria-pressed="false" aria-controls="academy-week-detail"><span>Weeks</span><strong>3–4</strong></button>
+                <button type="button" class="academy-choice" data-week="2" aria-pressed="false" aria-controls="academy-week-detail"><span>Weeks</span><strong>5–6</strong></button>
+                <button type="button" class="academy-choice" data-week="3" aria-pressed="false" aria-controls="academy-week-detail"><span>Weeks</span><strong>7–8</strong></button>
+              </div>
+              <div class="academy-week-detail" id="academy-week-detail" aria-live="polite"><strong>Weeks 1–2</strong><span>Self-paced lessons and a live session in this two-week block.</span></div>
+            </div>
+          </div>
+        </li>
       </ol>
     </section>
   </div>
@@ -1065,39 +1121,55 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
     </div>
   </section>
 
-  <section class="sec home-story home-idea" aria-labelledby="idea-heading">
-    <div class="page">
-      <div class="idea" data-rv>
-        <div>
-          <span class="chip">The idea</span>
-          <h2 id="idea-heading">Burnout is a signal.</h2>
+  <section class="sec home-story home-idea story-signal" aria-labelledby="idea-heading">
+    <div class="page signal-story-layout" data-story-phase="notice">
+      <div class="signal-story-copy">
+        <span class="story-kicker"><i aria-hidden="true"></i>Why this matters</span>
+        <h2 class="h2" id="idea-heading">Burnout is <em>a signal.</em></h2>
+        <p class="lead">Demanding work can leave little room to recover. Stress Mastery Academy pairs practical tools with biometric feedback so you can see how you respond as you practice.</p>
+        <a class="link" href="#academy">See what the training involves</a>
+      </div>
+      <div class="signal-story-console">
+        <div class="signal-story-field" aria-hidden="true">
+          <i class="signal-story-grid"></i><i class="signal-story-disc"></i><i class="signal-story-ring"></i><i class="signal-story-ring"></i><i class="signal-story-ring"></i>
         </div>
-        <div>
-          <p class="lead">People leave demanding work when their biology can no longer carry it. Change what the body can carry, and the work becomes possible again.</p>
-          <ul class="ticks">
-            <li>Physician-created</li>
-            <li>Practical tools</li>
-            <li>Biometric feedback</li>
-            <li>Ongoing expert access</li>
-          </ul>
+        <p class="signal-story-caption" aria-live="polite" data-story-caption>Biometric feedback helps you see how your stress response changes as you practice.</p>
+        <div class="signal-story-controls" role="group" aria-label="Explore the response" hidden>
+          <button type="button" data-story-set="pressure" data-story-copy="High-pressure work can leave little time between demands." aria-pressed="false">Pressure</button>
+          <button type="button" data-story-set="notice" data-story-copy="Biometric feedback helps you see how your stress response changes as you practice." aria-pressed="true">Notice</button>
+          <button type="button" data-story-set="practice" data-story-copy="Short practices let you work with your stress response during the day." aria-pressed="false">Practice</button>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec home-story home-outcomes" id="results" aria-labelledby="results-heading">
+  <section class="sec home-story home-outcomes story-outcomes" id="results" aria-labelledby="results-heading">
     <div class="page">
-      <div class="sec-head">
-        <span class="chip" data-rv>Outcomes, October 2021 to January 2026</span>
-        <h2 class="h2" id="results-heading" data-rv>What changes, by the numbers.</h2>
-      </div>
-      <div class="grid outcome-grid">
-        <div class="card stat c-4" data-rv><span class="sr">100%</span><div class="num" aria-hidden="true">100%</div><p>report less stress within the first two weeks</p></div>
-        <div class="card stat c-4" data-rv><span class="sr">2.8×</span><div class="num" aria-hidden="true">2.8×</div><p>decision accuracy in high-stress situations</p></div>
-        <div class="card stat c-4" data-rv><span class="sr">98%</span><div class="num" aria-hidden="true">98%</div><p>report no high-grade burnout symptoms at 90 days</p></div>
+      <header class="sec-head story-outcomes-heading">
+        <div>
+          <span class="story-kicker"><i aria-hidden="true"></i>Reported outcomes</span>
+          <h2 class="h2" id="results-heading">What changes, by the numbers.</h2>
+        </div>
+        <p class="outcome-source">Vital Works reports these aggregate figures for Academy participants from October 2021 to January 2026.</p>
+      </header>
+      <div class="grid outcome-grid story-metrics">
+        <div class="card stat c-4 story-metric story-metric-feature">
+          <span class="story-metric-label">Early response</span>
+          <div class="story-metric-value"><span class="sr">100%</span><b data-outcome-count="100" aria-hidden="true">100</b><span class="story-metric-unit" aria-hidden="true">%</span></div>
+          <p>report less stress within the first two weeks</p>
+        </div>
+        <div class="card stat c-4 story-metric">
+          <span class="story-metric-label">Under pressure</span>
+          <div class="story-metric-value"><span class="sr">2.8×</span><b data-outcome-count="2.8" aria-hidden="true">2.8</b><span class="story-metric-unit" aria-hidden="true">×</span></div>
+          <p>decision accuracy in high-stress situations</p>
+        </div>
+        <div class="card stat c-4 story-metric">
+          <span class="story-metric-label">Follow-up</span>
+          <div class="story-metric-value"><span class="sr">98%</span><b data-outcome-count="98" aria-hidden="true">98</b><span class="story-metric-unit" aria-hidden="true">%</span></div>
+          <p>report no high-grade burnout symptoms at 90 days</p>
+        </div>
         <div class="card card-dash slotc" data-rv><span class="tag">To add</span><strong>How these were measured</strong><p>Sample size and method for each figure. Confirm with Vital Works, then set it beside the numbers.</p></div>
       </div>
-      <p class="outcome-source" data-rv>The figures above are aggregates reported by Vital Works for Academy participants.</p>
     </div>
   </section>
 
@@ -1116,35 +1188,38 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
         <li class="card who glow"><div><h3 class="h3">Mothers</h3><p>Staying steady when life doesn’t pause either.</p></div><a class="link who-go" href="#mothers">Mothers page</a></li>
         <li class="card who glow"><div><h3 class="h3">Leaders</h3><p>Clear decisions for people who carry responsibility for others.</p></div><a class="link who-go" href="#academy">See the Academy</a></li>
       </ul>
+      <div class="audience-runway" aria-hidden="true" hidden><i></i></div>
     </div>
   </section>
 
-  <section class="sec home-story home-ways" id="ways" aria-labelledby="ways-heading">
+  <section class="sec home-story home-ways story-ways" id="ways" aria-labelledby="ways-heading">
     <div class="page">
-      <div class="sec-head">
-        <h2 class="h2" id="ways-heading" data-rv>Three ways in.</h2>
-        <div class="seg" role="tablist" aria-label="Ways to take part" data-seg="ways" style="--n:3" data-rv>
+      <header class="sec-head story-ways-heading">
+        <h2 class="h2" id="ways-heading">Three ways in.</h2>
+      </header>
+      <div class="story-ways-frame">
+        <div class="seg story-way-tabs" role="tablist" aria-label="Ways to take part" data-seg="ways" style="--n:3">
           <i class="seg-thumb" aria-hidden="true"></i>
-          <button type="button" role="tab" id="way-t0" aria-controls="way-0" aria-selected="true">For you</button>
-          <button type="button" role="tab" id="way-t1" aria-controls="way-1" aria-selected="false" tabindex="-1">Your team</button>
-          <button type="button" role="tab" id="way-t2" aria-controls="way-2" aria-selected="false" tabindex="-1">Community</button>
+          <button type="button" role="tab" id="way-t0" aria-label="For you" aria-describedby="story-way-desc-0" aria-controls="way-0" aria-selected="true"><span class="story-route-symbol story-route-person" aria-hidden="true"></span><span><b>For you</b><small id="story-way-desc-0">Individual enrollment</small></span></button>
+          <button type="button" role="tab" id="way-t1" aria-label="Your team" aria-describedby="story-way-desc-1" aria-controls="way-1" aria-selected="false" tabindex="-1"><span class="story-route-symbol story-route-team" aria-hidden="true"></span><span><b>Your team</b><small id="story-way-desc-1">Department or organization</small></span></button>
+          <button type="button" role="tab" id="way-t2" aria-label="Community" aria-describedby="story-way-desc-2" aria-controls="way-2" aria-selected="false" tabindex="-1"><span class="story-route-symbol story-route-community" aria-hidden="true"></span><span><b>Community</b><small id="story-way-desc-2">Fund access</small></span></button>
         </div>
-      </div>
-      <div class="card ways glow" data-rv>
-        <div class="way" id="way-0" role="tabpanel" aria-labelledby="way-t0">
-          <div><h3>Enroll in Stress Mastery Academy.</h3><p class="lead">Eight weeks, self-paced, with a biometric device and live sessions every two weeks.</p>
-            <div class="acts"><a class="btn" href="#academy">See the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="link" href="https://drtamiberry.mykajabi.com/offers/LpyAbYv9/checkout" target="_blank" rel="noopener">Enroll now</a></div></div>
-          <ol class="tl"><li>Enroll online. Your device is included.</li><li>Work through the lessons at your own pace.</li><li>Join Dr. Berry live every two weeks.</li></ol>
-        </div>
-        <div class="way" id="way-1" role="tabpanel" aria-labelledby="way-t1" hidden>
-          <div><h3>Bring it to a department or a whole system.</h3><p class="lead">Vital Works brings the Academy to teams and organizations. It starts with a conversation about your people.</p>
-            <div class="acts"><button class="btn" type="button" data-inq-open="team">Book a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="link" href="#teams">How it works for teams</a></div></div>
-          <ol class="tl"><li>Send a two-minute request.</li><li>Pick a time to talk, right after you send it.</li><li>Get a plan sized to your people.</li></ol>
-        </div>
-        <div class="way" id="way-2" role="tabpanel" aria-labelledby="way-t2" hidden>
-          <div><h3>Sponsor access for essential workers.</h3><p class="lead">Sponsors and partners fund the Academy for healthcare workers, first responders, police, teachers, veterans and military.</p>
-            <div class="acts"><button class="btn" type="button" data-inq-open="sponsor">Start a sponsor inquiry <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="link" href="#sponsors">About sponsorship</a></div></div>
-          <ol class="tl"><li>Choose who you want to support.</li><li>Pick a time to talk through what it can fund.</li><li>Vital Works delivers the program.</li></ol>
+        <div class="card ways story-way-content">
+          <div class="way" id="way-0" role="tabpanel" aria-labelledby="way-t0" tabindex="0">
+            <div class="story-way-intro"><h3>Enroll in Stress Mastery Academy.</h3><p class="lead">Eight weeks, self-paced, with a biometric device and live sessions every two weeks.</p>
+              <div class="acts"><a class="btn" href="#academy">See the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="link" href="https://drtamiberry.mykajabi.com/offers/LpyAbYv9/checkout" target="_blank" rel="noopener">Enroll now</a></div></div>
+            <ol class="tl"><li>Enroll online. Your device is included.</li><li>Work through the lessons at your own pace.</li><li>Join Dr. Berry live every two weeks.</li></ol>
+          </div>
+          <div class="way" id="way-1" role="tabpanel" aria-labelledby="way-t1" tabindex="0" hidden>
+            <div class="story-way-intro"><h3>Bring it to a department or a whole system.</h3><p class="lead">Vital Works brings the Academy to teams and organizations. It starts with a conversation about your people.</p>
+              <div class="acts"><button class="btn" type="button" data-inq-open="team">Book a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="link" href="#teams">How it works for teams</a></div></div>
+            <ol class="tl"><li>Send a two-minute request.</li><li>Pick a time to talk, right after you send it.</li><li>Get a plan sized to your people.</li></ol>
+          </div>
+          <div class="way" id="way-2" role="tabpanel" aria-labelledby="way-t2" tabindex="0" hidden>
+            <div class="story-way-intro"><h3>Sponsor access for essential workers.</h3><p class="lead">Sponsors and partners fund the Academy for healthcare workers, first responders, police, teachers, veterans and military.</p>
+              <div class="acts"><button class="btn" type="button" data-inq-open="sponsor">Start a sponsor inquiry <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="link" href="#sponsors">About sponsorship</a></div></div>
+            <ol class="tl"><li>Choose who you want to support.</li><li>Pick a time to talk through what it can fund.</li><li>Vital Works delivers the program.</li></ol>
+          </div>
         </div>
       </div>
     </div>
@@ -1596,15 +1671,15 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 
 <aside class="sheet sheet-dark" id="more" role="dialog" aria-modal="true" aria-label="More pages" aria-hidden="true">
   <div class="sh-top">
-    <span class="chip">More</span>
+    <h2>Explore Vital Works</h2>
     <div class="sh-acts"><button type="button" data-sheet-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   </div>
   <div class="sh-body">
     <nav class="more-links" aria-label="More pages">
-      <a href="#sponsors">Sponsors and partners <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="#library">Library <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="#about">About <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="#contact">Contact <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#sponsors"><span><span class="more-title">Sponsors and partners</span><span class="more-description">Support Academy access</span></span> <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#library"><span><span class="more-title">Library</span><span class="more-description">Research, tools, and the white paper</span></span> <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#about"><span><span class="more-title">About</span><span class="more-description">Meet Dr. Berry and the team</span></span> <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#contact"><span><span class="more-title">Contact</span><span class="more-description">Get in touch with Vital Works</span></span> <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </nav>
     <div class="more-meta">
       <a href="mailto:Info@vitalworks.co">Info@vitalworks.co</a>
@@ -1781,13 +1856,18 @@ function moveInd(a) {
   ind.style.opacity = 1; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = 'translateX(' + a.offsetLeft + 'px)';
 }
 const restInd = () => moveInd($('a[aria-current]', navLinks));
-navLinks.addEventListener('mouseover', e => { const a = e.target.closest('a'); if (a) moveInd(a); });
-navLinks.addEventListener('mouseleave', restInd);
+navLinks.addEventListener('pointerover', e => { const a = e.target.closest('a'); if (a && e.pointerType !== 'touch') moveInd(a); });
+navLinks.addEventListener('pointerleave', restInd);
+navLinks.addEventListener('focusin', e => { const a = e.target.closest('a'); if (a && a.matches(':focus-visible')) moveInd(a); });
+navLinks.addEventListener('focusout', e => { if (!navLinks.contains(e.relatedTarget)) restInd(); });
+if ('ResizeObserver' in window) new ResizeObserver(restInd).observe(navLinks);
 function markNav() {
   $$('.nav-links a, .tabbar a, .foot-grid nav a, .more-links a').forEach(a => {
     if (a.getAttribute('href') === '#' + current) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   if (MORE.includes(current)) moreBtn.setAttribute('aria-current', 'true'); else moreBtn.removeAttribute('aria-current');
+  const homeLink = nav.querySelector('.brand');
+  if (current === 'home') homeLink.setAttribute('aria-current', 'page'); else homeLink.removeAttribute('aria-current');
   restInd();
 }
 function parseHash(initial) {
@@ -2125,9 +2205,15 @@ $$('.seg').forEach(seg => {
   segs[seg.dataset.seg] = set;
   btns.forEach((b, i) => b.addEventListener('click', () => set(i, true)));
   if (tabs) seg.addEventListener('keydown', e => {
-    const at = btns.indexOf(d.activeElement), step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (at < 0 || !step) return;
-    e.preventDefault(); const to = (at + step + btns.length) % btns.length; set(to, true); btns[to].focus();
+    const at = btns.indexOf(d.activeElement);
+    const vertical = seg.getAttribute('aria-orientation') === 'vertical';
+    const next = vertical ? 'ArrowDown' : 'ArrowRight';
+    const previous = vertical ? 'ArrowUp' : 'ArrowLeft';
+    const step = e.key === next ? 1 : e.key === previous ? -1 : 0;
+    if (at < 0) return;
+    const to = e.key === 'Home' ? 0 : e.key === 'End' ? btns.length - 1 : step ? (at + step + btns.length) % btns.length : -1;
+    if (to < 0) return;
+    e.preventDefault(); set(to, true); btns[to].focus();
   });
 });
 
@@ -3149,231 +3235,6 @@ window.VW = {
 })();
 </script>
 <script>
-(() => {
-  'use strict';
-
-  const canvas = document.getElementById('vw-home-signal');
-  const hero = document.getElementById('hero');
-  const toggle = hero?.querySelector('[data-signal-toggle]');
-  if (!canvas || !hero || !toggle) return;
-
-  const label = toggle.querySelector('[data-motion-label]');
-  const ctx = canvas.getContext('2d');
-  if (!ctx || !label) return;
-
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const root = document.documentElement;
-  const tiles = document.querySelectorAll('#academy-tour [data-signal-tile]');
-  const target = { x: 0, y: 0 };
-  const pointer = { x: 0, y: 0 };
-  const paths = Array.from({ length: 15 }, () => new Path2D());
-  const waveform = [
-    [-65, 0], [-47, 0], [-39, -4], [-34, -5], [-28, 0], [-15, 0], [-10, 5],
-    [-4, -23], [1, 16], [5, -3], [9, 2], [18, 0], [26, -5], [35, -8], [44, -2], [50, 0], [64, 0]
-  ];
-  const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-
-  let running = !reduced.matches;
-  let inView = true;
-  let requestedFrame = 0;
-  let previous = 0;
-  let lastPaint = 0;
-  let phase = 1.3;
-  let width = 0;
-  let height = 0;
-  let ratio = 1;
-
-  function updateMotion() {
-    root.dataset.vwMotion = running ? 'running' : 'paused';
-    toggle.setAttribute('aria-pressed', String(running));
-    label.textContent = running ? 'Pause motion' : 'Play motion';
-    document.dispatchEvent(new CustomEvent('vw:motion', { detail: running }));
-    if (!running) {
-      cancelAnimationFrame(requestedFrame);
-      requestedFrame = 0;
-    }
-    previous = 0;
-    requestFrame();
-  }
-
-  function requestFrame() {
-    if (running && inView && width && height && !document.hidden && !requestedFrame) {
-      requestedFrame = requestAnimationFrame(frame);
-    }
-  }
-
-  function frame(timestamp) {
-    requestedFrame = 0;
-    if (!running || !inView || document.hidden) return;
-    if (previous) phase += Math.min(timestamp - previous, 48) * .001;
-    previous = timestamp;
-    if (timestamp - lastPaint >= 24) {
-      pointer.x += (target.x - pointer.x) * .075;
-      pointer.y += (target.y - pointer.y) * .075;
-      paint();
-      lastPaint = timestamp;
-    }
-    requestFrame();
-  }
-
-  function sizeCanvas() {
-    const nextWidth = canvas.clientWidth;
-    const nextHeight = canvas.clientHeight;
-    const nextRatio = Math.min(window.devicePixelRatio || 1, nextWidth < 650 ? 1.5 : 1.75);
-    if (width === nextWidth && height === nextHeight && ratio === nextRatio) return;
-    width = nextWidth;
-    height = nextHeight;
-    ratio = nextRatio;
-    if (!width || !height) return;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    paint();
-    requestFrame();
-  }
-
-  function drawRibbon(scene, layer) {
-    const { xStart, xEnd, mobile, horizon, range, breathe } = scene;
-    const layers = layer ? 13 : 23;
-    const spacing = mobile ? 7 : 8.6;
-    for (let i = 0; i < paths.length; i++) paths[i] = new Path2D();
-    for (let x = xStart; x <= xEnd; x += spacing) {
-      const along = (x - xStart) / range;
-      const envelope = Math.pow(Math.sin(Math.PI * along), .76);
-      const stripMiddle = horizon + pointer.y * 8 + range * (layer ? .087 : 0);
-      const orbital = Math.sin(along * (layer ? 8 : 6.6) - phase * .78 + layer * 2.6) * (mobile ? 15 : 34) * envelope;
-      const lateral = Math.sin(along * 20 + phase * 1.04) * (mobile ? 2.6 : 5) * envelope;
-      const signalReach = .4 + .6 * along;
-      for (let row = 0; row < layers; row++) {
-        const depth = row / (layers - 1) - .5;
-        const pitch = (mobile ? 80 : 169) * (.53 + .78 * envelope) * (layer ? .62 : 1);
-        const curvature = Math.cos(along * 5.2 + depth * 3 - phase * .96) * depth * (mobile ? 27 : 54) * envelope;
-        const shiftX = depth * (mobile ? 27 : 56) * envelope * Math.sin(along * 4 - phase * .53) + pointer.x * (mobile ? 3 : 10);
-        const drawX = x + shiftX;
-        const drawY = stripMiddle + orbital + lateral + pitch * depth + curvature;
-        const falloff = envelope * (1 - Math.abs(depth) * .72);
-        const sweep = Math.exp(-Math.pow((along - breathe) / .11, 2)) * .38;
-        const variation = .7 + .25 * Math.sin(along * 20 - depth * 10 + phase * .9);
-        const light = falloff * signalReach * variation * (layer ? .43 : .74) + sweep * falloff;
-        const band = Math.min(paths.length - 1, Math.round(light * (paths.length - 1)));
-        if (!band) continue;
-        const radius = (mobile ? .56 : .63) + falloff * (layer ? .64 : 1.03) + sweep * .48;
-        const path = paths[band];
-        path.moveTo(drawX + radius, drawY);
-        path.arc(drawX, drawY, radius, 0, Math.PI * 2);
-      }
-    }
-    for (let i = 1; i < paths.length; i++) {
-      const strength = i / (paths.length - 1);
-      ctx.fillStyle = `rgba(${layer ? '100, 155, 237' : '169, 207, 255'}, ${strength * .72})`;
-      ctx.fill(paths[i]);
-    }
-  }
-
-  function drawTrace(scene) {
-    const { xStart, xEnd, mobile, horizon, range, breathe } = scene;
-    const left = xStart + range * .045;
-    const right = xEnd - range * .028;
-    const center = xStart + range * .64 + Math.sin(phase * .3) * (mobile ? 7 : 16);
-    const level = horizon - (mobile ? 12 : 21) + pointer.y * 5;
-    const headX = left + (right - left) * breathe;
-    const xScale = mobile ? .63 : 1.1;
-    const yScale = mobile ? .8 : 1.5;
-
-    const path = new Path2D();
-    path.moveTo(left, level);
-    for (const [x, y] of waveform) path.lineTo(center + x * xScale, level + y * yScale);
-    path.lineTo(right, level);
-
-    const guide = ctx.createLinearGradient(left, 0, right, 0);
-    guide.addColorStop(0, '#a8caff00');
-    guide.addColorStop(.25, '#a8caff26');
-    guide.addColorStop(.68, '#cae4ff59');
-    guide.addColorStop(1, '#a8caff05');
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = guide;
-    ctx.lineWidth = mobile ? .95 : 1.3;
-    ctx.stroke(path);
-
-    const arc = (right - left) * (mobile ? .20 : .14);
-    const tint = ctx.createLinearGradient(headX - arc * 1.8, 0, headX + arc, 0);
-    tint.addColorStop(0, '#8eafff00');
-    tint.addColorStop(.4, '#9fcbff60');
-    tint.addColorStop(.64, '#e7f4fff0');
-    tint.addColorStop(.69, '#b8d7ffbf');
-    tint.addColorStop(1, '#739ce300');
-    ctx.strokeStyle = tint;
-    ctx.shadowBlur = mobile ? 4 : 13;
-    ctx.shadowColor = '#9dc6ff';
-    ctx.lineWidth = mobile ? 1.1 : 1.65;
-    ctx.stroke(path);
-    ctx.shadowBlur = 0;
-  }
-
-  function paint() {
-    if (!width || !height) return;
-    ctx.clearRect(0, 0, width, height);
-    const mobile = width < 665;
-    const xStart = width * (mobile ? .04 : .37);
-    const xEnd = width * 1.02;
-    const scene = {
-      xStart,
-      xEnd,
-      mobile,
-      range: xEnd - xStart,
-      horizon: height * (mobile ? .69 : .54),
-      breathe: (phase * .19 + .31) % 1
-    };
-    drawRibbon(scene, 1);
-    drawRibbon(scene, 0);
-    drawTrace(scene);
-  }
-
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    running = !running;
-    updateMotion();
-  });
-  reduced.addEventListener('change', event => {
-    running = !event.matches;
-    updateMotion();
-  });
-  document.addEventListener('visibilitychange', () => {
-    previous = 0;
-    requestFrame();
-  });
-
-  hero.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !running) return;
-    const rect = hero.getBoundingClientRect();
-    target.x = clamp((event.clientX - rect.left) / rect.width * 2 - 1, -1, 1);
-    target.y = clamp((event.clientY - rect.top) / rect.height * 2 - 1, -1, 1);
-  }, { passive: true });
-  hero.addEventListener('pointerleave', () => { target.x = 0; target.y = 0; });
-
-  if ('IntersectionObserver' in window) {
-    const watchScene = new IntersectionObserver(entries => {
-      inView = entries[0].isIntersecting;
-      previous = 0;
-      requestFrame();
-    });
-    watchScene.observe(hero);
-    const watchTiles = new IntersectionObserver(entries => {
-      for (const entry of entries) entry.target.toggleAttribute('data-signal-active', entry.isIntersecting);
-    }, { threshold: .12 });
-    for (const tile of tiles) watchTiles.observe(tile);
-  } else {
-    for (const tile of tiles) tile.setAttribute('data-signal-active', '');
-  }
-
-  if ('ResizeObserver' in window) new ResizeObserver(sizeCanvas).observe(canvas);
-  else window.addEventListener('resize', sizeCanvas);
-
-  sizeCanvas();
-  updateMotion();
-})();
-
 /* Each interior route has a distinct, illustrative signal. No live readings enter this canvas. */
 (() => {
   const reduction = matchMedia('(prefers-reduced-motion: reduce)');
@@ -3567,6 +3428,522 @@ window.VW = {
   document.addEventListener('vw:motion', event => setMotion(Boolean(event.detail)));
   reduction.addEventListener('change', () => setMotion(document.documentElement.dataset.vwMotion !== 'paused'));
   document.addEventListener('visibilitychange', requestAnimation);
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+  const doc = document;
+  const root = doc.documentElement;
+  const nav = doc.querySelector('#nav');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let pointerFrame = 0;
+  let lastPoint;
+
+  function paintNavLight() {
+    pointerFrame = 0;
+    if (!lastPoint || reduced.matches || root.dataset.vwMotion === 'paused') return;
+    const bounds = nav.getBoundingClientRect();
+    nav.style.setProperty('--nav-x', `${lastPoint[0] - bounds.left}px`);
+    nav.style.setProperty('--nav-y', `${lastPoint[1] - bounds.top}px`);
+  }
+
+  function clearNavLight() {
+    if (pointerFrame) cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+    lastPoint = null;
+    nav.style.removeProperty('--nav-x');
+    nav.style.removeProperty('--nav-y');
+  }
+
+  nav.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || reduced.matches || root.dataset.vwMotion === 'paused') return;
+    lastPoint = [event.clientX, event.clientY];
+    if (!pointerFrame) pointerFrame = requestAnimationFrame(paintNavLight);
+  }, { passive: true });
+  nav.addEventListener('pointerleave', clearNavLight);
+  doc.addEventListener('vw:motion', event => { if (!event.detail) clearNavLight(); });
+  reduced.addEventListener('change', clearNavLight);
+
+  const menu = doc.querySelector('#more');
+  const more = doc.querySelector('[data-more-open]');
+  const markMenu = () => more.setAttribute('aria-expanded', String(menu.classList.contains('open')));
+  const menuObserver = new MutationObserver(markMenu);
+  menuObserver.observe(menu, { attributes: true, attributeFilter: ['class'] });
+  markMenu();
+
+  const rail = doc.querySelector('#rail');
+  const runway = doc.querySelector('.audience-runway');
+  if (rail && runway) {
+    const updateRail = () => {
+      const full = rail.scrollWidth;
+      const view = rail.clientWidth;
+      runway.hidden = !(full > view + 1);
+      if (runway.hidden) return;
+      const travel = Math.max(0, Math.min(full - view, rail.scrollLeft));
+      runway.style.setProperty('--rail-size', `${100 * view / full}%`);
+      runway.style.setProperty('--rail-offset', `${100 * travel / full}%`);
+    };
+    rail.addEventListener('scroll', updateRail, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(updateRail).observe(rail);
+    updateRail();
+  }
+})();
+
+/* One illustrated rhythm connects the top monitor, backdrop, and Academy entrance. */
+(() => {
+  'use strict';
+
+  const hero = document.querySelector('.signal-masthead');
+  const stage = hero?.closest('.signal-stage');
+  const toggle = hero?.querySelector('[data-signal-toggle]');
+  const label = toggle?.querySelector('[data-motion-label]');
+  if (!stage || !toggle || !label) return;
+
+  const root = document.documentElement;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const tau = Math.PI * 2;
+  const surfaces = [
+    [document.getElementById('vw-home-signal'), 'monitor'],
+    [hero.querySelector('[data-signal-field]'), 'field'],
+    [document.getElementById('vw-signal-echo'), 'echo']
+  ].map(([node, kind]) => ({ node, kind, ctx: node?.getContext('2d'), width: 0, height: 0, ratio: 0, visible: true }));
+  if (surfaces.some(surface => !surface.ctx)) return;
+
+  const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+  const mod = value => ((value % 1) + 1) % 1;
+  const pointer = { x: .54, y: 0, weight: 0 };
+  const target = { ...pointer };
+  let running = !reducedMotion.matches;
+  let frameId = 0;
+  let lastFrame = 0;
+  let painted = 0;
+  let rhythm = .47;
+  let carry = 0;
+  let targetCarry = 0;
+  let scrollSpeed = 0;
+  let previousScroll = window.scrollY;
+  let previousScrollTime = 0;
+
+  function gaussian(value, center, size) {
+    const distance = (value - center) / size;
+    return Math.exp(-distance * distance);
+  }
+
+  function wave(phase) {
+    const p = mod(phase);
+    return -.12 * gaussian(p, .23, .031)
+      + .13 * gaussian(p, .337, .019)
+      - gaussian(p, .372, .014)
+      + .37 * gaussian(p, .406, .029)
+      - .19 * gaussian(p, .579, .057);
+  }
+
+  function vertical(x, canvasWidth, centerY, amplitude, period, phaseDelta) {
+    const across = x / canvasWidth;
+    const pointerReach = gaussian(across, pointer.x, .24) * pointer.weight;
+    const lift = pointerReach * pointer.y * amplitude * .25;
+    const phase = x / period - rhythm - carry * 1.28 + phaseDelta + .24 * pointerReach;
+    return centerY + wave(phase) * amplitude * (1 + .28 * pointerReach) + lift;
+  }
+
+  function pathForTrace(width, centerY, amplitude, period, phaseDelta) {
+    const line = new Path2D();
+    line.moveTo(0, vertical(0, width, centerY, amplitude, period, phaseDelta));
+    for (let x = 1.4; x <= width; x += 1.4) {
+      const y = vertical(x, width, centerY, amplitude, period, phaseDelta);
+      line.lineTo(x, y);
+    }
+    return line;
+  }
+
+  function drawTrace(surface) {
+    const { ctx, width, height, kind } = surface;
+    const echo = kind === 'echo';
+    const centerY = height * (echo ? .55 : .56);
+    const amplitude = height * (echo ? .30 : .44) * (1 + carry * .085);
+    const period = clamp(width / (echo ? 5.85 : 4.9), 43, echo ? 168 : 191);
+    const phaseDelta = echo ? -.21 : 0;
+    const trace = pathForTrace(width, centerY, amplitude, period, phaseDelta);
+    const head = mod(rhythm * .54 + carry * .41 + pointer.x * pointer.weight * .16) * width;
+    const reach = clamp(width * .22, 49, 258);
+
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    const base = ctx.createLinearGradient(0, 0, width, 0);
+    base.addColorStop(0, '#92bcff13');
+    base.addColorStop(.10, echo ? '#9ac7ff4a' : '#9ac7ff8e');
+    base.addColorStop(.88, echo ? '#8dbaff4a' : '#92baff74');
+    base.addColorStop(1, '#92bcff13');
+    ctx.strokeStyle = base;
+    ctx.lineWidth = echo ? 1 : 1.25;
+    ctx.stroke(trace);
+
+    const light = ctx.createLinearGradient(head - reach, 0, head + reach * .65, 0);
+    light.addColorStop(0, '#72b9ff00');
+    light.addColorStop(.48, '#79caff90');
+    light.addColorStop(.61, '#e6f6ffff');
+    light.addColorStop(.71, '#9cd9ffff');
+    light.addColorStop(1, '#77c5ff00');
+    ctx.strokeStyle = light;
+    ctx.shadowBlur = echo ? 9 : 17;
+    ctx.shadowColor = '#7ac5ff';
+    ctx.lineWidth = echo ? 1.35 : 1.8;
+    ctx.stroke(trace);
+    ctx.shadowBlur = 0;
+
+    const dotY = vertical(head, width, centerY, amplitude, period, phaseDelta);
+    const dot = new Path2D();
+    dot.arc(head, dotY, echo ? 1.9 : 2.35, 0, tau);
+    ctx.fillStyle = '#e8f7ff';
+    ctx.fill(dot);
+  }
+
+  function drawField({ ctx, width, height }) {
+    const compact = width < 560;
+    const start = width * (compact ? .48 : .52);
+    const end = width * 1.04;
+    const length = end - start;
+    const rows = compact ? 14 : 21;
+    const spacing = compact ? 7.2 : 8.6;
+    const lights = Array.from({ length: 10 }, () => new Path2D());
+    const ambientHeight = height * (compact ? .33 : .49);
+    const center = height * .52;
+    const pulseX = mod(rhythm * .39 + carry * .32) * .88 + .05;
+
+    for (let x = start; x <= end; x += spacing) {
+      const along = (x - start) / length;
+      const envelope = Math.pow(Math.sin(Math.PI * along), .72);
+      const hover = gaussian(x / width, pointer.x, .25) * pointer.weight;
+      const glow = gaussian(along, pulseX, .14);
+      const pulse = wave(x / Math.max(50, length / 2.9) - rhythm - carry * 1.28);
+      for (let row = 0; row < rows; row++) {
+        const depth = row / (rows - 1) - .5;
+        const bend = Math.sin(along * 8.3 - rhythm * 1.65 + depth * 2.1) * envelope;
+        const y = center + ambientHeight * depth * (.72 + envelope * .8)
+          + pulse * height * .065 + bend * height * .09 + hover * pointer.y * height * .1;
+        const x3 = x + depth * spacing * 2.2 * bend;
+        const intensity = envelope * (1 - Math.abs(depth) * .8) * (.51 + .15 * glow + .14 * hover);
+        const band = Math.round(clamp(intensity) * (lights.length - 1));
+        if (!band) continue;
+        const radius = .53 + intensity * 1.16;
+        lights[band].moveTo(x3 + radius, y);
+        lights[band].arc(x3, y, radius, 0, tau);
+      }
+    }
+    for (let i = 1; i < lights.length; i++) {
+      ctx.fillStyle = `rgba(155, 203, 255, ${i / (lights.length - 1) * .73})`;
+      ctx.fill(lights[i]);
+    }
+  }
+
+  function paint(surface) {
+    const { ctx, width, height } = surface;
+    if (!width || !height) return;
+    ctx.clearRect(0, 0, width, height);
+    if (surface.kind === 'field') drawField(surface);
+    else drawTrace(surface);
+  }
+
+  function requestFrame() {
+    if (!frameId && running && !document.hidden && surfaces.some(surface => surface.visible && surface.width)) {
+      frameId = requestAnimationFrame(tick);
+    }
+  }
+
+  function tick(time) {
+    frameId = 0;
+    if (!running || document.hidden || !surfaces.some(surface => surface.visible && surface.width)) return;
+    const dt = lastFrame ? Math.min(time - lastFrame, 40) / 1000 : 0;
+    lastFrame = time;
+    rhythm += dt * (.59 + scrollSpeed * .16);
+    if (time - painted > 24) {
+      const ease = 1 - Math.exp(-dt * 13);
+      for (const axis of ['x', 'y', 'weight']) pointer[axis] += (target[axis] - pointer[axis]) * ease;
+      carry += (targetCarry - carry) * ease;
+      scrollSpeed *= Math.exp(-dt * 4.7);
+      for (const surface of surfaces) if (surface.visible) paint(surface);
+      painted = time;
+    }
+    requestFrame();
+  }
+
+  function measure() {
+    for (const surface of surfaces) {
+      const { node, ctx } = surface;
+      const width = node.clientWidth;
+      const height = node.clientHeight;
+      const ratio = Math.min(devicePixelRatio || 1, width < 650 ? 1.5 : 1.75);
+      if (surface.width === width && surface.height === height && surface.ratio === ratio) continue;
+      Object.assign(surface, { width, height, ratio });
+      node.width = Math.round(width * ratio);
+      node.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      paint(surface);
+    }
+    requestFrame();
+  }
+
+  function followScroll() {
+    const now = performance.now();
+    const elapsed = Math.max(now - previousScrollTime, 20);
+    const top = window.scrollY;
+    scrollSpeed = clamp(Math.abs(top - previousScroll) / elapsed, 0, 2.4);
+    previousScroll = top;
+    previousScrollTime = now;
+    const heroBox = hero.getBoundingClientRect();
+    targetCarry = clamp((-heroBox.top + 28) / Math.max(1, heroBox.height), 0, 1.32);
+    requestFrame();
+  }
+
+  function setRunning(value) {
+    running = value;
+    root.dataset.vwMotion = running ? 'running' : 'paused';
+    toggle.setAttribute('aria-pressed', String(running));
+    label.textContent = running ? 'Pause motion' : 'Play motion';
+    lastFrame = 0;
+    if (!running) {
+      cancelAnimationFrame(frameId);
+      frameId = 0;
+    }
+    document.dispatchEvent(new CustomEvent('vw:motion', { detail: running }));
+    requestFrame();
+  }
+
+  stage.addEventListener('pointermove', event => {
+    if (!running || event.pointerType === 'touch') return;
+    const bounds = hero.getBoundingClientRect();
+    target.x = clamp((event.clientX - bounds.left) / bounds.width);
+    target.y = clamp((event.clientY - bounds.top) / bounds.height * 2 - 1, -1, 1);
+    target.weight = 1;
+  }, { passive: true });
+  stage.addEventListener('pointerleave', () => { target.weight = 0; });
+  window.addEventListener('scroll', followScroll, { passive: true });
+  document.addEventListener('visibilitychange', () => { lastFrame = 0; requestFrame(); });
+  reducedMotion.addEventListener('change', event => setRunning(!event.matches));
+  toggle.addEventListener('click', () => setRunning(!running));
+  toggle.hidden = false;
+
+  if ('IntersectionObserver' in window) {
+    const scene = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const surface = surfaces.find(item => item.node === entry.target);
+        surface.visible = entry.isIntersecting;
+      }
+      lastFrame = 0;
+      requestFrame();
+    });
+    for (const { node } of surfaces) scene.observe(node);
+  }
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measure);
+    for (const { node } of surfaces) observer.observe(node);
+  } else window.addEventListener('resize', measure);
+
+  measure();
+  followScroll();
+  setRunning(running);
+})();
+
+(() => {
+  const tour = document.querySelector('.academy-lab');
+  if (!tour) return;
+
+  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  const canAnimate = () => !motionQuery.matches && document.documentElement.dataset.vwMotion !== 'paused';
+  const lesson = tour.querySelector('#academy-lesson-copy');
+  const reading = tour.querySelector('.academy-reading');
+  const readingNote = tour.querySelector('#academy-reading-note');
+  const cadence = tour.querySelector('#academy-week-detail');
+  const practice = tour.querySelector('.academy-practice-demo');
+  const practiceStatus = tour.querySelector('#academy-practice-status');
+  const practiceButton = tour.querySelector('[data-practice-action]');
+  const lessonTopics = [
+    ['Notice your early cues.', 'What changes first when a routine moment becomes demanding?'],
+    ['Choose a response you can repeat.', 'Start with one short practice you can fit into an ordinary shift.'],
+  ];
+  const weekPairs = ['1–2', '3–4', '5–6', '7–8'];
+  let timer;
+  let active = false;
+  const transitions = new WeakMap();
+
+  function select(button, group) {
+    for (const choice of group.querySelectorAll('button')) {
+      choice.setAttribute('aria-pressed', String(choice === button));
+    }
+  }
+
+  function reveal(element) {
+    transitions.get(element)?.cancel();
+    if (canAnimate() && typeof element.animate === 'function') {
+      transitions.set(element, element.animate([
+        { opacity: .46, transform: 'translateY(4px)' },
+        { opacity: 1, transform: 'none' },
+      ], { duration: 280, easing: 'cubic-bezier(.2,.78,.3,1)' }));
+    }
+  }
+
+  function stopPractice(message) {
+    clearTimeout(timer);
+    active = false;
+    delete practice.dataset.practiceRunning;
+    practice.dataset.practicePhase = 'idle';
+    practiceStatus.textContent = message;
+    practiceButton.textContent = 'Try an eight-second pause';
+  }
+
+  function startPractice() {
+    active = true;
+    practice.dataset.practiceRunning = '';
+    practice.dataset.practicePhase = 'in';
+    practiceStatus.textContent = 'Breathe in gently.';
+    practiceButton.textContent = 'End the pause';
+    timer = setTimeout(() => {
+      practice.dataset.practicePhase = 'out';
+      practiceStatus.textContent = 'Breathe out gently.';
+      timer = setTimeout(() => stopPractice('Pause complete.'), 4000);
+    }, 4000);
+  }
+
+  tour.addEventListener('click', event => {
+    const button = event.target.closest('.academy-choice');
+    if (!button || !tour.contains(button)) return;
+
+    if (button === practiceButton) {
+      if (active) stopPractice('Pause ended.');
+      else startPractice();
+      return;
+    }
+
+    const group = button.closest('[data-tour-group]');
+    if (!group || button.getAttribute('aria-pressed') === 'true') return;
+    select(button, group);
+    if (group.dataset.tourGroup === 'lesson') {
+      const [title, details] = lessonTopics[Number(button.dataset.lesson)];
+      lesson.querySelector('strong').textContent = title;
+      lesson.querySelector('span').textContent = details;
+      reveal(lesson);
+    } else if (group.dataset.tourGroup === 'reading') {
+      reading.dataset.readingState = button.dataset.reading;
+      readingNote.textContent = button.dataset.reading === 'after'
+        ? 'Check in again and notice what changed.'
+        : 'Notice where you’re starting.';
+      reveal(readingNote);
+    } else if (group.dataset.tourGroup === 'calendar') {
+      cadence.querySelector('strong').textContent = `Weeks ${weekPairs[Number(button.dataset.week)]}`;
+      reveal(cadence);
+    }
+  });
+
+  document.addEventListener('vw:motion', event => {
+    if (event.detail === false && active) stopPractice('Motion paused.');
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (active && document.hidden) stopPractice('Pause ended.');
+  });
+  window.addEventListener('hashchange', () => {
+    if (active && tour.closest('main')?.hidden) stopPractice('Pause ended.');
+  });
+
+  for (const control of tour.querySelectorAll('[data-tour-group], .academy-practice-demo')) {
+    control.hidden = false;
+  }
+})();
+
+(() => {
+  const signal = document.querySelector('.signal-story-layout');
+  if (signal) {
+    const controls = signal.querySelector('.signal-story-controls');
+    const caption = signal.querySelector('[data-story-caption]');
+    const choices = [...controls.querySelectorAll('[data-story-set]')];
+    controls.hidden = false;
+    controls.addEventListener('click', (event) => {
+      const choice = event.target.closest('[data-story-set]');
+      if (!choice) return;
+      signal.dataset.storyPhase = choice.dataset.storySet;
+      for (const option of choices) option.setAttribute('aria-pressed', String(option === choice));
+      caption.textContent = choice.dataset.storyCopy;
+      if (document.documentElement.dataset.vwMotion !== 'paused' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        caption.getAnimations().forEach(animation => animation.cancel());
+        caption.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 250, easing: 'ease-out' });
+      }
+    });
+  }
+
+  const tabs = document.querySelector('.story-way-tabs');
+  if (tabs) {
+    const horizontal = matchMedia('(max-width: 799px)');
+    const updateOrientation = () => tabs.setAttribute('aria-orientation', horizontal.matches ? 'horizontal' : 'vertical');
+    updateOrientation();
+    horizontal.addEventListener('change', updateOrientation);
+  }
+
+  if (!('IntersectionObserver' in window)) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionEnabled = () => !reduced.matches && document.documentElement.dataset.vwMotion !== 'paused';
+  const metrics = new Map();
+  for (const element of document.querySelectorAll('.story-metric')) {
+    const label = element.querySelector('[data-outcome-count]');
+    const final = label.dataset.outcomeCount;
+    metrics.set(element, {
+      label,
+      final,
+      target: Number(final),
+      decimals: final.includes('.') ? final.split('.')[1].length : 0,
+      visible: false,
+      played: false,
+      frame: 0,
+    });
+  }
+
+  const finish = (element, metric) => {
+    if (metric.frame) cancelAnimationFrame(metric.frame);
+    metric.frame = 0;
+    metric.label.textContent = metric.final;
+    element.dataset.countState = 'ready';
+  };
+
+  const play = (element, metric) => {
+    if (!metric.visible || metric.played || !motionEnabled()) return;
+    metric.played = true;
+    const start = performance.now();
+    const duration = 1540;
+    element.dataset.countState = 'running';
+    metric.label.textContent = (0).toFixed(metric.decimals);
+    const advance = (now) => {
+      if (!motionEnabled()) { finish(element, metric); return; }
+      const time = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - time, 2.15);
+      if (time < 1) {
+        const scale = 10 ** metric.decimals;
+        metric.label.textContent = (Math.floor(metric.target * eased * scale) / scale).toFixed(metric.decimals);
+        metric.frame = requestAnimationFrame(advance);
+      } else finish(element, metric);
+    };
+    metric.frame = requestAnimationFrame(advance);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const metric = metrics.get(entry.target);
+      metric.visible = entry.intersectionRatio >= .58;
+      if (!entry.isIntersecting) {
+        finish(entry.target, metric);
+        metric.played = false;
+      } else play(entry.target, metric);
+    }
+  }, { threshold: [0, .58] });
+  for (const element of metrics.keys()) observer.observe(element);
+
+  const updateMotion = () => {
+    for (const [element, metric] of metrics) {
+      if (motionEnabled()) play(element, metric);
+      else finish(element, metric);
+    }
+  };
+  reduced.addEventListener('change', updateMotion);
+  document.addEventListener('vw:motion', updateMotion);
 })();
 
 </script>
