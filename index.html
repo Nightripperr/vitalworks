@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-vw-studio data-vw-interactive>
+<html lang="en" data-vw-studio data-vw-interactive data-vw-cinema>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -924,6 +924,7 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 <link rel="stylesheet" href="vw-studio-polish.css?v=studio-vw-v2">
 <link rel="stylesheet" href="vw-studio-signature.css?v=studio-vw-v3">
 <link rel="stylesheet" href="vw-studio-interactive.css?v=studio-vw-v4">
+<link rel="stylesheet" href="vw-cinema.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -940,11 +941,19 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
     <a href="#contact">Contact</a>
   </nav>
   <div class="nav-end">
-    <button class="btn btn-sm" type="button" data-flow-open><span data-flow-label>Start here</span></button>
+      <button type="button" class="story-toggle" aria-label="Explore chapters and motion settings" popovertarget="story-map">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" pathLength="1"/><circle cx="20" cy="20" r="17" pathLength="1"/><path d="M9 20h5l2-3 3 10 3-15 2 8h7"/></svg>
+      </button>
+    <button class="cut-start" type="button" data-flow-open aria-haspopup="dialog"><span data-flow-label>Start here</span><i aria-hidden="true"></i></button>
   </div>
 </header>
 
-<nav class="tabbar" id="tabbar" aria-label="Main">
+<div id="story-map" popover="auto">
+      <header><h2>Explore the story</h2><button type="button" aria-label="Close chapters" popovertarget="story-map" popovertargetaction="hide">×</button></header>
+      <nav aria-label="Chapters"></nav>
+      <button type="button" class="story-motion"><i class="signal-motion-icon" aria-hidden="true"></i><span>Pause motion</span></button>
+    </div>
+    <nav class="tabbar" id="tabbar" aria-label="Main">
   <a class="tab" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
   <a class="tab" href="#academy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5.2 7.500 4.900 4 5v13c3.500-.1 6 .2 8 1.500 2-1.300 4.500-1.600 8-1.500V5c-3.500-.1-6 .2-8 1.500zm0 0v13"/></svg>Academy</a>
   <button class="tab tab-go" type="button" data-flow-open aria-label="Start: find your starting point"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.500"/></svg></b>Start</button>
@@ -962,183 +971,174 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 
     <section class="hero signal-hero signal-masthead" id="hero" aria-labelledby="signal-heading">
       <canvas id="field" aria-hidden="true" hidden></canvas>
-      <div class="masthead-monitor">
-        <div class="masthead-monitor-label" aria-hidden="true"><i></i><span>Interactive signal<small>Move or scroll</small></span></div>
-        <canvas id="vw-home-signal" class="masthead-trace" aria-hidden="true"></canvas>
-        <button type="button" class="signal-motion-toggle" data-signal-toggle aria-controls="vw-home-signal vw-signal-echo academy-tour" hidden>
-          <span class="signal-motion-icon" aria-hidden="true"></span><span data-motion-label>Pause motion</span>
-        </button>
+      <div class="horizon">
+        <canvas id="vw-home-signal" aria-hidden="true"></canvas>
+        <div class="pulse-caption page">
+          <span>Illustrative heartbeat</span>
+          <button type="button" class="signal-motion-toggle" data-signal-toggle aria-controls="vw-home-signal vw-signal-echo academy-tour" hidden><span class="signal-motion-icon" aria-hidden="true"></span><span data-motion-label>Pause motion</span></button>
+        </div>
       </div>
-      <div class="masthead-body">
-        <canvas class="masthead-field" data-signal-field aria-hidden="true"></canvas>
-        <div class="signal-hero-copy">
-          <p class="signal-program">Stress Mastery Academy™</p>
-          <h1 id="signal-heading">Train for the moments<br class="signal-title-break"> that ask the <em>most of you.</em></h1>
-          <p class="hero-sub">An eight-week, physician-created program for people whose work carries sustained pressure. Learn how to recognize your stress response and practice responding to it.</p>
+      <div class="page lead-spread">
+        <div class="opening-title">
+          <p class="program-line">Stress Mastery Academy<sup>™</sup></p>
+          <h1 id="signal-heading">Train for the moments that ask the most of you.</h1>
+        </div>
+        <div class="opening-aside">
+          <p>The call ends. Your body is still on alert. Over eight weeks, Dr. Tami Berry helps you recognize your stress response and practice what to do next.</p>
           <div class="hero-cta">
-            <a class="btn" href="#academy" data-glass-action>Explore the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <button class="btn" type="button" data-flow-open data-brand-action="secondary">Find your starting point <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <a class="clear-edge" href="#academy"><span>Explore the <b>Academy</b></span><svg aria-hidden="true" viewBox="0 0 32 16"><path d="M1 8H30m-7-7 7 7-7 7"/></svg></a>
+            <button type="button" class="find-path" data-flow-open aria-haspopup="dialog"><span>Find your starting point</span><i aria-hidden="true"></i></button>
           </div>
         </div>
       </div>
-      <div class="signal-hero-footer">
-        <ul class="hero-facts" aria-label="Academy at a glance">
-          <li><strong>Eight weeks</strong><span>Self-paced lessons</span></li>
-          <li><strong>Biometric device</strong><span>Included with enrollment</span></li>
-          <li><strong>Live sessions</strong><span>Every two weeks</span></li>
-          <li><strong>Built for</strong><span>Healthcare first</span></li>
-        </ul>
-      </div>
+      <dl class="page at-glance">
+        <div><dt>Eight weeks</dt><dd>Self-paced lessons</dd></div>
+        <div><dt>Biometric device</dt><dd>Included with enrollment</dd></div>
+        <div><dt>Live with Dr. Berry</dt><dd>Every two weeks</dd></div>
+        <div><dt>Physician-created</dt><dd>Built for healthcare first</dd></div>
+      </dl>
       <span hidden><i id="field-dot"></i><span id="field-state">Steady</span></span>
       <p id="field-hint" hidden>Illustrative rhythm.</p>
     </section>
     <div class="masthead-echo" aria-hidden="true"><canvas id="vw-signal-echo"></canvas></div>
 
-    <section class="signal-tour academy-lab" id="academy-tour" aria-labelledby="academy-tour-title">
-      <header class="signal-tour-head">
-        <div>
-          <p class="signal-program">Inside the Academy</p>
-          <h2 id="academy-tour-title">Learn it. See it. Practice it.</h2>
+    <section id="academy-tour" class="vw-workbench" aria-labelledby="academy-tour-title">
+  <header class="lab-header">
+    <h2 id="academy-tour-title">Inside the Academy</h2>
+    <p>What do you notice when the pressure rises? Try a lesson, compare two signals and take eight seconds for yourself.</p>
+  </header>
+  <ol id="beats" aria-label="The Academy experience">
+    <li class="academy-step lab-learn">
+      <h3><span>01</span> Learn</h3>
+      <p>Dr. Berry’s on-demand lessons help you recognize your own stress response.</p>
+      <details open>
+        <summary>Lesson preview <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg></summary>
+        <div class="lab-margins">
+          <div class="lab-segment" role="group" aria-label="Lesson topics">
+            <button type="button" data-lesson="0" aria-pressed="true" aria-controls="academy-lesson-copy">Recognize</button>
+            <button type="button" data-lesson="1" aria-pressed="false" aria-controls="academy-lesson-copy">Respond</button>
+          </div>
+          <div id="academy-lesson-copy" aria-live="polite" aria-atomic="true">
+            <svg class="lab-cue" aria-hidden="true" viewBox="0 0 90 90">
+              <defs><linearGradient id="cue-light" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bde5ff" stop-opacity=".19"/><stop offset="1" stop-color="#99d9ff" stop-opacity="0"/></linearGradient></defs>
+              <path stroke="#90cbe8" fill="url(#cue-light)" d="M35 60c2-12-13-16-12-33C24 10 37 4 50 7c11 2 15 11 15 20l-1 4 5 8c2 3-3 3-4 3l-2 7c0 6-7 5-12 4l-1 8"/>
+              <path stroke="#93c6e4" d="M51 53q-5-1-9-7m-3-12c-4-8-11-1-5 5l4 3M60 32l4-1M37 44q4 7 1 14" fill="none" opacity=".64"/>
+              <g class="lab-shoulder">
+                <path stroke="#a9dfff" fill="url(#cue-light)" d="M35 54C35 66 7 61 4 80M50 55C49 67 75 64 81 80M14 83C19 65 41 74 45 83M46 82l10-7 15-4"/>
+                <circle cx="22" cy="67" r="3" fill="#ffc2ad"/><circle class="lab-radiate" cx="22" cy="67" r="8"/>
+              </g>
+              <circle cx="53" cy="48" r="2.25" fill="#ffc2ad"/><circle class="lab-radiate" cx="53" cy="48" r="6"/>
+              <path class="lab-exhale" d="M69 46Q76 43 83 40M70 49h16M69 52q5 2 13 8" stroke="#addfff" fill="none" stroke-linecap="round"/>
+            </svg>
+            <strong>Your next patient is waiting.</strong>
+            <p>Before you open the door, notice your jaw and shoulders. Where are you holding tension?</p>
+          </div>
         </div>
-        <p>Build on what you learn each week, with feedback from your own body and support from Dr. Tami Berry.</p>
-      </header>
-      <ol class="beats signal-beats" id="beats" aria-label="The Academy experience">
-        <li class="beat signal-beat academy-step academy-learn" data-signal-tile="learn">
-          <div class="beat-card">
-            <div class="academy-step-copy">
-              <span class="stepno"><b>01</b>Learn</span>
-              <h3>Eight weeks of lessons</h3>
-              <p>Learn what stress does in the body and how your own system responds, with on-demand teaching from a physician.</p>
-            </div>
-            <div class="academy-lesson" aria-label="Lesson topic preview">
-              <div class="academy-lesson-head">
-                <span>Topic preview</span>
-                <div class="academy-switch" role="group" aria-label="Lesson topics" data-tour-group="lesson" hidden>
-                  <button type="button" class="academy-choice" data-lesson="0" aria-pressed="true" aria-controls="academy-lesson-copy">Recognize</button>
-                  <button type="button" class="academy-choice" data-lesson="1" aria-pressed="false" aria-controls="academy-lesson-copy">Respond</button>
-                </div>
-              </div>
-              <div class="academy-lesson-copy" id="academy-lesson-copy" aria-live="polite">
-                <strong>Notice your early cues.</strong>
-                <span>What changes first when a routine moment becomes demanding?</span>
-              </div>
-            </div>
+      </details>
+    </li>
+    <li class="academy-step lab-see">
+      <h3><span>02</span> See</h3>
+      <p>The included biometric device lets you see how your body responds as you practice.</p>
+      <div class="academy-reading" data-reading-state="before">
+        <div class="lab-monitor">
+          <div class="lab-segment" role="group" aria-label="Compare example signals">
+            <button type="button" data-reading="before" aria-pressed="true" aria-controls="academy-reading-note"><b aria-hidden="true">A</b> Before</button>
+            <button type="button" data-reading="after" aria-pressed="false" aria-controls="academy-reading-note"><b aria-hidden="true">B</b> After a pause</button>
           </div>
-        </li>
-        <li class="beat signal-beat academy-step academy-see" data-signal-tile="see">
-          <div class="beat-card">
-            <div class="academy-step-copy">
-              <span class="stepno"><b>02</b>See</span>
-              <h3>Your stress response, in real time</h3>
-              <p>The included biometric device helps you see how your body responds as you practice.</p>
-            </div>
-            <div class="academy-reading" data-reading-state="before">
-              <div class="academy-reading-light" aria-hidden="true"></div>
-              <div class="academy-reading-copy">
-                <span>Example check-in</span>
-                <strong id="academy-reading-note" aria-live="polite">Notice where you’re starting.</strong>
-              </div>
-              <div class="academy-switch" role="group" aria-label="Example comparison" data-tour-group="reading" hidden>
-                <button type="button" class="academy-choice" data-reading="before" aria-pressed="true" aria-controls="academy-reading-note">Before</button>
-                <button type="button" class="academy-choice" data-reading="after" aria-pressed="false" aria-controls="academy-reading-note">After a pause</button>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li class="beat signal-beat academy-step academy-practice" data-signal-tile="practice">
-          <div class="beat-card">
-            <div class="academy-step-copy">
-              <span class="stepno"><b>03</b>Practice</span>
-              <h3>Tools that fit inside a shift</h3>
-              <p>Try short techniques during the workday, when the pressure is real and time is limited.</p>
-            </div>
-            <div class="academy-practice-demo" data-practice-phase="idle" hidden>
-              <div class="academy-practice-ring" aria-hidden="true"><span>8 sec</span></div>
-              <div>
-                <div class="academy-practice-status" aria-live="polite" id="academy-practice-status">A brief practice preview</div>
-                <button type="button" class="academy-choice academy-practice-action" data-practice-action aria-controls="academy-practice-status">Try an eight-second pause</button>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li class="beat signal-beat academy-step academy-expand" data-signal-tile="expand">
-          <div class="beat-card">
-            <div class="academy-step-copy">
-              <span class="stepno"><b>04</b>Expand</span>
-              <h3>Live sessions every two weeks</h3>
-              <p>Join Dr. Tami Berry’s Capacity Expansion Sessions to build on your practice across the program.</p>
-            </div>
-            <div class="academy-cadence">
-              <div class="academy-cadence-line" data-tour-group="calendar" role="group" aria-label="Illustrative Academy schedule" hidden>
-                <button type="button" class="academy-choice" data-week="0" aria-pressed="true" aria-controls="academy-week-detail"><span>Weeks</span><strong>1–2</strong></button>
-                <button type="button" class="academy-choice" data-week="1" aria-pressed="false" aria-controls="academy-week-detail"><span>Weeks</span><strong>3–4</strong></button>
-                <button type="button" class="academy-choice" data-week="2" aria-pressed="false" aria-controls="academy-week-detail"><span>Weeks</span><strong>5–6</strong></button>
-                <button type="button" class="academy-choice" data-week="3" aria-pressed="false" aria-controls="academy-week-detail"><span>Weeks</span><strong>7–8</strong></button>
-              </div>
-              <div class="academy-week-detail" id="academy-week-detail" aria-live="polite"><strong>Weeks 1–2</strong><span>Self-paced lessons and a live session in this two-week block.</span></div>
-            </div>
-          </div>
-        </li>
-      </ol>
-    </section>
+          <span>Illustrative signal · Drag to compare</span>
+        </div>
+        <div class="lab-inspect">
+          <canvas id="academy-wave" aria-hidden="true"></canvas>
+          <input type="range" min="0" max="100" value="65" step="1" aria-label="Move comparison lens along the illustrative signal" aria-describedby="academy-reading-note"/>
+        </div>
+        <p id="academy-reading-note" aria-live="polite">Look at the uneven spacing between these peaks.</p>
+      </div>
+    </li>
+    <li class="academy-step lab-practice">
+      <div class="academy-practice-demo" data-practice-phase="idle">
+        <h3><span>03</span> Practice</h3>
+        <button type="button" data-practice-action aria-describedby="academy-practice-status">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><linearGradient id="lab-orbit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffa786"/><stop offset=".57" stop-color="#ffd4c3"/><stop offset="1" stop-color="#94dbff"/></linearGradient></defs>
+            <circle class="lab-divisions" cx="60" cy="60" r="48" pathLength="80"/>
+            <circle class="lab-beacon" cx="113" cy="60" r="2.4"/>
+            <circle class="lab-track" cx="60" cy="60" r="53" pathLength="100"/>
+            <circle class="lab-progress" cx="60" cy="60" r="53" pathLength="100"/>
+          </svg>
+          <span aria-hidden="true" class="lab-seconds">8s</span>
+          <span class="lab-command">Start</span>
+        </button>
+        <div class="lab-prompt">
+          <strong>Take an eight-second pause.</strong>
+          <p id="academy-practice-status" role="status">Try it between tasks, wherever you are.</p>
+        </div>
+      </div>
+    </li>
+    <li class="academy-step lab-expand">
+      <h3><span>04</span> Expand</h3>
+      <p>Learn at your own pace. Join Dr. Berry live every two weeks for a Capacity Expansion Session.</p>
+      <div class="lab-weeks" role="group" aria-label="Explore a sample eight-week plan">
+        <button type="button" data-week="0" aria-pressed="true" aria-controls="academy-week-detail"><span>Weeks</span> 1–2</button>
+        <button type="button" data-week="1" aria-pressed="false" aria-controls="academy-week-detail"><span>Weeks</span> 3–4</button>
+        <button type="button" data-week="2" aria-pressed="false" aria-controls="academy-week-detail"><span>Weeks</span> 5–6</button>
+        <button type="button" data-week="3" aria-pressed="false" aria-controls="academy-week-detail"><span>Weeks</span> 7–8</button>
+      </div>
+      <p id="academy-week-detail" aria-live="polite" aria-atomic="true"><strong>Sample plan</strong> <span>Start the lessons and notice when your body first responds to pressure.</span></p>
+    </li>
+  </ol>
+</section>
   </div>
 
-  <section class="sec home-story home-stability" id="stability" aria-labelledby="stability-heading">
-    <div class="page">
-      <div class="card hss" data-rv>
-        <div class="hss-top">
-          <span class="chip">Human System Stability™</span>
-          <h2 class="h2" id="stability-heading">The missing frontier in medicine.</h2>
-          <p class="lead">Medicine has quality care. It has patient safety, medical knowledge and clinical skill. What lets all four work is the state of the human system doing the work.</p>
-        </div>
-        <div class="hss-fig" role="img" aria-label="Four columns, labelled quality care, patient safety, medical knowledge and clinical skill, stand on one base labelled Human System Stability.">
-          <ul class="hss-cols" aria-hidden="true">
-            <li><img src="vw-quality-care.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span>Quality care</span></li>
-            <li><img src="vw-patient-safety.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span>Patient safety</span></li>
-            <li><img src="vw-medical-knowledge.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span>Medical knowledge</span></li>
-            <li><img src="vw-clinical-skill.webp" alt="" width="720" height="480" loading="lazy" decoding="async"><span>Clinical skill</span></li>
-          </ul>
-          <div class="hss-base" aria-hidden="true">
-            <b>Human System Stability</b>
-            <span>The nervous system state of the person doing the work</span>
-            <svg viewBox="0 0 300 56" preserveAspectRatio="none"><path pathLength="1" d="M0 30H52c5 0 6-6 11-6s6 6 11 6h13l5 7 8-33 8 41 6-15h17c7 0 9-10 17-10s10 10 17 10H300"/><g class="hss-live"><path pathLength="1" d="M0 30H52c5 0 6-6 11-6s6 6 11 6h13l5 7 8-33 8 41 6-15h17c7 0 9-10 17-10s10 10 17 10H300"/><path pathLength="1" d="M0 30H52c5 0 6-6 11-6s6 6 11 6h13l5 7 8-33 8 41 6-15h17c7 0 9-10 17-10s10 10 17 10H300"/><path pathLength="1" d="M0 30H52c5 0 6-6 11-6s6 6 11 6h13l5 7 8-33 8 41 6-15h17c7 0 9-10 17-10s10 10 17 10H300"/></g></svg>
-          </div>
-        </div>
-        <div class="hss-foot">
-          <p>Vital Works exists to make that state a core competency: trained directly, shown on a biometric device, and built in eight weeks.</p>
-          <div class="acts"><a class="btn" href="#teams">Bring it to your team <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="link" href="#library">Read the evidence</a></div>
-        </div>
-      </div>
-      <div class="card mcl glow" id="masterclass" data-rv>
-        <p class="mcl-when"><b>Dec 17</b><span>Thursday, 1:00 PM Eastern</span></p>
-        <div class="mcl-what">
-          <span class="chip"><i class="pulse"></i>Free live masterclass with Dr. Tami Berry</span>
-          <h3 class="h3">Human System Stability™: Unlocking Your Personal &amp; Professional Best</h3>
-          <p class="small">On Zoom. Register and the replay is yours through December 20.</p>
-        </div>
-        <a class="btn" href="https://us02web.zoom.us/meeting/register/YRx2x-gdRcCU_WuU9okoTA" target="_blank" rel="noopener">Reserve your seat <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <section class="clinical" id="stability" aria-labelledby="stability-heading">
+    <div class="page clinic-spread">
+      <figure class="sheet-photos">
+        <ul>
+          <li><button type="button" class="clinical-focus" data-context="A patient starts to say something as you reach for the door. Can you notice the urge to hurry and give them your full attention?" aria-controls="care-scenario" aria-pressed="true"><img src="vw-quality-care.webp" alt="" width="720" height="480" loading="lazy"><span>Quality care</span></button></li>
+          <li><button type="button" class="clinical-focus" data-context="Halfway through a handoff, an alarm interrupts you. What do you notice in your body before you return to the next detail?" aria-controls="care-scenario" aria-pressed="false"><img src="vw-patient-safety.webp" alt="" width="720" height="480" loading="lazy"><span>Patient safety</span></button></li>
+          <li><button type="button" class="clinical-focus" data-context="A new result changes the plan. Can you notice the pressure to answer immediately and make space to reconsider?" aria-controls="care-scenario" aria-pressed="false"><img src="vw-medical-knowledge.webp" alt="" width="720" height="480" loading="lazy"><span>Medical knowledge</span></button></li>
+          <li><button type="button" class="clinical-focus" data-context="You’re about to begin a familiar procedure after a difficult call. Where are you still holding tension?" aria-controls="care-scenario" aria-pressed="false"><img src="vw-clinical-skill.webp" alt="" width="720" height="480" loading="lazy"><span>Clinical skill</span></button></li>
+        </ul>
+        <svg aria-hidden="true" viewBox="0 0 500 66" preserveAspectRatio="none"><path pathLength="1" d="M5 1V9Q5 18 14 18H164Q174 18 174 8V1V8Q174 18 184 18H316Q326 18 326 8V1V8Q326 18 336 18H486Q495 18 495 9V1V9Q495 18 486 18H330C285 18 294 40 257 40H250V62"/><circle cx="250" cy="60" r="4"/></svg>
+        <figcaption>Human System Stability™</figcaption>
+      </figure>
+      <div class="clinic-story">
+        <h2 id="stability-heading">The person behind the care.</h2>
+        <p id="care-scenario" aria-live="polite">A patient starts to say something as you reach for the door. Can you notice the urge to hurry and give them your full attention?</p>
+        <p>Dr. Berry calls the ability to stay steady under pressure <strong>Human System Stability™.</strong> The Academy gives people a way to practice that skill and see their own response through biometric feedback.</p>
+        <div class="clinic-acts"><a class="clinic-team" href="#teams">Bring it to your team</a><a href="#evidence" class="read-line">Read the evidence<span aria-hidden="true"></span></a></div>
       </div>
     </div>
+    <article class="page admission" id="masterclass">
+      <div class="admit-date"><time datetime="2026-12-17T13:00:00-05:00"><b>Dec 17</b><span>Thursday, 1:00 PM Eastern</span></time><button type="button" aria-pressed="false" class="local-zone">Show my local time</button></div>
+      <div><p>Free live masterclass with Dr. Tami Berry</p><h3>Human System Stability™: Unlocking Your Personal &amp; Professional Best</h3><p>On Zoom. Register for replay access through December 20.</p></div>
+      <a href="https://us02web.zoom.us/meeting/register/YRx2x-gdRcCU_WuU9okoTA" target="_blank" rel="noopener"><span>Reserve your seat</span><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M1 10H39m-9-9 9 9-9 9"/></svg></a>
+    </article>
   </section>
-
-  <section class="sec home-story home-idea story-signal" aria-labelledby="idea-heading">
-    <div class="page signal-story-layout" data-story-phase="notice">
-      <div class="signal-story-copy">
-        <span class="story-kicker"><i aria-hidden="true"></i>Why this matters</span>
-        <h2 class="h2" id="idea-heading">Burnout is <em>a signal.</em></h2>
-        <p class="lead">Demanding work can leave little room to recover. Stress Mastery Academy pairs practical tools with biometric feedback so you can see how you respond as you practice.</p>
-        <a class="link" href="#academy">See what the training involves</a>
-      </div>
-      <div class="signal-story-console">
-        <div class="signal-story-field" aria-hidden="true">
-          <i class="signal-story-grid"></i><i class="signal-story-disc"></i><i class="signal-story-ring"></i><i class="signal-story-ring"></i><i class="signal-story-ring"></i>
+  <section class="story-signal" id="burnout" aria-labelledby="idea-heading" data-story-phase="pressure">
+    <div class="page vw-response">
+      <header>
+        <h2 id="idea-heading">Burnout is a signal.</h2>
+        <p>When one demanding shift runs into the next, what happens to the person carrying that load?</p>
+      </header>
+      <figure id="vw-form" data-renderer="2d" aria-labelledby="vw-figcaption">
+        <div class="vw-torus" role="slider" tabindex="0" aria-label="Rotate the signal sculpture" aria-orientation="horizontal" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0">
+          <canvas data-figure-flat></canvas>
+          <canvas data-ribs></canvas>
+          <span class="vw-drag" aria-hidden="true"><svg width="21" height="12" viewBox="0 0 21 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2 1 6l4 4M16 2l4 4-4 4M1 6h19"/></svg><span>Drag to rotate</span></span>
         </div>
-        <p class="signal-story-caption" aria-live="polite" data-story-caption>Biometric feedback helps you see how your stress response changes as you practice.</p>
-        <div class="signal-story-controls" role="group" aria-label="Explore the response" hidden>
-          <button type="button" data-story-set="pressure" data-story-copy="High-pressure work can leave little time between demands." aria-pressed="false">Pressure</button>
-          <button type="button" data-story-set="notice" data-story-copy="Biometric feedback helps you see how your stress response changes as you practice." aria-pressed="true">Notice</button>
-          <button type="button" data-story-set="practice" data-story-copy="Short practices let you work with your stress response during the day." aria-pressed="false">Practice</button>
+        <canvas data-illustrative-trace aria-hidden="true"></canvas>
+        <figcaption id="vw-figcaption"><span>Illustrative signal</span><span data-trace-label>Closely spaced</span></figcaption>
+      </figure>
+      <div class="vw-response-steps">
+        <div class="vw-phase" role="group" aria-label="Explore the response">
+          <button type="button" data-story-set="pressure" aria-controls="vw-form vw-state-copy" aria-pressed="true">Pressure</button>
+          <button type="button" data-story-set="notice" aria-controls="vw-form vw-state-copy" aria-pressed="false">Notice</button>
+          <button type="button" data-story-set="practice" aria-controls="vw-form vw-state-copy" aria-pressed="false">Practice</button>
         </div>
+        <div class="vw-state-text" id="vw-state-copy" aria-live="polite" aria-atomic="true">
+          <p data-story-caption>The shift ends, but you still feel on call. In the Academy, you learn to recognize when your body is still responding to the demands of the day.</p>
+        </div>
+        <a class="link" href="#academy">Explore the training</a>
       </div>
     </div>
   </section>
@@ -1150,21 +1150,21 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
           <span class="story-kicker"><i aria-hidden="true"></i>Reported outcomes</span>
           <h2 class="h2" id="results-heading">What changes, by the numbers.</h2>
         </div>
-        <p class="outcome-source">Vital Works reports these aggregate figures for Academy participants from October 2021 to January 2026.</p>
+        <p class="outcome-source">Source · <a href="https://www.vitalworks.co/" rel="noopener" target="_blank">Vital Works</a>. Aggregate data for Academy participants who completed the program between October 2021 and January 2026.</p>
       </header>
       <div class="grid outcome-grid story-metrics">
         <div class="card stat c-4 story-metric story-metric-feature">
-          <span class="story-metric-label">Early response</span>
+          <span class="story-metric-label">Early response</span><svg class="count-scale" viewBox="0 0 154 20" aria-hidden="true"><path d="M2 17H152"/><path d="M2 17H152" pathLength="1"/></svg>
           <div class="story-metric-value"><span class="sr">100%</span><b data-outcome-count="100" aria-hidden="true">100</b><span class="story-metric-unit" aria-hidden="true">%</span></div>
           <p>report less stress within the first two weeks</p>
         </div>
         <div class="card stat c-4 story-metric">
-          <span class="story-metric-label">Under pressure</span>
+          <span class="story-metric-label">Under pressure</span><svg class="count-scale" viewBox="0 0 154 20" aria-hidden="true"><path d="M2 17H152"/><path d="M2 17H152" pathLength="1"/></svg>
           <div class="story-metric-value"><span class="sr">2.8×</span><b data-outcome-count="2.8" aria-hidden="true">2.8</b><span class="story-metric-unit" aria-hidden="true">×</span></div>
           <p>decision accuracy in high-stress situations</p>
         </div>
         <div class="card stat c-4 story-metric">
-          <span class="story-metric-label">Follow-up</span>
+          <span class="story-metric-label">Follow-up</span><svg class="count-scale" viewBox="0 0 154 20" aria-hidden="true"><path d="M2 17H152"/><path d="M2 17H152" pathLength="1"/></svg>
           <div class="story-metric-value"><span class="sr">98%</span><b data-outcome-count="98" aria-hidden="true">98</b><span class="story-metric-unit" aria-hidden="true">%</span></div>
           <p>report no high-grade burnout symptoms at 90 days</p>
         </div>
@@ -1173,25 +1173,22 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
     </div>
   </section>
 
-  <section class="sec home-story home-audience" aria-labelledby="audience-heading">
+  <section id="professions" class="people-index" aria-labelledby="audience-heading">
     <div class="page">
-      <div class="rail-head">
-        <h2 class="h2" id="audience-heading" data-rv>Built for people whose work doesn’t pause.</h2>
-        <div class="rail-btns"><button class="rbtn" type="button" data-rail="-1" aria-label="Previous"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="rbtn" type="button" data-rail="1" aria-label="Next"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <h2 id="audience-heading">Built for people whose work doesn’t pause.</h2>
+      <div class="diptych">
+        <article class="role-pane">
+          <h3><button type="button" aria-expanded="true" aria-controls="care-info">Healthcare professionals<i aria-hidden="true"></i></button></h3>
+          <div id="care-info"><p>From one bedside to the next, practice noticing what you’re carrying between patients.</p><a href="#teams">Explore training for care teams</a></div>
+        </article>
+        <article class="role-pane">
+          <h3><button type="button" aria-expanded="false" aria-controls="responder-info">First responders<i aria-hidden="true"></i></button></h3>
+          <div id="responder-info" hidden><p>When calls come back to back, learn to recognize the signals that linger after each one.</p><a href="#first-responders">Explore first responder training</a></div>
+        </article>
       </div>
-      <ul class="rail" id="rail" tabindex="0" aria-label="Who the Academy is for">
-        <li class="card who glow"><div><h3 class="h3">Healthcare professionals</h3><p>Steady performance and protected capacity in high-stakes work.</p></div><a class="link who-go" href="#teams">How it works for teams</a></li>
-        <li class="card who glow"><div><h3 class="h3">First responders</h3><p>A steadier baseline for people who face traumatic events again and again.</p></div><a class="link who-go" href="#first-responders">First responders page</a></li>
-        <li class="card who glow"><div><h3 class="h3">Police</h3><p>More capacity for critical decisions made under pressure.</p></div><a class="link who-go" href="#police">Police page</a></li>
-        <li class="card who glow"><div><h3 class="h3">Teachers</h3><p>Staying regulated and effective in a demanding classroom.</p></div><a class="link who-go" href="#teachers">Teachers page</a></li>
-        <li class="card who glow"><div><h3 class="h3">Veterans and military</h3><p>Working through chronic stress load and sustaining readiness.</p></div><a class="link who-go" href="#veterans">Veterans page</a></li>
-        <li class="card who glow"><div><h3 class="h3">Mothers</h3><p>Staying steady when life doesn’t pause either.</p></div><a class="link who-go" href="#mothers">Mothers page</a></li>
-        <li class="card who glow"><div><h3 class="h3">Leaders</h3><p>Clear decisions for people who carry responsibility for others.</p></div><a class="link who-go" href="#academy">See the Academy</a></li>
-      </ul>
-      <div class="audience-runway" aria-hidden="true" hidden><i></i></div>
+      <nav class="professions" aria-label="More people the Academy supports"><a href="#police">Police</a><a href="#teachers">Teachers</a><a href="#veterans">Veterans and military</a><a href="#mothers">Mothers</a><a href="#academy">Leaders</a></nav>
     </div>
   </section>
-
   <section class="sec home-story home-ways story-ways" id="ways" aria-labelledby="ways-heading">
     <div class="page">
       <header class="sec-head story-ways-heading">
@@ -1225,34 +1222,26 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
     </div>
   </section>
 
-  <section class="sec home-story home-people" aria-label="Participant perspective and founder">
-    <div class="page grid home-profiles">
-      <figure class="card quote glow c-5" data-rv>
-        <span class="chip">In their words</span>
-        <blockquote><p>“It’s been nothing short of life‑changing.”</p></blockquote>
-        <figcaption><footer>Dr. Tom <span class="chip">Neurosurgeon</span></footer></figcaption>
-      </figure>
-      <div class="card founder glow c-7" data-rv>
-        <picture class="founder-photo">
-          <img src="vw-portrait-1280.webp" srcset="vw-portrait-640.webp 640w, vw-portrait-1280.webp 1280w, vw-portrait-2500.webp 2500w" sizes="(max-width: 540px) 86vw, (max-width: 760px) 42vw, 260px" alt="Dr. Tami Berry" width="2500" height="3750" loading="lazy" decoding="async">
-        </picture>
-        <div>
-          <h3 class="h3">Created by a surgeon who saw what the work costs.</h3>
-          <p class="small">Dr. Tami Berry, MD, founded Vital Works to close the gap between what clinicians are asked to carry and what a body can sustain.</p>
-          <a class="link" href="#about">About Vital Works</a>
-        </div>
+  <section id="founder" class="origin" aria-labelledby="origin-title">
+    <div class="page origin-layout">
+      <img class="origin-portrait" src="vw-portrait-1280.webp" srcset="vw-portrait-640.webp 640w, vw-portrait-1280.webp 1280w, vw-portrait-2500.webp 2500w" sizes="(max-width: 700px) 90vw, 480px" alt="Dr. Tami Berry" width="2500" height="3750" loading="lazy">
+      <div><p class="byline">Dr. Tami Berry, MD · Founder of Vital Works</p>
+        <h2 id="origin-title">Created by a surgeon who saw what the work costs.</h2>
+        <p>As a surgeon, Dr. Berry saw how much it took to keep showing up for others. She created the Academy to help people recognize their limits and build the capacity to meet the demands of their work.</p>
+        <a class="read-line" href="#about">Meet Dr. Berry<span aria-hidden="true"></span></a>
+        <figure><blockquote>“It’s been nothing short of life-changing.”</blockquote><figcaption>Dr. Tom, Neurosurgeon</figcaption></figure>
       </div>
     </div>
   </section>
-
-  <section class="sec home-story home-paper" aria-labelledby="whitepaper-heading">
-    <div class="page">
-      <div class="card wp" data-rv>
-        <div>
-          <span class="chip">The SMA Method™ white paper</span>
-          <h2 class="h2" id="whitepaper-heading">Dr. Berry’s case for a biological approach to burnout.</h2>
-          <p class="lead">Dr. Berry’s case for treating burnout as physiology, with a three-phase model for restoring clarity, capacity and leadership.</p>
-        </div>
+  <section id="method-paper" class="publication" aria-labelledby="whitepaper-heading">
+    <div class="page book-layout">
+      <div class="binding"><button class="booklet" type="button" aria-expanded="false" aria-controls="contents" aria-label="Preview the SMA Method white paper">
+        <span class="leaflet" id="contents"><b>Inside the paper</b>Dr. Berry’s three phases for restoring clarity, capacity and leadership.</span>
+        <span class="paper-face"><small>Vital Works</small><strong>The SMA<br>Method™</strong><svg viewBox="0 0 220 90" aria-hidden="true"><path d="M0 47H55q7 0 12-6t10 6h11l6 11 9-51 11 73 8-33h12q13-22 26 0h60"/></svg><small>Dr. Tami Berry, MD</small></span>
+      </button><span class="cover-label" aria-hidden="true">Open the preview</span></div>
+      <div class="pub-body">
+        <h2 id="whitepaper-heading">The biology behind burnout.</h2>
+        <p>In the SMA Method™ white paper, Dr. Berry explains how a person’s stress response can shape decisions at work and what leaders can do to support their teams.</p>
         <form class="form" data-news="paper" novalidate>
           <h3>Get the white paper</h3>
           <p>Free. Written for leaders and organizations facing burnout, turnover and uneven performance.</p>
@@ -1273,7 +1262,13 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
     <header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>The Academy</p>
       <h1 data-words>Train the system that <em>carries the work.</em></h1>
       <p class="lead">Stress Mastery Academy is an eight-week program created by a physician. You learn the science, watch your own physiology on a biometric device and practice tools that hold up in the middle of a shift.</p>
-      <div class="acts"><a class="btn" href="https://drtamiberry.mykajabi.com/offers/LpyAbYv9/checkout" target="_blank" rel="noopener" data-mag>Enroll in the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="btn btn-ghost" type="button" data-flow-open>Find your starting point</button></div></div><div class="inner-visual" data-inner-visual="academy" aria-hidden="true"><canvas data-inner-signal="academy"></canvas></div></header>
+      <div class="acts"><a class="btn" href="https://drtamiberry.mykajabi.com/offers/LpyAbYv9/checkout" target="_blank" rel="noopener" data-mag>Enroll in the Academy <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="btn btn-ghost" type="button" data-flow-open>Find your starting point</button></div></div><figure class="vw-course-map">
+        <figcaption>Eight weeks at your pace</figcaption>
+        <p>Choose a pair of weeks for a reflection prompt.</p>
+        <ol aria-label="Program weeks"><li><button type="button" data-vw-period="0" aria-label="Weeks 1 to 2" aria-pressed="true" aria-controls="vw-reflection"><span>1–2</span><i aria-hidden="true"></i></button></li><li><button type="button" data-vw-period="1" aria-label="Weeks 3 to 4" aria-pressed="false" aria-controls="vw-reflection"><span>3–4</span><i aria-hidden="true"></i></button></li><li><button type="button" data-vw-period="2" aria-label="Weeks 5 to 6" aria-pressed="false" aria-controls="vw-reflection"><span>5–6</span><i aria-hidden="true"></i></button></li><li><button type="button" data-vw-period="3" aria-label="Weeks 7 to 8" aria-pressed="false" aria-controls="vw-reflection"><span>7–8</span><i aria-hidden="true"></i></button></li></ol>
+        <div id="vw-reflection" aria-live="polite" aria-atomic="true"><b>Weeks 1–2</b><p>What is the first sign that you’re carrying a demanding moment into the next one?</p></div>
+        <p class="vw-cadence">On-demand lessons and practice, with a live session every two weeks.</p>
+        </figure></header>
 
     <dl class="tiles academy-facts" aria-label="Academy details">
       <div class="card tile" data-rv><dt>Length</dt><dd>8 weeks</dd></div>
@@ -1367,7 +1362,11 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
     <header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>For teams</p>
       <h1 data-words>One unit. <em>Many nervous systems.</em></h1>
       <p class="lead">Vital Works brings Stress Mastery Academy to teams, departments and whole organizations whose people work under sustained pressure. It was built for healthcare first.</p>
-      <div class="acts"><button class="btn" type="button" data-inq-open="team" data-mag>Book a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-ghost" href="#library">Read the evidence</a></div></div><div class="inner-visual" data-inner-visual="teams" aria-hidden="true"><canvas data-inner-signal="teams"></canvas></div></header>
+      <div class="acts"><button class="btn" type="button" data-inq-open="team" data-mag>Book a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn btn-ghost" href="#evidence">Read the evidence</a></div></div><div class="vw-rollout"><h2>How a team gets started</h2><ol class="flowsteps team-steps">
+        <li class="card fstep glow"><div><h3 class="h3">Tell us about your people</h3><p>Share your team size and setting in a two-minute request.</p></div></li>
+        <li class="card fstep glow"><div><h3 class="h3">Pick a time to talk</h3><p>Right after you send it, choose a 20-minute call with the Vital Works team.</p></div></li>
+        <li class="card fstep glow"><div><h3 class="h3">Get a plan that fits</h3><p>Enrollment sized to your team, department or system.</p></div></li>
+      </ol></div></header>
 
     <figure class="card unit" data-rv>
       <div class="unit-top">
@@ -1400,11 +1399,7 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
         <h2 class="h2" data-rv>From first call to first cohort.</h2>
         <p class="lead" data-rv>Built for physicians, nurses, NPs and PAs, and the people who lead them.</p>
       </div>
-      <ol class="flowsteps team-steps">
-        <li class="card fstep glow" data-rv><div><h3 class="h3">Tell us about your people</h3><p>A two-minute request: who you are, how many people and where they work.</p></div></li>
-        <li class="card fstep glow" data-rv><div><h3 class="h3">Pick a time to talk</h3><p>Right after you send it, choose a 20-minute call with the Vital Works team.</p></div></li>
-        <li class="card fstep glow" data-rv><div><h3 class="h3">Get a plan that fits</h3><p>Enrollment sized to your team, department or system.</p></div></li>
-      </ol>
+      <button class="btn" type="button" data-inq-open="team">Plan a team rollout</button>
       <div class="grid" style="margin-top:clamp(12px,1.4vw,18px)">
         <div class="card card-dash slotc c-4" data-rv><span class="tag">To add</span><strong>Group pricing and cohort sizes</strong><p>Confirm with Vital Works, then set them here.</p></div>
         <div class="card card-dash slotc c-4" data-rv><span class="tag">To add</span><strong>What leaders see</strong><p>Reporting and outcomes for the organization.</p></div>
@@ -1429,9 +1424,12 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
     <header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>Sponsors and partners</p>
       <h1 data-words>Step in for the people who <em>always step in for us.</em></h1>
       <p class="lead">Sponsors and partners fund Stress Mastery Academy for essential workers who would not otherwise have access to it.</p>
-      <div class="acts"><button class="btn" type="button" data-inq-open="sponsor" data-mag>Start a sponsor inquiry <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div><div class="inner-visual" data-inner-visual="sponsors" aria-hidden="true"><canvas data-inner-signal="sponsors"></canvas></div></header>
+      <div class="acts"><button class="btn" type="button" data-inq-open="sponsor" data-mag>Start a sponsor inquiry <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="link" href="#vw-briefs">Explore the five briefs</a></div></div><div class="vw-access-map">
+      <svg viewBox="0 0 380 310" aria-hidden="true" preserveAspectRatio="none"><path stroke="#7188af" fill="none" d="M24 58C435 58 -70 155 95 155S468 252 165 252"/>
+      <path class="vw-track" pathLength="1" stroke="#d0deff" stroke-width="2" fill="none" d="M24 58C435 58 -70 155 95 155S468 252 165 252"/></svg>
+      <ol><li><a href="#vw-briefs">Choose a community</a></li><li><button type="button" data-inq-open="sponsor">Fund Academy seats</button></li><li><a href="#academy">Vital Works delivers the program</a></li></ol></div></header>
 
-    <div class="grid sponsor-briefs">
+    <div class="grid sponsor-briefs" id="vw-briefs">
       <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Healthcare professionals</h3><p>Tools to steady performance, protect capacity and lower the physical cost of high-stakes work.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_7b84d20aeace4ccc91caf0d0124dcc23.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#teams">For teams</a></div></div></div>
       <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">First responders</h3><p>Training that steadies the baseline of people who face traumatic events again and again.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_24efeb8dee1145a6905a455544077197.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#first-responders">See the program</a></div></div></div>
       <div class="card group glow c-4 w6" data-rv><span class="chip">Brief available</span><div><h3 class="h3">Police</h3><p>More nervous system capacity for critical decisions made under pressure.</p><div class="acts"><a class="link" href="https://www.vitalworks.co/_files/ugd/4719fc_16988e25329042488280e713cf83787f.pdf" target="_blank" rel="noopener">Read the brief (PDF)</a><a class="link" href="#police">See the program</a></div></div></div>
@@ -1462,9 +1460,9 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 
     <header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>Library</p>
       <h1 data-words>Read the science <em>behind the method.</em></h1>
-      <p class="lead">The white paper, the research it draws on, and articles and tools from Vital Works.</p></div><div class="inner-visual" data-inner-visual="library" aria-hidden="true"><canvas data-inner-signal="library"></canvas><div class="inner-pages"><i></i><i></i><i></i></div></div></header>
+      <p class="lead">The white paper, the research it draws on, and articles and tools from Vital Works.</p></div><nav class="vw-library-links" aria-label="Library contents"><a href="#vw-paper"><i aria-hidden="true"><b></b><b></b><b></b></i><span>The SMA Method™ white paper</span><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 14H24L16 6M24 14L16 22"/></svg></a><a href="#vw-resources"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Articles, podcast and tools</span><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 14H24L16 6M24 14L16 22"/></svg></a><a href="#evidence"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Clinical evidence</span><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 14H24L16 6M24 14L16 22"/></svg></a></nav></header>
 
-    <div class="card wp glow sd library-paper">
+    <div class="card wp glow sd library-paper" id="vw-paper">
       <div>
         <span class="chip">White paper, by Dr. Tami Berry</span>
         <h2 class="h2">Burnout is not the problem. It’s a signal.</h2>
@@ -1486,7 +1484,7 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
       </form>
     </div>
 
-    <section class="sec">
+    <section class="sec" id="vw-resources">
       <div class="sec-head"><h2 class="h2" data-rv>Articles and tools.</h2></div>
       <div class="fchips" role="group" aria-label="Filter the library by format">
         <button class="fchip" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -1533,16 +1531,16 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
   <div class="page">
 
     <header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>About</p>
-      <h1 data-words>A problem hiding <em>in plain sight.</em></h1>
-      <p class="lead">Vital Works exists to make nervous system stability something people can learn, measure and keep, in the places where performance matters most.</p></div><figure class="inner-portrait"><img src="vw-portrait-1280.webp"
+      <h1 data-words>Dr. Tami Berry, <em>founder of Vital Works.</em></h1>
+      <p class="lead">As a surgeon, Dr. Berry saw what years of high-stakes decisions can cost. She created the Academy to help people recognize their own stress response and build the capacity to meet those demands.</p></div><figure class="inner-portrait"><img src="vw-portrait-1280.webp"
   srcset="vw-portrait-640.webp 640w, vw-portrait-1280.webp 1280w, vw-portrait-2500.webp 2500w"
   sizes="(max-width: 719px) 90vw, 440px" alt="Dr. Tami Berry" width="2500" height="3750" decoding="async"></figure></header>
 
     <article class="card story" data-rv>
-      <h2 class="h2">From the operating room</h2>
+      <h2 class="h2">From the operating room to the Academy</h2>
       <div class="prose">
-        <p>Dr. Tami Berry worked as a surgeon. In practice she watched what a long run of high-stakes decisions does to clinicians, and how often it leaves them physiologically depleted.</p>
-        <p>She went back to the science: neuroscience, autonomic nervous system regulation and stress physiology. One finding shaped everything after it. Whether the nervous system can stay regulated and resourced under stress matters more than the stress.</p>
+        <p>A procedure ends. The next patient is waiting. What happens to the person who moves from one demanding decision to the next?</p>
+        <p>That question led Dr. Berry back to neuroscience and stress physiology. She wanted to understand how people could recognize the strain they carried and restore their internal resources.</p>
         <p>Stress Mastery Academy came out of that work. It combines neuroscience, biometric feedback and nervous system regulation techniques, and it is how Vital Works reaches clinicians, care teams, leaders and essential workers.</p>
         <p>Dr. Berry also coaches privately. <a class="link plain" href="https://nightripperr.github.io/drtamiberry/" target="_blank" rel="noopener">Visit drtamiberry.com</a></p>
       </div>
@@ -1571,8 +1569,8 @@ html:not(.notes) .grid:not(:has(> :not(.card-dash.slotc))){display:none}
 
     <header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>Contact</p>
       <h1 data-words>Get in <em>touch.</em></h1>
-      <p class="lead">For a team or a sponsorship, the short request is the fastest way in. For anything else, write here.</p>
-      <div class="acts"><button class="btn" type="button" data-inq-open="team" data-mag>Book a consultation <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn btn-ghost" type="button" data-inq-open="sponsor">Start a sponsor inquiry</button></div></div><div class="inner-visual" data-inner-visual="contact" aria-hidden="true"><canvas data-inner-signal="contact"></canvas></div></header>
+      <p class="lead">Choose a topic to reach the right person. You can also call or email us directly.</p>
+      </div><div class="vw-routes"><button type="button" data-inq-open="team"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Book a consultation<small>For a team or organization</small></span><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 14H24L16 6M24 14L16 22"/></svg></button><button type="button" data-inq-open="sponsor"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Start a sponsor inquiry<small>To fund access for a community</small></span><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 14H24L16 6M24 14L16 22"/></svg></button><button type="button" data-vw-topic="3"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Get help with enrollment<small>For current participants</small></span><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 14H24L16 6M24 14L16 22"/></svg></button><button type="button" data-vw-topic="4"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Write to Vital Works<small>For general questions</small></span><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 14H24L16 6M24 14L16 22"/></svg></button></div></header>
 
     <div class="grid contact-layout">
       <dl class="grid c-5 contact-details">
@@ -1790,21 +1788,22 @@ if ('IntersectionObserver' in window) {
 } else rvEls.forEach(e => e.classList.add('in'));
 
 /* ---------- one page per group: each has its own link, and speaks only to the people it is for ---------- */
+const vwPrints = {"first-responders": "<svg class=\"vw-audience-art\" viewBox=\"0 0 600 440\" role=\"img\" aria-label=\"An ambulance crossing a city at sunrise\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"sky-rescue\" x2=\"0\" y2=\"1\">\n        <stop stop-color=\"#254e73\"/><stop offset=\".69\" stop-color=\"#e18568\"/><stop offset=\"1\" stop-color=\"#193651\"/>\n      </linearGradient>\n      <radialGradient id=\"glow-rescue\"><stop stop-color=\"#ffdeaf\" stop-opacity=\".62\"/><stop offset=\"1\" stop-color=\"#ffdeaf\" stop-opacity=\"0\"/></radialGradient>\n    </defs>\n    <path fill=\"url(#sky-rescue)\" d=\"M0 0h600v440H0z\"/>\n    <g class=\"vw-sunlight\"><circle cx=\"445\" cy=\"139\" r=\"192\" fill=\"url(#glow-rescue)\"/><circle cx=\"445\" cy=\"139\" r=\"64\" fill=\"#ffdeaf\"/></g>\n    <g class=\"vw-art-horizon\"><g fill=\"#112f49\" opacity=\"0.38\"><path d=\"M-20 330V122h34V330z\"/><path d=\"M-16 131h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-16 161h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-16 171h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-16 251h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-16 291h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-7 221h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-7 241h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-7 281h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M2 131h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M2 191h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M2 211h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M12 330V142h34V330z\"/><path d=\"M16 191h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M16 211h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M16 241h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M16 271h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M25 201h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M25 231h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M25 271h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M25 291h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M34 231h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M44 330V255h34V330z\"/><path d=\"M48 264h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M48 284h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M66 284h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M66 294h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M76 330V219h34V330z\"/><path d=\"M80 258h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M80 298h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M89 238h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M89 288h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M98 228h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M98 238h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M98 258h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M108 330V151h34V330z\"/><path d=\"M112 190h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M112 210h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M112 250h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M121 250h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M121 270h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M140 330V179h34V330z\"/><path d=\"M144 188h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M153 298h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M162 208h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M162 218h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M172 330V257h34V330z\"/><path d=\"M185 266h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M185 276h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M204 330V254h34V330z\"/><path d=\"M208 263h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M217 273h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M236 330V207h34V330z\"/><path d=\"M240 266h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M249 266h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M249 276h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M258 216h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M258 226h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M258 296h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M268 330V255h34V330z\"/><path d=\"M272 264h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M300 330V224h34V330z\"/><path d=\"M304 233h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M313 293h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M322 273h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M332 330V140h34V330z\"/><path d=\"M336 249h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M345 189h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M345 219h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M345 229h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M345 299h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M354 159h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M354 179h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M354 189h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M354 239h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M364 330V226h34V330z\"/><path d=\"M368 255h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M368 265h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M368 275h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M377 245h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M386 265h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M386 285h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M396 330V169h34V330z\"/><path d=\"M400 208h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M400 248h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M400 258h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M400 298h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 188h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 238h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 248h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 268h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M418 198h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M418 218h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M418 228h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M428 330V152h34V330z\"/><path d=\"M432 211h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M432 231h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M432 251h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M432 281h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 161h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 171h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 181h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 261h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 271h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 291h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 301h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M450 231h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M450 241h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M450 251h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M460 330V248h34V330z\"/><path d=\"M464 267h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M464 287h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M473 267h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M473 287h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M482 257h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M482 267h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M492 330V157h34V330z\"/><path d=\"M496 186h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M496 216h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M496 236h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M505 166h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M505 206h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M505 226h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M505 256h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M505 276h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M505 296h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M514 186h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M514 266h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M514 276h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M524 330V184h34V330z\"/><path d=\"M528 243h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M537 243h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M537 263h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M537 293h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M546 263h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M546 273h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M546 283h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M556 330V211h34V330z\"/><path d=\"M560 250h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M569 260h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M569 270h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M578 240h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M588 330V104h34V330z\"/><path d=\"M592 113h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 123h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 143h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 173h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 193h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 203h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 213h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 173h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 193h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 203h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 243h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 263h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 273h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 283h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 293h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M610 243h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M610 273h4v3h-4z\" fill=\"#ffdfae\"/></g><g fill=\"#112f49\" opacity=\"0.86\"><path d=\"M-20 330V277h54V330z\"/><path d=\"M11 296h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M32 330V299h54V330z\"/><path d=\"M84 330V241h54V330z\"/><path d=\"M88 260h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M97 280h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M106 280h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M106 290h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M106 300h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M115 300h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M136 330V284h54V330z\"/><path d=\"M176 293h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M188 330V254h54V330z\"/><path d=\"M228 293h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M240 330V219h54V330z\"/><path d=\"M244 248h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M244 278h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M253 278h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M262 228h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M262 288h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M271 238h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M271 268h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M271 298h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M280 228h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M280 238h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M280 248h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M280 298h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M292 330V270h54V330z\"/><path d=\"M305 299h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M332 289h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M344 330V280h54V330z\"/><path d=\"M348 289h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M375 299h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M396 330V195h54V330z\"/><path d=\"M400 204h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M400 224h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M400 284h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M400 294h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 214h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 224h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 234h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 244h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 294h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M418 204h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M418 214h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M427 264h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M427 284h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M436 204h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M436 224h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M436 264h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M436 284h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M436 294h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M448 330V226h54V330z\"/><path d=\"M452 295h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M461 265h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M461 275h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M461 295h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M470 285h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M479 245h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M479 255h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M479 285h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M500 330V283h54V330z\"/><path d=\"M513 302h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M531 302h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M552 330V287h54V330z\"/><path d=\"M574 296h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 296h4v3h-4z\" fill=\"#ffdfae\"/></g><path fill=\"#071a31\" d=\"M0 293L600 325V440H0z\"/></g><g class=\"vw-art-front\"><g fill=\"#ff8f60\"><path d=\"M0 344h400l-360 6zM70 392h530v-5zM178 332h410v-3z\"/></g>\n    <g fill=\"#0d243b\"><path d=\"M100 313V188Q100 182 106 182H372V211H434L489 258 523 267Q531 269 531 282V313Z\"/>\n    <g stroke=\"#35647b\" stroke-width=\"7\"><circle r=\"31\" cx=\"192\" cy=\"308\"/><circle r=\"31\" cx=\"453\" cy=\"308\"/></g>\n    <path fill=\"#c0dfe7\" d=\"M390 219H429L470 259H390Z\"/></g>\n    <path stroke=\"#efbc96\" stroke-width=\"5\" d=\"M100 280H518M105 191H366\"/>\n    <path fill=\"#ffdcca\" d=\"M227 206h20v21h21v19h-21v21h-20v-21h-21v-19h21zM394 203h31v7h-31zM106 172h32v8h-32zM330 172h32v8h-32z\"/>\n    <circle fill=\"url(#glow-rescue)\" cx=\"410\" cy=\"206\" r=\"77\"/><circle fill=\"url(#glow-rescue)\" cx=\"122\" cy=\"177\" r=\"80\"/></g></svg>", "police": "<svg class=\"vw-audience-art\" viewBox=\"0 0 600 440\" role=\"img\" aria-label=\"An officer looking down a city street at dusk\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"sky-patrol\" x2=\"0\" y2=\"1\">\n        <stop stop-color=\"#19274b\"/><stop offset=\".69\" stop-color=\"#6593b9\"/><stop offset=\"1\" stop-color=\"#193651\"/>\n      </linearGradient>\n      <radialGradient id=\"glow-patrol\"><stop stop-color=\"#d0e8ff\" stop-opacity=\".62\"/><stop offset=\"1\" stop-color=\"#d0e8ff\" stop-opacity=\"0\"/></radialGradient>\n    </defs>\n    <path fill=\"url(#sky-patrol)\" d=\"M0 0h600v440H0z\"/>\n    <g class=\"vw-sunlight\"><circle cx=\"414\" cy=\"94\" r=\"141\" fill=\"url(#glow-patrol)\"/><circle cx=\"414\" cy=\"94\" r=\"47\" fill=\"#d0e8ff\"/></g>\n    <g class=\"vw-art-horizon\"><g fill=\"#112f49\" opacity=\"0.38\"><path d=\"M-20 330V122h34V330z\"/><path d=\"M-16 131h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-16 161h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-16 171h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-16 251h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-16 291h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-7 221h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-7 241h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M-7 281h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M2 131h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M2 191h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M2 211h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M12 330V142h34V330z\"/><path d=\"M16 191h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M16 211h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M16 241h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M16 271h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M25 201h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M25 231h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M25 271h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M25 291h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M34 231h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M44 330V255h34V330z\"/><path d=\"M48 264h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M48 284h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M66 284h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M66 294h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M76 330V219h34V330z\"/><path d=\"M80 258h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M80 298h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M89 238h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M89 288h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M98 228h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M98 238h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M98 258h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M108 330V151h34V330z\"/><path d=\"M112 190h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M112 210h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M112 250h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M121 250h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M121 270h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M140 330V179h34V330z\"/><path d=\"M144 188h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M153 298h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M162 208h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M162 218h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M172 330V257h34V330z\"/><path d=\"M185 266h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M185 276h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M204 330V254h34V330z\"/><path d=\"M208 263h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M217 273h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M236 330V207h34V330z\"/><path d=\"M240 266h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M249 266h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M249 276h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M258 216h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M258 226h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M258 296h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M268 330V255h34V330z\"/><path d=\"M272 264h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M300 330V224h34V330z\"/><path d=\"M304 233h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M313 293h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M322 273h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M332 330V140h34V330z\"/><path d=\"M336 249h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M345 189h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M345 219h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M345 229h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M345 299h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M354 159h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M354 179h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M354 189h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M354 239h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M364 330V226h34V330z\"/><path d=\"M368 255h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M368 265h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M368 275h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M377 245h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M386 265h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M386 285h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M396 330V169h34V330z\"/><path d=\"M400 208h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M400 248h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M400 258h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M400 298h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 188h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 238h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 248h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 268h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M418 198h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M418 218h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M418 228h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M428 330V152h34V330z\"/><path d=\"M432 211h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M432 231h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M432 251h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M432 281h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 161h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 171h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 181h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 261h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 271h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 291h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M441 301h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M450 231h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M450 241h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M450 251h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M460 330V248h34V330z\"/><path d=\"M464 267h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M464 287h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M473 267h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M473 287h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M482 257h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M482 267h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M492 330V157h34V330z\"/><path d=\"M496 186h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M496 216h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M496 236h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M505 166h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M505 206h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M505 226h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M505 256h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M505 276h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M505 296h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M514 186h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M514 266h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M514 276h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M524 330V184h34V330z\"/><path d=\"M528 243h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M537 243h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M537 263h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M537 293h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M546 263h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M546 273h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M546 283h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M556 330V211h34V330z\"/><path d=\"M560 250h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M569 260h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M569 270h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M578 240h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M588 330V104h34V330z\"/><path d=\"M592 113h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 123h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 143h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 173h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 193h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 203h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 213h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 173h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 193h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 203h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 243h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 263h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 273h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 283h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M601 293h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M610 243h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M610 273h4v3h-4z\" fill=\"#ffdfae\"/></g><g fill=\"#112f49\" opacity=\"0.86\"><path d=\"M-20 330V277h54V330z\"/><path d=\"M11 296h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M32 330V299h54V330z\"/><path d=\"M84 330V241h54V330z\"/><path d=\"M88 260h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M97 280h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M106 280h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M106 290h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M106 300h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M115 300h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M136 330V284h54V330z\"/><path d=\"M176 293h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M188 330V254h54V330z\"/><path d=\"M228 293h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M240 330V219h54V330z\"/><path d=\"M244 248h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M244 278h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M253 278h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M262 228h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M262 288h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M271 238h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M271 268h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M271 298h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M280 228h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M280 238h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M280 248h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M280 298h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M292 330V270h54V330z\"/><path d=\"M305 299h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M332 289h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M344 330V280h54V330z\"/><path d=\"M348 289h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M375 299h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M396 330V195h54V330z\"/><path d=\"M400 204h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M400 224h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M400 284h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M400 294h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 214h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 224h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 234h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 244h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M409 294h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M418 204h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M418 214h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M427 264h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M427 284h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M436 204h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M436 224h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M436 264h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M436 284h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M436 294h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M448 330V226h54V330z\"/><path d=\"M452 295h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M461 265h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M461 275h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M461 295h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M470 285h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M479 245h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M479 255h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M479 285h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M500 330V283h54V330z\"/><path d=\"M513 302h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M531 302h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M552 330V287h54V330z\"/><path d=\"M574 296h4v3h-4z\" fill=\"#ffdfae\"/><path d=\"M592 296h4v3h-4z\" fill=\"#ffdfae\"/></g><path fill=\"#071a31\" d=\"M0 293L600 325V440H0z\"/></g><g class=\"vw-art-front\"><path fill=\"#081b31\" d=\"M0 292L263 302 133 440H0zM600 283L360 300 489 440H600z\"/>\n    <path stroke=\"#76a3ca\" d=\"M0 413L240 300M600 417L370 302M303 314v13m0 11v20m0 16v42\" stroke-width=\"3\"/>\n    <path fill=\"#0c2039\" d=\"M107 420L121 310Q123 281 173 269L178 240Q155 227 155 183L146 153 165 133 251 143 256 169 276 177 247 182 240 226 222 244 228 265Q283 279 285 308L301 440H107Z\"/>\n    <path fill=\"#365574\" d=\"M160 179L247 180 241 191 161 186ZM172 257L222 253 240 270 165 265ZM171 296H235V337H171Z\"/>\n    <text x=\"203\" y=\"322\" fill=\"#e9efff\" font-size=\"15\" font-weight=\"650\" text-anchor=\"middle\" font-family=\"sans-serif\">POLICE</text>\n    <path fill=\"#f6b887\" d=\"M0 357H104L0 348ZM352 393L600 381V389ZM405 315H600V310Z\"/></g></svg>", "teachers": "<svg class=\"vw-audience-art\" viewBox=\"0 0 600 440\" role=\"img\" aria-label=\"Books and a plant in a sunlit classroom window\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"sky-class\" x2=\"0\" y2=\"1\">\n        <stop stop-color=\"#6375a8\"/><stop offset=\".69\" stop-color=\"#f1ae88\"/><stop offset=\"1\" stop-color=\"#193651\"/>\n      </linearGradient>\n      <radialGradient id=\"glow-class\"><stop stop-color=\"#fff0c4\" stop-opacity=\".62\"/><stop offset=\"1\" stop-color=\"#fff0c4\" stop-opacity=\"0\"/></radialGradient>\n    </defs>\n    <path fill=\"url(#sky-class)\" d=\"M0 0h600v440H0z\"/>\n    <g class=\"vw-sunlight\"><circle cx=\"389\" cy=\"124\" r=\"201\" fill=\"url(#glow-class)\"/><circle cx=\"389\" cy=\"124\" r=\"67\" fill=\"#fff0c4\"/></g>\n    <g class=\"vw-art-horizon\"><path fill=\"#54477a\" opacity=\".5\" d=\"M0 265Q92 133 248 233T600 185V330H0Z\"/>\n    </g><g class=\"vw-art-front\"><path fill=\"#172443\" d=\"M0 0H84V312H0ZM275 0H289V312H275ZM506 0H600V312H506ZM0 304H600V440H0ZM0 86H600V93H0Z\"/>\n    <path fill=\"#0b1934\" d=\"M0 296H600V334H0Z\"/>\n    <path fill=\"#f8c88f\" d=\"M0 336H600L299 440H0Z\" opacity=\".28\"/>\n    <path fill=\"#0b1a34\" d=\"M88 305V264H249V305Z M104 261V228H266V261Z M77 225V196H239V225Z\"/>\n    <path fill=\"#deae8b\" d=\"M91 234H218V254H92ZM133 271H249V290H133ZM121 202H239V218H121Z\"/>\n    <g stroke=\"#0b1934\" fill=\"#0b1934\"><path d=\"M380 304L365 245H452L438 304Z M409 255Q373 187 324 185Q329 241 409 238 M410 245Q421 132 459 140Q473 201 410 245 M418 241Q450 197 502 225Q475 245 418 241\"/>\n    <path fill=\"none\" stroke=\"#0b1934\" stroke-width=\"4\" d=\"M407 264Q394 144 379 133\"/><path d=\"M385 154Q342 142 355 100Q393 114 385 154\"/></g>\n    <path fill=\"#0b1729\" d=\"M0 385H307V416H266V440H246V416H0ZM382 391H600V421H438V440H419V421H382Z\"/></g></svg>", "veterans": "<svg class=\"vw-audience-art\" viewBox=\"0 0 600 440\" role=\"img\" aria-label=\"A hiker looking out over a line of mountain ridges\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"sky-ridge\" x2=\"0\" y2=\"1\">\n        <stop stop-color=\"#31718b\"/><stop offset=\".69\" stop-color=\"#e9c898\"/><stop offset=\"1\" stop-color=\"#193651\"/>\n      </linearGradient>\n      <radialGradient id=\"glow-ridge\"><stop stop-color=\"#fff2c9\" stop-opacity=\".62\"/><stop offset=\"1\" stop-color=\"#fff2c9\" stop-opacity=\"0\"/></radialGradient>\n    </defs>\n    <path fill=\"url(#sky-ridge)\" d=\"M0 0h600v440H0z\"/>\n    <g class=\"vw-sunlight\"><circle cx=\"423\" cy=\"144\" r=\"183\" fill=\"url(#glow-ridge)\"/><circle cx=\"423\" cy=\"144\" r=\"61\" fill=\"#fff2c9\"/></g>\n    <g class=\"vw-art-horizon\"><path fill=\"#537e87\" d=\"M0 273L169 87 219 146 289 102 476 269 561 186 600 229V440H0Z\"/>\n    <path fill=\"#edebd8\" d=\"M169 87L111 151 155 130 163 150 184 131 218 146ZM289 102L239 135 278 126 290 147 304 129 347 154Z\"/>\n    <path fill=\"#285464\" d=\"M0 165L216 296L600 180V440H0Z\"/>\n    </g><g class=\"vw-art-front\"><path fill=\"#143646\" d=\"M0 247L600 368V440H0Z\"/><path fill=\"#102839\" d=\"M-10 254l-14 15.0h7l-14 10.0h13v100h15v-100h13l-14 -10.0h7z\"/><path fill=\"#102839\" d=\"M1 252l-14 18.75h7l-14 12.5h13v100h15v-100h13l-14 -12.5h7z\"/><path fill=\"#102839\" d=\"M12 232l-14 36.0h7l-14 24.0h13v100h15v-100h13l-14 -24.0h7z\"/><path fill=\"#102839\" d=\"M23 244l-14 30.0h7l-14 20.0h13v100h15v-100h13l-14 -20.0h7z\"/><path fill=\"#102839\" d=\"M34 251l-14 27.75h7l-14 18.5h13v100h15v-100h13l-14 -18.5h7z\"/><path fill=\"#102839\" d=\"M45 258l-14 24.75h7l-14 16.5h13v100h15v-100h13l-14 -16.5h7z\"/><path fill=\"#102839\" d=\"M56 273l-14 16.5h7l-14 11.0h13v100h15v-100h13l-14 -11.0h7z\"/><path fill=\"#102839\" d=\"M67 249l-14 37.5h7l-14 25.0h13v100h15v-100h13l-14 -25.0h7z\"/><path fill=\"#102839\" d=\"M78 265l-14 28.5h7l-14 19.0h13v100h15v-100h13l-14 -19.0h7z\"/><path fill=\"#102839\" d=\"M89 290l-14 12.75h7l-14 8.5h13v100h15v-100h13l-14 -8.5h7z\"/><path fill=\"#102839\" d=\"M100 277l-14 25.5h7l-14 17.0h13v100h15v-100h13l-14 -17.0h7z\"/><path fill=\"#102839\" d=\"M111 267l-14 35.25h7l-14 23.5h13v100h15v-100h13l-14 -23.5h7z\"/><path fill=\"#102839\" d=\"M122 255l-14 47.25h7l-14 31.5h13v100h15v-100h13l-14 -31.5h7z\"/><path fill=\"#102839\" d=\"M133 281l-14 30.0h7l-14 20.0h13v100h15v-100h13l-14 -20.0h7z\"/><path fill=\"#102839\" d=\"M144 294l-14 22.5h7l-14 15.0h13v100h15v-100h13l-14 -15.0h7z\"/><path fill=\"#102839\" d=\"M155 267l-14 45.0h7l-14 30.0h13v100h15v-100h13l-14 -30.0h7z\"/><path fill=\"#102839\" d=\"M166 286l-14 33.0h7l-14 22.0h13v100h15v-100h13l-14 -22.0h7z\"/><path fill=\"#102839\" d=\"M177 292l-14 30.0h7l-14 20.0h13v100h15v-100h13l-14 -20.0h7z\"/><path fill=\"#102839\" d=\"M188 306l-14 21.0h7l-14 14.0h13v100h15v-100h13l-14 -14.0h7z\"/><path fill=\"#102839\" d=\"M199 283l-14 39.75h7l-14 26.5h13v100h15v-100h13l-14 -26.5h7z\"/><path fill=\"#102839\" d=\"M210 318l-14 14.25h7l-14 9.5h13v100h15v-100h13l-14 -9.5h7z\"/><path fill=\"#102839\" d=\"M221 315l-14 17.25h7l-14 11.5h13v100h15v-100h13l-14 -11.5h7z\"/><path fill=\"#102839\" d=\"M232 301l-14 27.75h7l-14 18.5h13v100h15v-100h13l-14 -18.5h7z\"/><path fill=\"#102839\" d=\"M243 302l-14 27.0h7l-14 18.0h13v100h15v-100h13l-14 -18.0h7z\"/><path fill=\"#102839\" d=\"M254 303l-14 26.25h7l-14 17.5h13v100h15v-100h13l-14 -17.5h7z\"/><path fill=\"#102839\" d=\"M265 277l-14 45.75h7l-14 30.5h13v100h15v-100h13l-14 -30.5h7z\"/><path fill=\"#102839\" d=\"M276 309l-14 21.0h7l-14 14.0h13v100h15v-100h13l-14 -14.0h7z\"/><path fill=\"#102839\" d=\"M287 314l-14 15.75h7l-14 10.5h13v100h15v-100h13l-14 -10.5h7z\"/><path fill=\"#102839\" d=\"M298 294l-14 29.25h7l-14 19.5h13v100h15v-100h13l-14 -19.5h7z\"/><path fill=\"#102839\" d=\"M309 277l-14 40.5h7l-14 27.0h13v100h15v-100h13l-14 -27.0h7z\"/><path fill=\"#102839\" d=\"M320 309l-14 15.0h7l-14 10.0h13v100h15v-100h13l-14 -10.0h7z\"/><path fill=\"#102839\" d=\"M331 303l-14 17.25h7l-14 11.5h13v100h15v-100h13l-14 -11.5h7z\"/><path fill=\"#102839\" d=\"M342 299l-14 18.0h7l-14 12.0h13v100h15v-100h13l-14 -12.0h7z\"/><path fill=\"#102839\" d=\"M353 300l-14 15.0h7l-14 10.0h13v100h15v-100h13l-14 -10.0h7z\"/><path fill=\"#102839\" d=\"M364 279l-14 28.5h7l-14 19.0h13v100h15v-100h13l-14 -19.0h7z\"/><path fill=\"#102839\" d=\"M375 282l-14 23.25h7l-14 15.5h13v100h15v-100h13l-14 -15.5h7z\"/><path fill=\"#102839\" d=\"M386 274l-14 26.25h7l-14 17.5h13v100h15v-100h13l-14 -17.5h7z\"/><path fill=\"#102839\" d=\"M397 251l-14 41.25h7l-14 27.5h13v100h15v-100h13l-14 -27.5h7z\"/><path fill=\"#102839\" d=\"M408 240l-14 46.5h7l-14 31.0h13v100h15v-100h13l-14 -31.0h7z\"/><path fill=\"#102839\" d=\"M419 258l-14 30.0h7l-14 20.0h13v100h15v-100h13l-14 -20.0h7z\"/><path fill=\"#102839\" d=\"M430 234l-14 45.0h7l-14 30.0h13v100h15v-100h13l-14 -30.0h7z\"/><path fill=\"#102839\" d=\"M441 235l-14 41.25h7l-14 27.5h13v100h15v-100h13l-14 -27.5h7z\"/><path fill=\"#102839\" d=\"M452 227l-14 44.25h7l-14 29.5h13v100h15v-100h13l-14 -29.5h7z\"/><path fill=\"#102839\" d=\"M463 220l-14 46.5h7l-14 31.0h13v100h15v-100h13l-14 -31.0h7z\"/><path fill=\"#102839\" d=\"M474 256l-14 17.25h7l-14 11.5h13v100h15v-100h13l-14 -11.5h7z\"/><path fill=\"#102839\" d=\"M485 216l-14 45.0h7l-14 30.0h13v100h15v-100h13l-14 -30.0h7z\"/><path fill=\"#102839\" d=\"M496 238l-14 26.25h7l-14 17.5h13v100h15v-100h13l-14 -17.5h7z\"/><path fill=\"#102839\" d=\"M507 222l-14 36.0h7l-14 24.0h13v100h15v-100h13l-14 -24.0h7z\"/><path fill=\"#102839\" d=\"M518 234l-14 24.75h7l-14 16.5h13v100h15v-100h13l-14 -16.5h7z\"/><path fill=\"#102839\" d=\"M529 219l-14 34.5h7l-14 23.0h13v100h15v-100h13l-14 -23.0h7z\"/><path fill=\"#102839\" d=\"M540 214l-14 36.75h7l-14 24.5h13v100h15v-100h13l-14 -24.5h7z\"/><path fill=\"#102839\" d=\"M551 203l-14 43.5h7l-14 29.0h13v100h15v-100h13l-14 -29.0h7z\"/><path fill=\"#102839\" d=\"M562 228l-14 24.0h7l-14 16.0h13v100h15v-100h13l-14 -16.0h7z\"/><path fill=\"#102839\" d=\"M573 212l-14 35.25h7l-14 23.5h13v100h15v-100h13l-14 -23.5h7z\"/><path fill=\"#102839\" d=\"M584 218l-14 30.75h7l-14 20.5h13v100h15v-100h13l-14 -20.5h7z\"/><path fill=\"#102839\" d=\"M595 210l-14 36.75h7l-14 24.5h13v100h15v-100h13l-14 -24.5h7z\"/><path fill=\"#102839\" d=\"M606 231l-14 21.0h7l-14 14.0h13v100h15v-100h13l-14 -14.0h7z\"/><path fill=\"#102839\" d=\"M617 236l-14 17.25h7l-14 11.5h13v100h15v-100h13l-14 -11.5h7z\"/><path fill=\"#102839\" d=\"M628 244l-14 12.0h7l-14 8.0h13v100h15v-100h13l-14 -8.0h7z\"/><path fill=\"#0a1c2a\" d=\"M0 440V396L300 353L600 391V440Z M295 370L310 303Q282 290 299 238L316 232 312 210 305 199 325 178 352 185 353 214 343 224 365 244 374 290 365 291 356 267 359 330 372 369H355L344 337 330 301 312 370Z\"/></g></svg>", "mothers": "<svg class=\"vw-audience-art\" viewBox=\"0 0 600 440\" role=\"img\" aria-label=\"A mother and child walking hand in hand by the sea\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <linearGradient id=\"sky-coast\" x2=\"0\" y2=\"1\">\n        <stop stop-color=\"#7d73a6\"/><stop offset=\".69\" stop-color=\"#e6a387\"/><stop offset=\"1\" stop-color=\"#193651\"/>\n      </linearGradient>\n      <radialGradient id=\"glow-coast\"><stop stop-color=\"#ffdfbe\" stop-opacity=\".62\"/><stop offset=\"1\" stop-color=\"#ffdfbe\" stop-opacity=\"0\"/></radialGradient>\n    </defs>\n    <path fill=\"url(#sky-coast)\" d=\"M0 0h600v440H0z\"/>\n    <g class=\"vw-sunlight\"><circle cx=\"392\" cy=\"205\" r=\"186\" fill=\"url(#glow-coast)\"/><circle cx=\"392\" cy=\"205\" r=\"62\" fill=\"#ffdfbe\"/></g>\n    <g class=\"vw-art-horizon\"><path fill=\"#29496b\" d=\"M0 248H600V440H0Z\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M435 340h74\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M304 327h62\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M371 334h15\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M414 276h18\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M296 254h21\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M363 260h15\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M371 308h53\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M304 310h58\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M283 357h10\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M330 345h76\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M275 283h68\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M352 298h65\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M408 291h22\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M341 293h13\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M425 342h47\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M394 292h35\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M456 349h74\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M367 314h39\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M279 309h52\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M333 353h79\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M288 326h46\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M472 282h51\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M352 275h43\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M294 369h57\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M474 256h79\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M286 310h69\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M429 308h14\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M407 306h14\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M357 369h54\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M350 260h27\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M465 254h35\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M451 339h64\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M279 279h25\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M335 320h15\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M282 252h79\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M435 288h75\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M444 358h52\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M273 345h30\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M290 282h59\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M344 360h22\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M389 308h66\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M363 335h49\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M428 331h34\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M339 288h53\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M292 336h40\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M351 302h22\"/><path stroke=\"#ffdaac\" opacity=\".56\" stroke-width=\"2\" d=\"M467 329h37\"/></g><g class=\"vw-art-front\"><path fill=\"#13243b\" d=\"M0 333Q199 312 600 386V440H0Z\"/>\n    <g fill=\"#101d32\"><circle cx=\"164\" cy=\"151\" r=\"24\"/><circle cx=\"143\" cy=\"138\" r=\"14\"/><circle cx=\"281\" cy=\"228\" r=\"17\"/>\n    <path d=\"M154 166Q164 175 178 164L178 180Q196 180 205 206L217 234 251 255 246 263 204 246 190 226 212 298 193 297 194 346H177L170 293 158 296 145 347H129L139 294 116 289 141 218 114 255 103 249 138 190Q146 182 154 180Z\n    M280 239L292 242Q308 252 314 285L304 287 295 270 301 296 299 354H287L278 304 266 350H254L262 298 265 263 243 265 241 256 268 251Z\"/></g>\n    <path fill=\"none\" stroke=\"#172c47\" stroke-width=\"3\" d=\"M295 122Q310 115 315 128Q325 118 335 123M337 90Q348 84 354 95Q360 87 372 90\"/></g></svg>"};
 const GROUPS = {
   'first-responders': { name: 'First responders', who: 'first responders', h: 'Built for the people who <em>run toward it.</em>',
-    lead: 'Stress Mastery Academy steadies the baseline of people who face traumatic events again and again, so each call starts from steady.',
+    lead: 'One call can follow another before you’ve had a chance to take stock. Practice noticing what stays with you between calls and at the end of a shift.',
     asks: [['Call after call', 'The next one arrives before the last one has settled.'], ['Shift work', 'Sleep, meals and recovery happen when the schedule allows.'], ['What comes home', 'The job does not always stay at the station.']] },
   police: { name: 'Police', who: 'police officers', h: 'Steady for the decisions <em>made in seconds.</em>',
-    lead: 'Stress Mastery Academy builds more nervous system capacity for critical decisions made under pressure.',
+    lead: 'Long hours of watchfulness can change in a second. Learn to recognize the signs of that shift in your own body, on duty and after you go home.',
     asks: [['Decisions in seconds', 'Judgment has to hold while the body is on full alert.'], ['Hours of watchfulness', 'Long stretches of readiness, then a sudden demand.'], ['What comes home', 'A shift ends on the clock. The state it leaves can last longer.']] },
   teachers: { name: 'Teachers', who: 'teachers', h: 'Steady at the front of <em>a demanding classroom.</em>',
-    lead: 'Stress Mastery Academy builds the internal capacity to stay regulated and effective, class after class.',
+    lead: 'A difficult conversation ends just as the next class arrives. The Academy gives you short ways to check in with yourself between bells.',
     asks: [['A room that follows your lead', 'Students take their cue from the adult at the front.'], ['Bell to bell', 'The day leaves little room to reset between demands.'], ['The work after the work', 'Planning and grading follow the day home.']] },
   veterans: { name: 'Veterans and military', who: 'veterans and service members', h: 'Readiness that lasts <em>beyond the mission.</em>',
-    lead: 'Stress Mastery Academy is science-based training to steady the nervous system, work through chronic stress load and sustain readiness.',
+    lead: 'A change of assignment or a return home can leave a familiar sense of alertness. Use feedback from your own body to notice when that happens and practice responding.',
     asks: [['Trained to stay on', 'Sustained alertness is hard to set down when the mission ends.'], ['Chronic load', 'Stress carried for years asks for more than rest.'], ['The next chapter', 'Roles change. The body often keeps its old settings.']] },
   mothers: { name: 'Mothers', who: 'mothers', h: 'For the work that <em>never clocks out.</em>',
-    lead: 'Stress Mastery Academy helps mothers stay steady when life does not pause, with short practices that fit into a real day.',
+    lead: 'From an early wake-up to a late pickup, there may be no natural break in your day. Learn to spot your own cues and fit a short practice into the time you have.',
     asks: [['Always on call', 'Someone needs something at every hour.'], ['No handover', 'There is no end of shift, and no one to pass the day to.'], ['Last on the list', 'Her own recovery is usually the first thing to go.']] }
 };
 let groupKey = null, groupShown = null;
@@ -1816,7 +1815,7 @@ function renderGroup() {
     '<header class="phead inner-phead"><div class="inner-copy"><p class="chip crumb"><a href="#home">Home</a><span aria-hidden="true">/</span>For ' + esc(g.who) + '</p>' +
     '<h1>' + g.h + '</h1><p class="lead">' + esc(g.lead) + '</p>' +
     '<div class="acts"><a class="btn" href="#academy" data-mag>See the Academy ' + ARR + '</a><button class="btn btn-ghost" type="button" data-inq-open="sponsor">Sponsor seats for ' + esc(g.who) + '</button></div>' +
-    '<p class="chip g-url" data-note><i class="pulse"></i>This page has its own link to share: vitalworks.co/' + key + '</p></div><div class="inner-visual" aria-hidden="true"><canvas data-inner-signal="' + key + '"></canvas></div></header>' +
+    '<p class="chip g-url" data-note><i class="pulse"></i>This page has its own link to share: vitalworks.co/' + key + '</p></div><figure class="vw-print">' + vwPrints[key] + '</figure></header>' +
     '<section class="sec" style="padding-top:clamp(20px,3vw,40px)"><div class="sec-head"><h2 class="h2">What the work asks.</h2></div><div class="grid audience-asks">' +
     g.asks.map(a => '<div class="card ask glow c-4"><h3 class="h3">' + esc(a[0]) + '</h3><p>' + esc(a[1]) + '</p></div>').join('') + '</div></section>' +
     '<section class="sec" style="padding-top:0"><div class="card card-paper on-paper gets"><div><span class="chip">Stress Mastery Academy</span><h2 class="h2">What ' + esc(g.who) + ' get.</h2></div>' +
@@ -1917,7 +1916,7 @@ function go() {
   closeSheet();
   if (view === current && !(view === 'group' && groupKey !== groupShown)) {
     const top = anchor ? anchor.getBoundingClientRect().top + window.scrollY - 96 : 0;
-    window.scrollTo({ top: Math.max(0, top), behavior: RM ? 'instant' : 'smooth' });
+    window.scrollTo({ top: Math.max(0, top), behavior: (RM || root.dataset.vwMotion === 'paused') ? 'instant' : 'smooth' });
     return;
   }
   swap(view, anchor);
@@ -2217,23 +2216,6 @@ $$('.seg').forEach(seg => {
   });
 });
 
-/* ---------- rail: arrows, and drag with a mouse ---------- */
-const rail = $('#rail');
-$$('[data-rail]').forEach(b => b.addEventListener('click', () => {
-  rail.scrollBy({ left: +b.dataset.rail * (rail.firstElementChild.offsetWidth + 16), behavior: RM ? 'auto' : 'smooth' });
-}));
-let drag = null, dragged = false;
-rail.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) drag = { x: e.clientX, left: rail.scrollLeft, moved: false }; });
-addEventListener('pointermove', e => {
-  if (!drag) return;
-  const dx = e.clientX - drag.x;
-  if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; dragged = true; rail.classList.add('drag'); }
-  if (drag.moved) rail.scrollLeft = drag.left - dx;
-});
-addEventListener('pointerup', () => { if (drag) { rail.classList.remove('drag'); drag = null; } });
-rail.addEventListener('pointerdown', () => { dragged = false; }, true);
-rail.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);   // a drag along the rail is not a click on a card
-
 /* ---------- library filter ---------- */
 const libItems = $$('#lib .res'), libEmpty = $('#lib-empty'), fchips = $$('.fchip');
 function setFilter(k) {
@@ -2251,7 +2233,6 @@ function setFilter(k) {
 /* ---------- delegated events ---------- */
 d.addEventListener('click', e => {
   const t = e.target;
-  if (e.detail === 0 && t.getBoundingClientRect) { const r = t.getBoundingClientRect(); lastPt = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
   const a = t.closest('a[href^="#"]');
   if (a) { if (a.getAttribute('href') === location.hash) { e.preventDefault(); go(); } return; }
   if (t.closest('a[href*="mykajabi"]')) track('checkout_click');
@@ -2683,7 +2664,8 @@ let t0 = 0;
 function frame(t) {
   if (!t0) t0 = t;
   if (dirty || window.scrollY !== sy) { sy = window.scrollY; dirty = false; onScroll(); }
-  const time = RM ? 0 : t / 1000;
+  const stopped = root.dataset.vwMotion === 'paused' || RM;
+  const time = stopped ? 0 : t / 1000;
   shake *= .95;
   if (current === 'home') {
     let calm = 1;
@@ -2701,24 +2683,24 @@ function frame(t) {
     if (chars.length && window.scrollY < window.innerHeight) weights(t);
     if (hp.on) { hp.x = lerp(hp.x, hp.tx, .12); hp.y = lerp(hp.y, hp.ty, .12); }
   }
-  if (hp.on && !RM) { if (current !== 'home') { hp.x = lerp(hp.x, hp.tx, .12); hp.y = lerp(hp.y, hp.ty, .12); } halo.style.transform = 'translate3d(' + hp.x.toFixed(1) + 'px,' + hp.y.toFixed(1) + 'px,0)'; }
+  if (hp.on && !stopped) { if (current !== 'home') { hp.x = lerp(hp.x, hp.tx, .12); hp.y = lerp(hp.y, hp.ty, .12); } halo.style.transform = 'translate3d(' + hp.x.toFixed(1) + 'px,' + hp.y.toFixed(1) + 'px,0)'; }
   if (current === 'teams' && U.on) {
     if (!U.sz) fit(U);
-    if (unitAuto && U.seen && !unitTimer) unitTimer = setTimeout(() => { if (unitAuto) segs.unit(1, false); }, 1700);
+    if (!stopped && unitAuto && U.seen && !unitTimer) unitTimer = setTimeout(() => { if (unitAuto) segs.unit(1, false); }, 1700);
     if (U.sz) {
-      unitCoh = RM ? unitTo : lerp(unitCoh, unitTo, .035); U.stir *= .94;
+      unitCoh = stopped ? unitTo : lerp(unitCoh, unitTo, .035); U.stir *= .94;
       const gap = U.sz.w < 640 ? 30 : 40;
       field(U, { time, coh: unitCoh, gap, pad: gap * .5, r0: 1.6, r1: gap * .21, a0: .16, a1: .88, k: .017, speed: 1.7, plane: true, reach: 16000 });
     }
   }
   if (current === 'academy' && O.on) {
     if (!O.sz) fit(O);
-    const ph = (t % 10000) / 10000, inhale = ph < .5, breath = RM ? .7 : .5 - .5 * Math.cos(ph * TAU);
-    if (!RM && inhale !== pIn) { pIn = inhale; orbWord.textContent = inhale ? 'Breathe in' : 'Breathe out'; }
+    const ph = ((stopped ? 0 : t) % 10000) / 10000, inhale = ph < .5, breath = stopped ? .7 : .5 - .5 * Math.cos(ph * TAU);
+    if (!stopped && inhale !== pIn) { pIn = inhale; orbWord.textContent = inhale ? 'Breathe in' : 'Breathe out'; }
     const active = pTouched > 0 && t - pTouched < 14000, target = active && held === inhale ? 1 : 0;
     sync = RM ? 1 : lerp(sync, target, target ? .004 : .008);
     if (O.sz) orbDraw(O, time, breath, sync);
-    const st = RM ? 'In rhythm' : !active ? 'Press and hold to try' : sync > .7 ? 'In rhythm' : sync > .3 ? 'Finding it' : 'Out of step';
+    const st = stopped ? 'Paused' : !active ? 'Press and hold to try' : sync > .7 ? 'In rhythm' : sync > .3 ? 'Finding it' : 'Out of step';
     if (st !== pState) { pState = st; pLabel.textContent = st; pDot.classList.toggle('hot', st === 'Out of step'); }
   }
   requestAnimationFrame(frame);
@@ -3201,7 +3183,7 @@ window.VW = {
   /* one pass: look first, then write. A page that is not showing has no sizes to look at, so it is measured when it shows. */
   function dress() {
     var jobs = [], wide = document.documentElement.clientWidth + 'px';
-    document.querySelectorAll('main.view').forEach(function (view) {
+    document.querySelectorAll('main.inner-view').forEach(function (view) {
       var k = 0, shown = !view.hidden, by = new Map();
       view.querySelectorAll('.sec').forEach(function (sec) {
         var before = sec.previousElementSibling, j = { sec: sec, join: !!(before && before.matches('.sec, .stage')), k: k, up: 0, down: 0, shown: shown };
@@ -3473,404 +3455,8 @@ window.VW = {
   menuObserver.observe(menu, { attributes: true, attributeFilter: ['class'] });
   markMenu();
 
-  const rail = doc.querySelector('#rail');
-  const runway = doc.querySelector('.audience-runway');
-  if (rail && runway) {
-    const updateRail = () => {
-      const full = rail.scrollWidth;
-      const view = rail.clientWidth;
-      runway.hidden = !(full > view + 1);
-      if (runway.hidden) return;
-      const travel = Math.max(0, Math.min(full - view, rail.scrollLeft));
-      runway.style.setProperty('--rail-size', `${100 * view / full}%`);
-      runway.style.setProperty('--rail-offset', `${100 * travel / full}%`);
-    };
-    rail.addEventListener('scroll', updateRail, { passive: true });
-    if ('ResizeObserver' in window) new ResizeObserver(updateRail).observe(rail);
-    updateRail();
-  }
 })();
-
-/* One illustrated rhythm connects the top monitor, backdrop, and Academy entrance. */
 (() => {
-  'use strict';
-
-  const hero = document.querySelector('.signal-masthead');
-  const stage = hero?.closest('.signal-stage');
-  const toggle = hero?.querySelector('[data-signal-toggle]');
-  const label = toggle?.querySelector('[data-motion-label]');
-  if (!stage || !toggle || !label) return;
-
-  const root = document.documentElement;
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const tau = Math.PI * 2;
-  const surfaces = [
-    [document.getElementById('vw-home-signal'), 'monitor'],
-    [hero.querySelector('[data-signal-field]'), 'field'],
-    [document.getElementById('vw-signal-echo'), 'echo']
-  ].map(([node, kind]) => ({ node, kind, ctx: node?.getContext('2d'), width: 0, height: 0, ratio: 0, visible: true }));
-  if (surfaces.some(surface => !surface.ctx)) return;
-
-  const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-  const mod = value => ((value % 1) + 1) % 1;
-  const pointer = { x: .54, y: 0, weight: 0 };
-  const target = { ...pointer };
-  let running = !reducedMotion.matches;
-  let frameId = 0;
-  let lastFrame = 0;
-  let painted = 0;
-  let rhythm = .47;
-  let carry = 0;
-  let targetCarry = 0;
-  let scrollSpeed = 0;
-  let previousScroll = window.scrollY;
-  let previousScrollTime = 0;
-
-  function gaussian(value, center, size) {
-    const distance = (value - center) / size;
-    return Math.exp(-distance * distance);
-  }
-
-  function wave(phase) {
-    const p = mod(phase);
-    return -.12 * gaussian(p, .23, .031)
-      + .13 * gaussian(p, .337, .019)
-      - gaussian(p, .372, .014)
-      + .37 * gaussian(p, .406, .029)
-      - .19 * gaussian(p, .579, .057);
-  }
-
-  function vertical(x, canvasWidth, centerY, amplitude, period, phaseDelta) {
-    const across = x / canvasWidth;
-    const pointerReach = gaussian(across, pointer.x, .24) * pointer.weight;
-    const lift = pointerReach * pointer.y * amplitude * .25;
-    const phase = x / period - rhythm - carry * 1.28 + phaseDelta + .24 * pointerReach;
-    return centerY + wave(phase) * amplitude * (1 + .28 * pointerReach) + lift;
-  }
-
-  function pathForTrace(width, centerY, amplitude, period, phaseDelta) {
-    const line = new Path2D();
-    line.moveTo(0, vertical(0, width, centerY, amplitude, period, phaseDelta));
-    for (let x = 1.4; x <= width; x += 1.4) {
-      const y = vertical(x, width, centerY, amplitude, period, phaseDelta);
-      line.lineTo(x, y);
-    }
-    return line;
-  }
-
-  function drawTrace(surface) {
-    const { ctx, width, height, kind } = surface;
-    const echo = kind === 'echo';
-    const centerY = height * (echo ? .55 : .56);
-    const amplitude = height * (echo ? .30 : .44) * (1 + carry * .085);
-    const period = clamp(width / (echo ? 5.85 : 4.9), 43, echo ? 168 : 191);
-    const phaseDelta = echo ? -.21 : 0;
-    const trace = pathForTrace(width, centerY, amplitude, period, phaseDelta);
-    const head = mod(rhythm * .54 + carry * .41 + pointer.x * pointer.weight * .16) * width;
-    const reach = clamp(width * .22, 49, 258);
-
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-    const base = ctx.createLinearGradient(0, 0, width, 0);
-    base.addColorStop(0, '#92bcff13');
-    base.addColorStop(.10, echo ? '#9ac7ff4a' : '#9ac7ff8e');
-    base.addColorStop(.88, echo ? '#8dbaff4a' : '#92baff74');
-    base.addColorStop(1, '#92bcff13');
-    ctx.strokeStyle = base;
-    ctx.lineWidth = echo ? 1 : 1.25;
-    ctx.stroke(trace);
-
-    const light = ctx.createLinearGradient(head - reach, 0, head + reach * .65, 0);
-    light.addColorStop(0, '#72b9ff00');
-    light.addColorStop(.48, '#79caff90');
-    light.addColorStop(.61, '#e6f6ffff');
-    light.addColorStop(.71, '#9cd9ffff');
-    light.addColorStop(1, '#77c5ff00');
-    ctx.strokeStyle = light;
-    ctx.shadowBlur = echo ? 9 : 17;
-    ctx.shadowColor = '#7ac5ff';
-    ctx.lineWidth = echo ? 1.35 : 1.8;
-    ctx.stroke(trace);
-    ctx.shadowBlur = 0;
-
-    const dotY = vertical(head, width, centerY, amplitude, period, phaseDelta);
-    const dot = new Path2D();
-    dot.arc(head, dotY, echo ? 1.9 : 2.35, 0, tau);
-    ctx.fillStyle = '#e8f7ff';
-    ctx.fill(dot);
-  }
-
-  function drawField({ ctx, width, height }) {
-    const compact = width < 560;
-    const start = width * (compact ? .48 : .52);
-    const end = width * 1.04;
-    const length = end - start;
-    const rows = compact ? 14 : 21;
-    const spacing = compact ? 7.2 : 8.6;
-    const lights = Array.from({ length: 10 }, () => new Path2D());
-    const ambientHeight = height * (compact ? .33 : .49);
-    const center = height * .52;
-    const pulseX = mod(rhythm * .39 + carry * .32) * .88 + .05;
-
-    for (let x = start; x <= end; x += spacing) {
-      const along = (x - start) / length;
-      const envelope = Math.pow(Math.sin(Math.PI * along), .72);
-      const hover = gaussian(x / width, pointer.x, .25) * pointer.weight;
-      const glow = gaussian(along, pulseX, .14);
-      const pulse = wave(x / Math.max(50, length / 2.9) - rhythm - carry * 1.28);
-      for (let row = 0; row < rows; row++) {
-        const depth = row / (rows - 1) - .5;
-        const bend = Math.sin(along * 8.3 - rhythm * 1.65 + depth * 2.1) * envelope;
-        const y = center + ambientHeight * depth * (.72 + envelope * .8)
-          + pulse * height * .065 + bend * height * .09 + hover * pointer.y * height * .1;
-        const x3 = x + depth * spacing * 2.2 * bend;
-        const intensity = envelope * (1 - Math.abs(depth) * .8) * (.51 + .15 * glow + .14 * hover);
-        const band = Math.round(clamp(intensity) * (lights.length - 1));
-        if (!band) continue;
-        const radius = .53 + intensity * 1.16;
-        lights[band].moveTo(x3 + radius, y);
-        lights[band].arc(x3, y, radius, 0, tau);
-      }
-    }
-    for (let i = 1; i < lights.length; i++) {
-      ctx.fillStyle = `rgba(155, 203, 255, ${i / (lights.length - 1) * .73})`;
-      ctx.fill(lights[i]);
-    }
-  }
-
-  function paint(surface) {
-    const { ctx, width, height } = surface;
-    if (!width || !height) return;
-    ctx.clearRect(0, 0, width, height);
-    if (surface.kind === 'field') drawField(surface);
-    else drawTrace(surface);
-  }
-
-  function requestFrame() {
-    if (!frameId && running && !document.hidden && surfaces.some(surface => surface.visible && surface.width)) {
-      frameId = requestAnimationFrame(tick);
-    }
-  }
-
-  function tick(time) {
-    frameId = 0;
-    if (!running || document.hidden || !surfaces.some(surface => surface.visible && surface.width)) return;
-    const dt = lastFrame ? Math.min(time - lastFrame, 40) / 1000 : 0;
-    lastFrame = time;
-    rhythm += dt * (.59 + scrollSpeed * .16);
-    if (time - painted > 24) {
-      const ease = 1 - Math.exp(-dt * 13);
-      for (const axis of ['x', 'y', 'weight']) pointer[axis] += (target[axis] - pointer[axis]) * ease;
-      carry += (targetCarry - carry) * ease;
-      scrollSpeed *= Math.exp(-dt * 4.7);
-      for (const surface of surfaces) if (surface.visible) paint(surface);
-      painted = time;
-    }
-    requestFrame();
-  }
-
-  function measure() {
-    for (const surface of surfaces) {
-      const { node, ctx } = surface;
-      const width = node.clientWidth;
-      const height = node.clientHeight;
-      const ratio = Math.min(devicePixelRatio || 1, width < 650 ? 1.5 : 1.75);
-      if (surface.width === width && surface.height === height && surface.ratio === ratio) continue;
-      Object.assign(surface, { width, height, ratio });
-      node.width = Math.round(width * ratio);
-      node.height = Math.round(height * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      paint(surface);
-    }
-    requestFrame();
-  }
-
-  function followScroll() {
-    const now = performance.now();
-    const elapsed = Math.max(now - previousScrollTime, 20);
-    const top = window.scrollY;
-    scrollSpeed = clamp(Math.abs(top - previousScroll) / elapsed, 0, 2.4);
-    previousScroll = top;
-    previousScrollTime = now;
-    const heroBox = hero.getBoundingClientRect();
-    targetCarry = clamp((-heroBox.top + 28) / Math.max(1, heroBox.height), 0, 1.32);
-    requestFrame();
-  }
-
-  function setRunning(value) {
-    running = value;
-    root.dataset.vwMotion = running ? 'running' : 'paused';
-    toggle.setAttribute('aria-pressed', String(running));
-    label.textContent = running ? 'Pause motion' : 'Play motion';
-    lastFrame = 0;
-    if (!running) {
-      cancelAnimationFrame(frameId);
-      frameId = 0;
-    }
-    document.dispatchEvent(new CustomEvent('vw:motion', { detail: running }));
-    requestFrame();
-  }
-
-  stage.addEventListener('pointermove', event => {
-    if (!running || event.pointerType === 'touch') return;
-    const bounds = hero.getBoundingClientRect();
-    target.x = clamp((event.clientX - bounds.left) / bounds.width);
-    target.y = clamp((event.clientY - bounds.top) / bounds.height * 2 - 1, -1, 1);
-    target.weight = 1;
-  }, { passive: true });
-  stage.addEventListener('pointerleave', () => { target.weight = 0; });
-  window.addEventListener('scroll', followScroll, { passive: true });
-  document.addEventListener('visibilitychange', () => { lastFrame = 0; requestFrame(); });
-  reducedMotion.addEventListener('change', event => setRunning(!event.matches));
-  toggle.addEventListener('click', () => setRunning(!running));
-  toggle.hidden = false;
-
-  if ('IntersectionObserver' in window) {
-    const scene = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        const surface = surfaces.find(item => item.node === entry.target);
-        surface.visible = entry.isIntersecting;
-      }
-      lastFrame = 0;
-      requestFrame();
-    });
-    for (const { node } of surfaces) scene.observe(node);
-  }
-  if ('ResizeObserver' in window) {
-    const observer = new ResizeObserver(measure);
-    for (const { node } of surfaces) observer.observe(node);
-  } else window.addEventListener('resize', measure);
-
-  measure();
-  followScroll();
-  setRunning(running);
-})();
-
-(() => {
-  const tour = document.querySelector('.academy-lab');
-  if (!tour) return;
-
-  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
-  const canAnimate = () => !motionQuery.matches && document.documentElement.dataset.vwMotion !== 'paused';
-  const lesson = tour.querySelector('#academy-lesson-copy');
-  const reading = tour.querySelector('.academy-reading');
-  const readingNote = tour.querySelector('#academy-reading-note');
-  const cadence = tour.querySelector('#academy-week-detail');
-  const practice = tour.querySelector('.academy-practice-demo');
-  const practiceStatus = tour.querySelector('#academy-practice-status');
-  const practiceButton = tour.querySelector('[data-practice-action]');
-  const lessonTopics = [
-    ['Notice your early cues.', 'What changes first when a routine moment becomes demanding?'],
-    ['Choose a response you can repeat.', 'Start with one short practice you can fit into an ordinary shift.'],
-  ];
-  const weekPairs = ['1–2', '3–4', '5–6', '7–8'];
-  let timer;
-  let active = false;
-  const transitions = new WeakMap();
-
-  function select(button, group) {
-    for (const choice of group.querySelectorAll('button')) {
-      choice.setAttribute('aria-pressed', String(choice === button));
-    }
-  }
-
-  function reveal(element) {
-    transitions.get(element)?.cancel();
-    if (canAnimate() && typeof element.animate === 'function') {
-      transitions.set(element, element.animate([
-        { opacity: .46, transform: 'translateY(4px)' },
-        { opacity: 1, transform: 'none' },
-      ], { duration: 280, easing: 'cubic-bezier(.2,.78,.3,1)' }));
-    }
-  }
-
-  function stopPractice(message) {
-    clearTimeout(timer);
-    active = false;
-    delete practice.dataset.practiceRunning;
-    practice.dataset.practicePhase = 'idle';
-    practiceStatus.textContent = message;
-    practiceButton.textContent = 'Try an eight-second pause';
-  }
-
-  function startPractice() {
-    active = true;
-    practice.dataset.practiceRunning = '';
-    practice.dataset.practicePhase = 'in';
-    practiceStatus.textContent = 'Breathe in gently.';
-    practiceButton.textContent = 'End the pause';
-    timer = setTimeout(() => {
-      practice.dataset.practicePhase = 'out';
-      practiceStatus.textContent = 'Breathe out gently.';
-      timer = setTimeout(() => stopPractice('Pause complete.'), 4000);
-    }, 4000);
-  }
-
-  tour.addEventListener('click', event => {
-    const button = event.target.closest('.academy-choice');
-    if (!button || !tour.contains(button)) return;
-
-    if (button === practiceButton) {
-      if (active) stopPractice('Pause ended.');
-      else startPractice();
-      return;
-    }
-
-    const group = button.closest('[data-tour-group]');
-    if (!group || button.getAttribute('aria-pressed') === 'true') return;
-    select(button, group);
-    if (group.dataset.tourGroup === 'lesson') {
-      const [title, details] = lessonTopics[Number(button.dataset.lesson)];
-      lesson.querySelector('strong').textContent = title;
-      lesson.querySelector('span').textContent = details;
-      reveal(lesson);
-    } else if (group.dataset.tourGroup === 'reading') {
-      reading.dataset.readingState = button.dataset.reading;
-      readingNote.textContent = button.dataset.reading === 'after'
-        ? 'Check in again and notice what changed.'
-        : 'Notice where you’re starting.';
-      reveal(readingNote);
-    } else if (group.dataset.tourGroup === 'calendar') {
-      cadence.querySelector('strong').textContent = `Weeks ${weekPairs[Number(button.dataset.week)]}`;
-      reveal(cadence);
-    }
-  });
-
-  document.addEventListener('vw:motion', event => {
-    if (event.detail === false && active) stopPractice('Motion paused.');
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (active && document.hidden) stopPractice('Pause ended.');
-  });
-  window.addEventListener('hashchange', () => {
-    if (active && tour.closest('main')?.hidden) stopPractice('Pause ended.');
-  });
-
-  for (const control of tour.querySelectorAll('[data-tour-group], .academy-practice-demo')) {
-    control.hidden = false;
-  }
-})();
-
-(() => {
-  const signal = document.querySelector('.signal-story-layout');
-  if (signal) {
-    const controls = signal.querySelector('.signal-story-controls');
-    const caption = signal.querySelector('[data-story-caption]');
-    const choices = [...controls.querySelectorAll('[data-story-set]')];
-    controls.hidden = false;
-    controls.addEventListener('click', (event) => {
-      const choice = event.target.closest('[data-story-set]');
-      if (!choice) return;
-      signal.dataset.storyPhase = choice.dataset.storySet;
-      for (const option of choices) option.setAttribute('aria-pressed', String(option === choice));
-      caption.textContent = choice.dataset.storyCopy;
-      if (document.documentElement.dataset.vwMotion !== 'paused' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        caption.getAnimations().forEach(animation => animation.cancel());
-        caption.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 250, easing: 'ease-out' });
-      }
-    });
-  }
-
   const tabs = document.querySelector('.story-way-tabs');
   if (tabs) {
     const horizontal = matchMedia('(max-width: 799px)');
@@ -3930,7 +3516,7 @@ window.VW = {
       metric.visible = entry.intersectionRatio >= .58;
       if (!entry.isIntersecting) {
         finish(entry.target, metric);
-        metric.played = false;
+        /* Each figure counts once per visit. */
       } else play(entry.target, metric);
     }
   }, { threshold: [0, .58] });
@@ -3947,5 +3533,6 @@ window.VW = {
 })();
 
 </script>
+<script src="vw-motion.js?v=5" defer></script>
 </body>
 </html>
